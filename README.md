@@ -2,17 +2,9 @@
 
 <div align="center">
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![Last commit](https://img.shields.io/github/last-commit/EnriquePH/energycode?color=blue)](https://github.com/EnriquePH/energycode/commits)
-[![Repo Size](https://img.shields.io/github/repo-size/EnriquePH/energycode)](https://github.com/EnriquePH/energycode)
-[![Built with Quarto](https://img.shields.io/badge/Built_with-Quarto-1f77b4?logo=quarto&logoColor=white)](https://quarto.org)
-[![Netlify Status](https://api.netlify.com/api/v1/badges/d638f799-bbf7-4905-99e0-7696e734c879/deploy-status)](https://app.netlify.com/sites/energycodeorg/deploys)
-[![Quarto Publish](https://github.com/EnriquePH/energycode/actions/workflows/publish.yml/badge.svg?branch=main)](https://github.com/EnriquePH/energycode/actions/workflows/publish.yml)
-[![CodeQL](https://github.com/EnriquePH/energycode/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/EnriquePH/energycode/security/code-scanning)
-[![Website](https://img.shields.io/website?url=https%3A%2F%2Fwww.energycode.org&label=energycode.org)](https://www.energycode.org)
-[![R](https://img.shields.io/badge/R-4.4-276DC3?logo=r&logoColor=white)](https://www.r-project.org)
-[![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](https://www.python.org)
-[![Commit activity](https://img.shields.io/github/commit-activity/y/EnriquePH/energycode?color=blue)](https://github.com/EnriquePH/energycode/commits)
+[![Publish](https://github.com/EnriquePH/energycode/actions/workflows/publish.yml/badge.svg?branch=main)](https://github.com/EnriquePH/energycode/actions/workflows/publish.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Website](https://img.shields.io/badge/website-energycode.org-blue)](https://www.energycode.org)
 
 </div>
 

@@ -1,3 +1,4 @@
+# (c) energycode 2026
 import requests
 import matplotlib.pyplot as plt
 import os
@@ -33,7 +34,10 @@ n_values, vals = zip(*data)
 plt.style.use('ggplot')
 
 plt.figure(figsize=(10, 6))
-plt.plot(n_values, vals, marker='o', linestyle='-', color='steelblue', linewidth=2, markersize=2)
+plt.plot(
+    n_values, vals, marker='o', linestyle='-', color='steelblue',
+    linewidth=2, markersize=2,
+)
 plt.title(f'{OEIS_id}(n)', fontsize=16, weight='bold')
 plt.xlabel('n', fontsize=14)
 #plt.ylabel('Valor', fontsize=14)

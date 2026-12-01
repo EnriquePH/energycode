@@ -108,3 +108,7 @@ Thumbs.db
 # General temp files
 *.tmp
 *~
+
+# Working notes: kept on disk, not in git
+_IDEAS.md
+_TODO.md

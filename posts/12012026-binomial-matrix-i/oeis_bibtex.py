@@ -1,3 +1,4 @@
+# (c) energycode 2026
 """
 Generate BibTeX @misc entries for OEIS sequences.
 
@@ -25,7 +26,8 @@ def oeis_to_bibtex(oeis_id):
     url = f"https://oeis.org/search?q={oeis_id}&fmt=json"
 
     # Perform HTTP request with basic error handling
-    r = requests.get(url, timeout=10, headers={"User-Agent": "oeis-bibtex/1.0"})
+    headers = {"User-Agent": "oeis-bibtex/1.0"}
+    r = requests.get(url, timeout=10, headers=headers)
     r.raise_for_status()
 
     data = r.json()

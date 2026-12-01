@@ -1,3 +1,4 @@
+# (c) energycode 2026
 import matplotlib.pyplot as plt
 from sympy import fibonacci, factorint
 import numpy as np
@@ -17,7 +18,9 @@ for n in n_vals:
 # Graficar
 plt.figure(figsize=(10, 6))
 plt.plot(n_vals, omega_vals, marker='o', linestyle='-', color='teal')
-plt.title(f"Número de factores primos distintos (ω) de F_n para 1 ≤ n ≤ {N_MAX}")
+plt.title(
+    f"Número de factores primos distintos (ω) de F_n para 1 ≤ n ≤ {N_MAX}"
+)
 plt.xlabel("n")
 plt.ylabel(r"$\omega(F_n)$")
 plt.grid(True)
