@@ -22,7 +22,7 @@
 
 
 
-<p><a href="https://github.com/EnriquePH/it8612-hwmon/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg" class="img-fluid" alt="License: GPL-2.0-or-later"></a> <a href="https://docs.kernel.org/hwmon/"><img src="https://img.shields.io/badge/platform-Linux-informational?logo=linux&amp;logoColor=white.png" class="img-fluid" alt="Platform: Linux"></a> <a href="https://github.com/EnriquePH/it8612-hwmon#tested-hardware"><img src="https://img.shields.io/badge/tested%20on-kernel%206.12-success" class="img-fluid" alt="Tested on kernel 6.12"></a> <a href="https://github.com/EnriquePH/it8612-hwmon#build-and-install"><img src="https://img.shields.io/badge/DKMS-supported-success.png" class="img-fluid" alt="DKMS"></a> <a href="https://github.com/EnriquePH/it8612-hwmon#safety"><img src="https://img.shields.io/badge/access-read--only-brightgreen.png" class="img-fluid" alt="Read-only"></a></p>
+<p><a href="https://github.com/EnriquePH/it8612-hwmon/releases/latest"><img src="https://img.shields.io/github/v/release/EnriquePH/it8612-hwmon?label=version.png" class="img-fluid" alt="Version"></a> <a href="https://github.com/EnriquePH/it8612-hwmon/actions/workflows/build.yml"><img src="https://github.com/EnriquePH/it8612-hwmon/actions/workflows/build.yml/badge.svg" class="img-fluid" alt="build"></a> <a href="https://github.com/EnriquePH/it8612-hwmon#tested-hardware"><img src="https://img.shields.io/badge/tested%20on-kernel%206.12-blue" class="img-fluid" alt="Tested on kernel 6.12"></a> <a href="https://github.com/EnriquePH/it8612-hwmon/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-GPL--2.0--or--later-blue" class="img-fluid" alt="License: GPL-2.0-or-later"></a></p>
 <div class="quarto-figure quarto-figure-left">
 <figure class="figure">
 <p><img src="https://www.energycode.org/projects/10-it8612-hwmon/it8612-hwmon-logo.jpg" class="img-fluid quarto-figure quarto-figure-left figure-img" alt="it8612-hwmon logo" width="300"></p>
@@ -34,7 +34,7 @@
 <p>The IT8612E is not currently supported by the upstream Linux <code>it87</code> driver. Consequently, systems equipped with this controller may lack access to motherboard temperature sensors and fan monitoring through the standard Linux hardware monitoring subsystem.</p>
 <p>This driver provides native integration with the Linux <code>hwmon</code> framework, making hardware readings available to standard monitoring applications such as <code>lm-sensors</code>, Prometheus and Grafana.</p>
 <p>The driver has been successfully tested on an <strong>HP Pavilion 500-526ns</strong>, featuring an HP 2B35 motherboard and an AMD A8-6500 APU.</p>
-<p>Project source code, documentation and releases are available at <a href="https://github.com/EnriquePH/it8612-hwmon">GitHub: EnriquePH/it8612-hwmon</a>.</p>
+<p>Project source code, documentation and releases are available at <a href="https://github.com/EnriquePH/it8612-hwmon">GitHub: EnriquePH/it8612-hwmon</a>. The current release is <a href="https://github.com/EnriquePH/it8612-hwmon/releases/latest">0.4.0</a> (8 December 2026).</p>
 </section>
 <section id="the-problem" class="level2" data-number="2">
 <h2 data-number="2" data-anchor-id="the-problem"><span class="header-section-number">2</span> The problem</h2>
@@ -137,11 +137,16 @@ font-style: inherit;">sudo</span> modprobe it87 force_id=0x8603</span></code></p
 it8612-isa-0600
 Adapter: ISA adapter
 fan1:           0 RPM
-fan2:         945 RPM
-fan3:         852 RPM
+fan2:         944 RPM
+fan3:         859 RPM
 temp1:        +28.0°C
-temp2:        +30.0°C
+temp2:        +31.0°C
 temp3:         +1.0°C</code></pre>
+<p>What each sensor means depends on how the board is wired. For the HP 2B35, the repository’s <a href="https://github.com/EnriquePH/it8612-hwmon/blob/main/sensors.d/hp-2b35.conf"><code>sensors.d/hp-2b35.conf</code></a> labels them (copy it to <code>/etc/sensors.d/</code>): temp1 CPU, temp2 Board, temp3 Tctl, fan1 not connected.</p>
+<blockquote class="blockquote">
+<p><strong>Tctl is not a temperature.</strong> On AMD family 15h boards, temp3 carries the CPU’s Tctl, a control value relative to the throttling limit (70 on the A8-6500) that reads 0 at idle. <code>sensors</code> prints it with <code>°C</code>, because hwmon reports every temperature in millidegrees, but it is <strong>not</strong> degrees: temp1, the CPU thermistor, is the real CPU temperature.</p>
+</blockquote>
+<p>A fan count of <code>0xffff</code> reads as <strong>0 RPM</strong> (stopped or not connected); a count of <code>0</code> is not a valid reading and shows as <strong>N/A</strong>, as in <code>it87</code>. Since 0.3.0 the driver reads a fan count again if the chip updates it between its two bytes, and since 0.4.0 a counter that keeps changing returns <code>-EAGAIN</code> rather than a value that may mix two counts.</p>
 <section id="read-only-operation" class="level3" data-number="4.1">
 <h3 data-number="4.1" data-anchor-id="read-only-operation"><span class="header-section-number">4.1</span> Read-only operation</h3>
 <p>A fundamental design principle is that the driver <strong>never modifies the Environment Controller’s monitoring registers or fan control settings</strong>.</p>
@@ -155,6 +160,7 @@ temp3:         +1.0°C</code></pre>
 <ul>
 <li><code>checkpatch.pl --strict</code>: no errors, warnings or checks.</li>
 <li>Kernel build with <code>W=1</code>: no compiler warnings.</li>
+<li>Continuous integration (GitHub Actions, since 0.2.0) runs both on every push, on Ubuntu and against the Debian 13 kernel headers.</li>
 <li>Native device identification using ID <code>0x8612</code>.</li>
 <li>Standard Linux hwmon interface integration.</li>
 </ul>
@@ -196,54 +202,48 @@ temp3:         +1.0°C</code></pre>
 <h2 data-number="5" data-anchor-id="installation"><span class="header-section-number">5</span> Installation</h2>
 <section id="requirements" class="level3" data-number="5.1">
 <h3 data-number="5.1" data-anchor-id="requirements"><span class="header-section-number">5.1</span> Requirements</h3>
-<p>On Debian and Ubuntu systems, install the required build dependencies:</p>
+<p>Linux <strong>6.4 or later</strong> (the driver uses the constant hwmon channel information of 6.4), its headers and, for automatic rebuilds on kernel updates, DKMS. Install the headers <strong>metapackage</strong>, which follows every kernel update, not the headers of one version (<code>linux-headers-$(uname -r)</code>): with those, the next kernel has no headers, DKMS cannot rebuild the module and the fans disappear from <code>sensors</code> after the reboot. On Debian:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">sudo</span> apt update</span>
-<span id="cb3-2"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">sudo</span> apt install linux-headers-<span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">$(</span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">uname</span> <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">-r</span><span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">)</span> dkms build-essential git</span></code></pre></div></div>
+font-style: inherit;">sudo</span> apt install linux-headers-amd64 dkms build-essential git</span></code></pre></div></div>
+<p>On Ubuntu, <code>linux-headers-generic</code> instead of <code>linux-headers-amd64</code>. <code>sudo make dkms-install</code> warns if no headers metapackage is installed.</p>
 </section>
-<section id="build-and-load" class="level3" data-number="5.2">
-<h3 data-number="5.2" data-anchor-id="build-and-load"><span class="header-section-number">5.2</span> Build and load</h3>
-<p>Clone the repository and compile the module:</p>
+<section id="build-and-try" class="level3" data-number="5.2">
+<h3 data-number="5.2" data-anchor-id="build-and-try"><span class="header-section-number">5.2</span> Build and try</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">git</span> clone https://github.com/EnriquePH/it8612-hwmon.git</span>
 <span id="cb4-2"><span class="bu" style="color: null;
 background-color: null;
 font-style: inherit;">cd</span> it8612-hwmon</span>
-<span id="cb4-3"></span>
+<span id="cb4-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">make</span> build</span>
 <span id="cb4-4"><span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">make</span> build</span></code></pre></div></div>
-<p>Load the driver:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><span class="fu" style="color: #4758AB;
+font-style: inherit;">sudo</span> rmmod it87 <span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">sudo</span> insmod ./it8612.ko</span></code></pre></div></div>
-<p>Check the detected sensors:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><span class="ex" style="color: null;
+font-style: inherit;">2</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&gt;</span>/dev/null   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># it87 with force_id would hold the same ports</span></span>
+<span id="cb4-5"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sudo</span> insmod ./it8612.ko</span>
+<span id="cb4-6"><span class="ex" style="color: null;
 background-color: null;
 font-style: inherit;">sensors</span> it8612-isa-<span class="pp" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">*</span></span></code></pre></div></div>
 </section>
-<section id="dkms-installation" class="level3" data-number="5.3">
-<h3 data-number="5.3" data-anchor-id="dkms-installation"><span class="header-section-number">5.3</span> DKMS installation</h3>
-<p>For automatic rebuilding whenever a new kernel is installed:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><span class="fu" style="color: #4758AB;
+<section id="install-with-dkms" class="level3" data-number="5.3">
+<h3 data-number="5.3" data-anchor-id="install-with-dkms"><span class="header-section-number">5.3</span> Install with DKMS</h3>
+<p>For automatic rebuilding whenever a new kernel is installed, and loading at boot:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">sudo</span> make dkms-install</span></code></pre></div></div>
-<p>Configure the module to load automatically at boot:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><span class="bu" style="color: null;
+font-style: inherit;">sudo</span> make dkms-install</span>
+<span id="cb5-2"><span class="bu" style="color: null;
 background-color: null;
 font-style: inherit;">echo</span> it8612 <span class="kw" style="color: #003B4F;
 background-color: null;
@@ -251,22 +251,57 @@ font-weight: bold;
 font-style: inherit;">|</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">sudo</span> tee /etc/modules-load.d/it8612.conf</span></code></pre></div></div>
-<p>After rebooting, verify that the module is loaded:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><span class="fu" style="color: #4758AB;
+<p>If you used the <code>it87 force_id</code> workaround, remove its configuration (for example the <code>options it87 force_id=…</code> line in <code>/etc/modprobe.d/</code>).</p>
+</section>
+<section id="upgrade-and-uninstall" class="level3" data-number="5.4">
+<h3 data-number="5.4" data-anchor-id="upgrade-and-uninstall"><span class="header-section-number">5.4</span> Upgrade and uninstall</h3>
+<p><code>make dkms-install</code> installs the new version first and removes the others only once it has installed, so a failed build leaves the working one in place:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">lsmod</span> <span class="kw" style="color: #003B4F;
+font-style: inherit;">git</span> pull</span>
+<span id="cb6-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sudo</span> make dkms-install</span>
+<span id="cb6-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sudo</span> modprobe <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">-r</span> it8612 <span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
-font-style: inherit;">|</span> <span class="fu" style="color: #4758AB;
+font-style: inherit;">&amp;&amp;</span> <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">grep</span> it8612</span></code></pre></div></div>
-<p>And check the available hardware monitoring devices:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">ls</span> /sys/class/hwmon/</span>
-<span id="cb10-2"><span class="ex" style="color: null;
-background-color: null;
-font-style: inherit;">sensors</span></span></code></pre></div></div>
+font-style: inherit;">sudo</span> modprobe it8612</span></code></pre></div></div>
+<p>To uninstall, <code>sudo make dkms-purge</code> (every version) and delete <code>/etc/modules-load.d/it8612.conf</code>.</p>
+</section>
+<section id="module-parameters" class="level3" data-number="5.5">
+<h3 data-number="5.5" data-anchor-id="module-parameters"><span class="header-section-number">5.5</span> Module parameters</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Default</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>force_id</code></td>
+<td>0</td>
+<td>Treat another ITE chip (ID <code>0x86xx</code> or <code>0x87xx</code>) as an IT8612E, with a warning in the log (testing only)</td>
+</tr>
+<tr class="even">
+<td><code>ignore_resource_conflict</code></td>
+<td>false</td>
+<td>Skip the ACPI resource check, with a warning in the log; the ports must still be free</td>
+</tr>
+</tbody>
+</table>
 </section>
 </section>
 <section id="tested-hardware" class="level2" data-number="6">

@@ -3,6 +3,7 @@ title: it8612-hwmon, a Linux driver for the ITE IT8612E
 description: Read fan speeds and the real CPU temperature on boards with the ITE IT8612E Super I/O
 author: 'Enrique Pérez Herrero'
 date: '2026-11-21'
+date-modified: '2026-12-09'
 image: 'it8612-hwmon-logo.jpg'
 image-alt: "it8612-hwmon logo: a fan on a chip inside a hexagon, with the words IT8612 and hwmon"
 categories:
@@ -15,11 +16,10 @@ draft: false
 engine: markdown
 ---
 
-[![License: GPL-2.0-or-later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](https://github.com/EnriquePH/it8612-hwmon/blob/main/LICENSE)
-[![Platform: Linux](https://img.shields.io/badge/platform-Linux-informational?logo=linux&logoColor=white)](https://docs.kernel.org/hwmon/)
-[![Tested on kernel 6.12](https://img.shields.io/badge/tested%20on-kernel%206.12-success)](https://github.com/EnriquePH/it8612-hwmon#tested-hardware)
-[![DKMS](https://img.shields.io/badge/DKMS-supported-success)](https://github.com/EnriquePH/it8612-hwmon#build-and-install)
-[![Read-only](https://img.shields.io/badge/access-read--only-brightgreen)](https://github.com/EnriquePH/it8612-hwmon#safety)
+[![Version](https://img.shields.io/github/v/release/EnriquePH/it8612-hwmon?label=version)](https://github.com/EnriquePH/it8612-hwmon/releases/latest)
+[![build](https://github.com/EnriquePH/it8612-hwmon/actions/workflows/build.yml/badge.svg)](https://github.com/EnriquePH/it8612-hwmon/actions/workflows/build.yml)
+[![Tested on kernel 6.12](https://img.shields.io/badge/tested%20on-kernel%206.12-blue)](https://github.com/EnriquePH/it8612-hwmon#tested-hardware)
+[![License: GPL-2.0-or-later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)](https://github.com/EnriquePH/it8612-hwmon/blob/main/LICENSE)
 
 ![](it8612-hwmon-logo.jpg){fig-alt="it8612-hwmon logo" width="300" fig-align="left"}
 
@@ -33,7 +33,7 @@ This driver provides native integration with the Linux `hwmon` framework, making
 
 The driver has been successfully tested on an **HP Pavilion 500-526ns**, featuring an HP 2B35 motherboard and an AMD A8-6500 APU.
 
-Project source code, documentation and releases are available at [GitHub: EnriquePH/it8612-hwmon](https://github.com/EnriquePH/it8612-hwmon).
+Project source code, documentation and releases are available at [GitHub: EnriquePH/it8612-hwmon](https://github.com/EnriquePH/it8612-hwmon). The current release is [0.4.0](https://github.com/EnriquePH/it8612-hwmon/releases/latest) (8 December 2026).
 
 ## The problem
 
@@ -113,12 +113,29 @@ $ sensors it8612-isa-*
 it8612-isa-0600
 Adapter: ISA adapter
 fan1:           0 RPM
-fan2:         945 RPM
-fan3:         852 RPM
+fan2:         944 RPM
+fan3:         859 RPM
 temp1:        +28.0°C
-temp2:        +30.0°C
+temp2:        +31.0°C
 temp3:         +1.0°C
 ```
+
+What each sensor means depends on how the board is wired. For the HP 2B35,
+the repository's [`sensors.d/hp-2b35.conf`](https://github.com/EnriquePH/it8612-hwmon/blob/main/sensors.d/hp-2b35.conf)
+labels them (copy it to `/etc/sensors.d/`): temp1 CPU, temp2 Board, temp3
+Tctl, fan1 not connected.
+
+> **Tctl is not a temperature.** On AMD family 15h boards, temp3 carries the
+> CPU's Tctl, a control value relative to the throttling limit (70 on the
+> A8-6500) that reads 0 at idle. `sensors` prints it with `°C`, because hwmon
+> reports every temperature in millidegrees, but it is **not** degrees: temp1,
+> the CPU thermistor, is the real CPU temperature.
+
+A fan count of `0xffff` reads as **0 RPM** (stopped or not connected); a
+count of `0` is not a valid reading and shows as **N/A**, as in `it87`. Since
+0.3.0 the driver reads a fan count again if the chip updates it between its
+two bytes, and since 0.4.0 a counter that keeps changing returns `-EAGAIN`
+rather than a value that may mix two counts.
 
 ### Read-only operation
 
@@ -136,6 +153,8 @@ Verification results:
 
 - `checkpatch.pl --strict`: no errors, warnings or checks.
 - Kernel build with `W=1`: no compiler warnings.
+- Continuous integration (GitHub Actions, since 0.2.0) runs both on every
+  push, on Ubuntu and against the Debian 13 kernel headers.
 - Native device identification using ID `0x8612`.
 - Standard Linux hwmon interface integration.
 
@@ -157,62 +176,65 @@ The results confirm that the CPU temperature increases as expected and that the 
 
 ### Requirements
 
-On Debian and Ubuntu systems, install the required build dependencies:
+Linux **6.4 or later** (the driver uses the constant hwmon channel
+information of 6.4), its headers and, for automatic rebuilds on kernel
+updates, DKMS. Install the headers **metapackage**, which follows every
+kernel update, not the headers of one version (`linux-headers-$(uname -r)`):
+with those, the next kernel has no headers, DKMS cannot rebuild the module
+and the fans disappear from `sensors` after the reboot. On Debian:
 
 ```bash
-sudo apt update
-sudo apt install linux-headers-$(uname -r) dkms build-essential git
+sudo apt install linux-headers-amd64 dkms build-essential git
 ```
 
-### Build and load
+On Ubuntu, `linux-headers-generic` instead of `linux-headers-amd64`.
+`sudo make dkms-install` warns if no headers metapackage is installed.
 
-Clone the repository and compile the module:
+### Build and try
 
 ```bash
 git clone https://github.com/EnriquePH/it8612-hwmon.git
 cd it8612-hwmon
-
 make build
-```
-
-Load the driver:
-
-```bash
+sudo rmmod it87 2>/dev/null   # it87 with force_id would hold the same ports
 sudo insmod ./it8612.ko
-```
-
-Check the detected sensors:
-
-```bash
 sensors it8612-isa-*
 ```
 
-### DKMS installation
+### Install with DKMS
 
-For automatic rebuilding whenever a new kernel is installed:
+For automatic rebuilding whenever a new kernel is installed, and loading at
+boot:
 
 ```bash
 sudo make dkms-install
-```
-
-Configure the module to load automatically at boot:
-
-```bash
 echo it8612 | sudo tee /etc/modules-load.d/it8612.conf
 ```
 
-After rebooting, verify that the module is loaded:
+If you used the `it87 force_id` workaround, remove its configuration (for
+example the `options it87 force_id=…` line in `/etc/modprobe.d/`).
+
+### Upgrade and uninstall
+
+`make dkms-install` installs the new version first and removes the others
+only once it has installed, so a failed build leaves the working one in
+place:
 
 ```bash
-lsmod | grep it8612
+git pull
+sudo make dkms-install
+sudo modprobe -r it8612 && sudo modprobe it8612
 ```
 
-And check the available hardware monitoring devices:
+To uninstall, `sudo make dkms-purge` (every version) and delete
+`/etc/modules-load.d/it8612.conf`.
 
-```bash
-ls /sys/class/hwmon/
-sensors
-```
+### Module parameters
+
+| Parameter | Default | Use |
+| --- | --- | --- |
+| `force_id` | 0 | Treat another ITE chip (ID `0x86xx` or `0x87xx`) as an IT8612E, with a warning in the log (testing only) |
+| `ignore_resource_conflict` | false | Skip the ACPI resource check, with a warning in the log; the ports must still be free |
 
 ## Tested hardware
 
