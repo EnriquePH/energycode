@@ -71,10 +71,10 @@ publicado en GitHub Pages.
 
 ## Estado actual
 
-- ✅ Memoria completa reconstruida, corregida y publicada como libro web
+- **Hecho.** Memoria completa reconstruida, corregida y publicada como libro web
   (HTML), y disponible en PDF/DOCX/LaTeX.
-- ✅ Código y datos originales de 1996 preservados íntegros en `code/`.
-- 🚧 Reimplementación en Python del motor de cálculo: en desarrollo, aún
+- **Hecho.** Código y datos originales de 1996 preservados íntegros en `code/`.
+- **En curso.** Reimplementación en Python del motor de cálculo: en desarrollo, aún
   fuera del repositorio público.
 
 ## Reconocimiento

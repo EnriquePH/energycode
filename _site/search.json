@@ -571,7 +571,7 @@
     "href": "projects/04-explocal/index.html#estado-actual",
     "title": "Explocal",
     "section": "4 Estado actual",
-    "text": "4 Estado actual\n\n✅ Memoria completa reconstruida, corregida y publicada como libro web (HTML), y disponible en PDF/DOCX/LaTeX.\n✅ Código y datos originales de 1996 preservados íntegros en code/.\n🚧 Reimplementación en Python del motor de cálculo: en desarrollo, aún fuera del repositorio público."
+    "text": "4 Estado actual\n\nHecho. Memoria completa reconstruida, corregida y publicada como libro web (HTML), y disponible en PDF/DOCX/LaTeX.\nHecho. Código y datos originales de 1996 preservados íntegros en code/.\nEn curso. Reimplementación en Python del motor de cálculo: en desarrollo, aún fuera del repositorio público."
   },
   {
     "objectID": "projects/04-explocal/index.html#licencia",
