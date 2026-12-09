@@ -20,6 +20,7 @@ draft: false
 [![Check site](https://github.com/EnriquePH/EXPLOCAL/actions/workflows/check-site.yml/badge.svg)](https://github.com/EnriquePH/EXPLOCAL/actions/workflows/check-site.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/EnriquePH/EXPLOCAL/blob/main/LICENSE)
 [![Website](https://img.shields.io/badge/docs-site-blue)](https://enriqueph.github.io/EXPLOCAL/)
+[![Since 1996](https://img.shields.io/badge/since-1996-orange)](https://github.com/EnriquePH/EXPLOCAL/blob/main/CONTRIBUTING.md)
 [![Mentioned in Awesome Mining](https://awesome.re/mentioned-badge.svg)](https://github.com/XploraHub/awesome-mining)
 
 ![Logo de Explocal](explocal-logo.png){fig-align="center" width="300"}
