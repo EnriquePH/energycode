@@ -4,7 +4,7 @@
     "href": "projects.html",
     "title": "Projects",
     "section": "",
-    "text": "Python package oeis-tools\n\n\n\nPython\n\nPackage\n\nMathematics\n\nOEIS\n\n\n\nWork with OEIS integer sequences from Python\n\n\n\nDecember 9, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nit8612-hwmon, a Linux driver for the ITE IT8612E\n\n\n\nLinux\n\nHardware\n\nC\n\n\n\nRead fan speeds and the real CPU temperature on boards with the ITE IT8612E Super I/O\n\n\n\nNovember 21, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nR Package MAC.address on CRAN\n\n\n\nR\n\nPackage\n\nNetworking\n\n\n\nFind, validate and identify device MAC addresses from R\n\n\n\nOctober 26, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nR Package oeis.tools on CRAN\n\n\n\nR\n\nPackage\n\nMathematics\n\nOEIS\n\n\n\nWork with OEIS integer sequences from R, now on CRAN\n\n\n\nOctober 13, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nLUNAR-ORBITER-ATLAS\n\n\n\nPython\n\nDash\n\nPlotly\n\nMoon\n\n\n\nAn interactive 3D atlas of NASA’s Lunar Orbiter photographs (1966–1967)\n\n\n\nSeptember 29, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nPARI-GP-ENGINE\n\n\n\nMathematics\n\nPARI/GP\n\nQuarto\n\n\n\nA Quarto engine extension to run PARI/GP code in documents\n\n\n\nSeptember 23, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nPackage OEIS-Mathematica\n\n\n\nMathematics\n\nWolfram Language\n\nPackage\n\n\n\nA Wolfram Language package for using OEIS data in Mathematica\n\n\n\nJuly 24, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nExplocal\n\n\n\nC++\n\nPython\n\nQuarto\n\nExplosivos\n\n\n\nCálculo de las características teóricas de mezclas explosivas (UNE 31-002)\n\n\n\nJuly 11, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nVolcanic Eruptions in the Holocene Period\n\n\n\nR\n\nKaggle\n\nEDA\n\n\n\nkaggle Data Exploration notebook\n\n\n\nAugust 3, 2023\n\n\n\n\n\n\n\n\n\n\n\n\n\nStock Market Confidence Indexes\n\n\n\nR\n\nPackage\n\nStock market\n\n\n\nR Package marketconf\n\n\n\nAugust 2, 2023\n\n\n\n\n\n\nNo matching items"
+    "text": "Python package oeis-tools\n\n\n\nPython\n\nPackage\n\nMathematics\n\nOEIS\n\n\n\nWork with OEIS integer sequences from Python\n\n\n\nDecember 9, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nit8612-hwmon, a Linux driver for the ITE IT8612E\n\n\n\nLinux\n\nHardware\n\nC\n\n\n\nRead fan speeds and the real CPU temperature on boards with the ITE IT8612E Super I/O\n\n\n\nNovember 21, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nR Package MAC.address on CRAN\n\n\n\nR\n\nPackage\n\nNetworking\n\n\n\nFind, validate and identify device MAC addresses from R\n\n\n\nOctober 26, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nR Package oeis.tools on CRAN\n\n\n\nR\n\nPackage\n\nMathematics\n\nOEIS\n\n\n\nWork with OEIS integer sequences from R, now on CRAN\n\n\n\nOctober 13, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nLUNAR-ORBITER-ATLAS\n\n\n\nPython\n\nDash\n\nPlotly\n\nMoon\n\n\n\nAn interactive 3D atlas of NASA’s Lunar Orbiter photographs (1966–1967)\n\n\n\nSeptember 29, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nPARI-GP-ENGINE\n\n\n\nMathematics\n\nPARI/GP\n\nQuarto\n\n\n\nA Quarto engine extension to run PARI/GP code in documents\n\n\n\nSeptember 23, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nPackage OEIS-Mathematica\n\n\n\nMathematics\n\nWolfram Language\n\nPackage\n\n\n\nA Wolfram Language package for using OEIS data in Mathematica\n\n\n\nJuly 24, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nExplocal\n\n\n\nC++\n\nPython\n\nQuarto\n\nExplosivos\n\n\n\nCálculo de las características teóricas de mezclas explosivas (UNE 31-002)\n\n\n\nJuly 11, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nVolcanic Eruptions in the Holocene Period\n\n\n\nR\n\nKaggle\n\nEDA\n\n\n\nKaggle data exploration notebook\n\n\n\nAugust 3, 2023\n\n\n\n\n\n\n\n\n\n\n\n\n\nStock Market Confidence Indexes\n\n\n\nR\n\nPackage\n\nStock market\n\n\n\nR Package marketconf\n\n\n\nAugust 2, 2023\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "posts/02082023-numpy-latex/index.html",
@@ -165,21 +165,21 @@
     "href": "projects/03-holocene-volcanic-eruptions/index.html",
     "title": "Volcanic Eruptions in the Holocene Period",
     "section": "",
-    "text": "Volcán de Teneguía (La Palma)"
+    "text": "Teneguía volcano (La Palma)"
   },
   {
     "objectID": "projects/03-holocene-volcanic-eruptions/index.html#data-source",
     "href": "projects/03-holocene-volcanic-eruptions/index.html#data-source",
     "title": "Volcanic Eruptions in the Holocene Period",
     "section": "1.1 Data source",
-    "text": "1.1 Data source\nThe Smithsonian Institution’s Global Volcanism Program (GVP) documents Earth’s volcanoes and their eruptive history. The Volcanoes of the World database is a catalog of Holocene and Pleistocene volcanoes, as well as eruptions from the past 12,000 years in the Holocene period. The GVP database includes the names, locations, types, and features of more than 1,500 volcanoes that have erupted during the Holocene period or are currently exhibiting signs of unrest."
+    "text": "1.1 Data source\nThe Smithsonian Institution’s Global Volcanism Program (GVP) documents Earth’s volcanoes and their eruptive history. The Volcanoes of the World database is a catalog of Holocene and Pleistocene volcanoes, and of the eruptions of the last 12,000 years, the Holocene period. It includes the names, locations, types and features of more than 1,500 volcanoes that have erupted during the Holocene or are currently showing signs of unrest."
   },
   {
     "objectID": "projects/03-holocene-volcanic-eruptions/index.html#eda-exploratory-data-analysis-notebook",
     "href": "projects/03-holocene-volcanic-eruptions/index.html#eda-exploratory-data-analysis-notebook",
     "title": "Volcanic Eruptions in the Holocene Period",
-    "section": "1.2 EDA (Exploratory Data Analysis) Notebook",
-    "text": "1.2 EDA (Exploratory Data Analysis) Notebook\nThis notebook processes GVP data by simplifying the main variables. It also tests various map plotting systems in R to effectively visualize and explore the data."
+    "section": "1.2 EDA (Exploratory Data Analysis) notebook",
+    "text": "1.2 EDA (Exploratory Data Analysis) notebook\nThe notebook simplifies the main variables of the GVP data and tries several map plotting systems in R to visualize and explore it."
   },
   {
     "objectID": "projects/03-holocene-volcanic-eruptions/index.html#comments",
@@ -193,7 +193,7 @@
     "href": "projects/03-holocene-volcanic-eruptions/index.html#links",
     "title": "Volcanic Eruptions in the Holocene Period",
     "section": "1.4 Links",
-    "text": "1.4 Links\n\nkaggle - Holocene Volcanic Eruptions: Data Exploration\nkaggle - Hidden Gems: A Collection of Underrated Notebooks\nkaggle - Dataset: Volcanic Eruptions in the Holocene Period\nSmithsonian Institution’s Global Volcanism Program (GVP)"
+    "text": "1.4 Links\n\nKaggle - Holocene Volcanic Eruptions: Data Exploration\nKaggle - Hidden Gems: A Collection of Underrated Notebooks\nKaggle - Dataset: Volcanic Eruptions in the Holocene Period\nSmithsonian Institution’s Global Volcanism Program (GVP)"
   },
   {
     "objectID": "projects/06-pari-gp-engine/index.html#introduction",
@@ -915,5 +915,12 @@
     "title": "Stock Market Confidence Indexes",
     "section": "1.2 What is new in 1.0.2",
     "text": "1.2 What is new in 1.0.2\n\nget_index() fails gracefully: if the data cannot be downloaded it shows an informative message and returns NULL invisibly.\nget_index() returns end-of-month Date values, sorted by date.\ncheck_index_symbol() checks that symbol is a single character string."
+  },
+  {
+    "objectID": "projects/03-holocene-volcanic-eruptions/index.html#recognition",
+    "href": "projects/03-holocene-volcanic-eruptions/index.html#recognition",
+    "title": "Volcanic Eruptions in the Holocene Period",
+    "section": "1.3 Recognition",
+    "text": "1.3 Recognition\nThe notebook was selected in Hidden Gems: A Collection of Underrated Notebooks, Volume 61, 2021-07-06:\n\nA well-designed analysis of volcano activity that features a clear structure, clean code, and a set of great interactive visuals."
   }
 ]

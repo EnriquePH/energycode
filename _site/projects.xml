@@ -675,7 +675,7 @@ font-style: inherit;">sudo</span> modprobe it8612</span></code></pre></div></div
 
 
 
-<p><a href="https://CRAN.R-project.org/package=MAC.address"><img src="https://www.r-pkg.org/badges/version/MAC.address" class="img-fluid" alt="CRAN status"></a> <a href="https://github.com/EnriquePH/mac-address/actions/workflows/R-CMD-check.yaml"><img src="https://github.com/EnriquePH/mac-address/actions/workflows/R-CMD-check.yaml/badge.svg" class="img-fluid" alt="R-CMD-check"></a> <a href="https://www.r-project.org/"><img src="https://img.shields.io/badge/R-%E2%89%A5%204.0.0-276dc3" class="img-fluid" alt="R ≥ 4.0.0"></a> <a href="https://github.com/EnriquePH/mac-address/blob/main/DESCRIPTION"><img src="https://img.shields.io/badge/dependencies-base%20R%20only-brightgreen.png" class="img-fluid" alt="Dependencies: base R only"></a> <a href="https://github.com/EnriquePH/mac-address/blob/main/LICENSE.md"><img src="https://img.shields.io/badge/license-MIT-green.png" class="img-fluid" alt="License: MIT"></a></p>
+<p><a href="https://CRAN.R-project.org/package=MAC.address"><img src="https://www.r-pkg.org/badges/version/MAC.address" class="img-fluid" alt="CRAN"></a> <a href="https://github.com/EnriquePH/mac-address/actions/workflows/R-CMD-check.yaml"><img src="https://github.com/EnriquePH/mac-address/actions/workflows/R-CMD-check.yaml/badge.svg" class="img-fluid" alt="R-CMD-check"></a> <a href="https://cran.r-project.org/"><img src="https://img.shields.io/badge/R-%E2%89%A5%204.0.0-blue" class="img-fluid" alt="R"></a> <a href="https://github.com/EnriquePH/mac-address/blob/main/LICENSE.md"><img src="https://img.shields.io/badge/license-MIT-blue.png" class="img-fluid" alt="License: MIT"></a> <a href="https://enriqueph.github.io/mac-address/"><img src="https://img.shields.io/badge/docs-pkgdown-blue.png" class="img-fluid" alt="Documentation"></a></p>
 <div class="quarto-figure quarto-figure-left">
 <figure class="figure">
 <p><img src="https://www.energycode.org/projects/09-mac-address/mac-address-logo.png" class="img-fluid quarto-figure quarto-figure-left figure-img" alt="MAC.address logo" width="480"></p>
@@ -1874,36 +1874,38 @@ DOI: 10.5281/zenodo.21306995</code></pre>
 <figure class="figure">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="https://www.kaggle.com/code/enrique1500/holocene-volcanic-eruptions-data-exploration"><img src="https://www.energycode.org/projects/03-holocene-volcanic-eruptions/20210115_131231.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img"></a></p>
+<p><a href="https://www.kaggle.com/code/enrique1500/holocene-volcanic-eruptions-data-exploration"><img src="https://www.energycode.org/projects/03-holocene-volcanic-eruptions/20210115_131231.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Teneguía volcano, La Palma"></a></p>
 </figure>
 </div>
-<figcaption>Volcán de Teneguía (La Palma)</figcaption>
+<figcaption>Teneguía volcano (La Palma)</figcaption>
 </figure>
 </div>
 <section id="volcanic-eruptions-in-the-holocene-period" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Volcanic Eruptions in the Holocene Period</h1>
 <section id="data-source" class="level2" data-number="1.1">
 <h2 data-number="1.1" data-anchor-id="data-source"><span class="header-section-number">1.1</span> Data source</h2>
-<p>The <a href="https://volcano.si.edu/">Smithsonian Institution’s Global Volcanism Program (GVP)</a> documents Earth’s volcanoes and their eruptive history. The <em>Volcanoes of the World</em> database is a catalog of Holocene and Pleistocene volcanoes, as well as eruptions from the past 12,000 years in the Holocene period. The GVP database includes the names, locations, types, and features of more than 1,500 volcanoes that have erupted during the Holocene period or are currently exhibiting signs of unrest.</p>
+<p>The <a href="https://volcano.si.edu/">Smithsonian Institution’s Global Volcanism Program (GVP)</a> documents Earth’s volcanoes and their eruptive history. The <em>Volcanoes of the World</em> database is a catalog of Holocene and Pleistocene volcanoes, and of the eruptions of the last 12,000 years, the Holocene period. It includes the names, locations, types and features of more than 1,500 volcanoes that have erupted during the Holocene or are currently showing signs of unrest.</p>
 </section>
 <section id="eda-exploratory-data-analysis-notebook" class="level2" data-number="1.2">
-<h2 data-number="1.2" data-anchor-id="eda-exploratory-data-analysis-notebook"><span class="header-section-number">1.2</span> EDA (Exploratory Data Analysis) Notebook</h2>
-<p>This notebook processes GVP data by simplifying the main variables. It also tests various map plotting systems in R to effectively visualize and explore the data.</p>
+<h2 data-number="1.2" data-anchor-id="eda-exploratory-data-analysis-notebook"><span class="header-section-number">1.2</span> EDA (Exploratory Data Analysis) notebook</h2>
+<p>The notebook simplifies the main variables of the GVP data and tries several map plotting systems in R to visualize and explore it.</p>
 <iframe src="https://www.kaggle.com/embed/enrique1500/holocene-volcanic-eruptions-data-exploration?kernelSessionId=1144498" height="800" style="margin: 0 auto; width: 100%; max-width: 950px;" frameborder="0" scrolling="auto" title="Holocene Volcanic Eruptions: Data Exploration">
 </iframe>
 </section>
-<section id="comments" class="level2" data-number="1.3">
-<h2 data-number="1.3" data-anchor-id="comments"><span class="header-section-number">1.3</span> Comments</h2>
-<p>This kaggle notebook is mentioned in <a href="https://www.kaggle.com/code/headsortails/hidden-gems-a-collection-of-underrated-notebooks">Hidden Gems: A Collection of Underrated Notebooks</a> <strong>Volume 61 - 2021-07-06</strong></p>
-<p><em>“A well-designed analysis of volcano activity that features a clear structure, clean code, and a set of great interactive visuals.”</em></p>
+<section id="recognition" class="level2" data-number="1.3">
+<h2 data-number="1.3" data-anchor-id="recognition"><span class="header-section-number">1.3</span> Recognition</h2>
+<p>The notebook was selected in <a href="https://www.kaggle.com/code/headsortails/hidden-gems-a-collection-of-underrated-notebooks">Hidden Gems: A Collection of Underrated Notebooks</a>, <strong>Volume 61, 2021-07-06</strong>:</p>
+<blockquote class="blockquote">
+<p>A well-designed analysis of volcano activity that features a clear structure, clean code, and a set of great interactive visuals.</p>
+</blockquote>
 </section>
 <section id="links" class="level2" data-number="1.4">
 <h2 data-number="1.4" data-anchor-id="links"><span class="header-section-number">1.4</span> Links</h2>
 <ul>
-<li><p><a href="https://www.kaggle.com/code/enrique1500/holocene-volcanic-eruptions-data-exploration?kernelSessionId=1144498">kaggle - Holocene Volcanic Eruptions: Data Exploration</a></p></li>
-<li><p><a href="https://www.kaggle.com/code/headsortails/hidden-gems-a-collection-of-underrated-notebooks">kaggle - Hidden Gems: A Collection of Underrated Notebooks</a></p></li>
-<li><p><a href="https://www.kaggle.com/datasets/smithsonian/volcanic-eruptions">kaggle - Dataset: Volcanic Eruptions in the Holocene Period</a></p></li>
-<li><p><a href="https://volcano.si.edu/">Smithsonian Institution’s Global Volcanism Program (GVP)</a></p></li>
+<li><a href="https://www.kaggle.com/code/enrique1500/holocene-volcanic-eruptions-data-exploration">Kaggle - Holocene Volcanic Eruptions: Data Exploration</a></li>
+<li><a href="https://www.kaggle.com/code/headsortails/hidden-gems-a-collection-of-underrated-notebooks">Kaggle - Hidden Gems: A Collection of Underrated Notebooks</a></li>
+<li><a href="https://www.kaggle.com/datasets/smithsonian/volcanic-eruptions">Kaggle - Dataset: Volcanic Eruptions in the Holocene Period</a></li>
+<li><a href="https://volcano.si.edu/">Smithsonian Institution’s Global Volcanism Program (GVP)</a></li>
 </ul>
 
 
@@ -1931,20 +1933,22 @@ DOI: 10.5281/zenodo.21306995</code></pre>
 
 
 
+<p><a href="https://github.com/EnriquePH/marketconf/actions/workflows/R-CMD-check.yaml"><img src="https://github.com/EnriquePH/marketconf/actions/workflows/R-CMD-check.yaml/badge.svg" class="img-fluid" alt="R-CMD-check"></a> <a href="https://github.com/EnriquePH/marketconf/actions/workflows/lint.yaml"><img src="https://github.com/EnriquePH/marketconf/actions/workflows/lint.yaml/badge.svg" class="img-fluid" alt="lint"></a> <a href="https://github.com/EnriquePH/marketconf/blob/main/LICENSE.md"><img src="https://img.shields.io/badge/license-MIT-blue.svg" class="img-fluid" alt="License: MIT"></a> <a href="https://enriqueph.github.io/marketconf/"><img src="https://img.shields.io/badge/docs-pkgdown-blue.png" class="img-fluid" alt="Documentation"></a></p>
 <section id="package-marketconf-stock-market-confidence-indexes" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Package marketconf: Stock Market Confidence Indexes</h1>
 <p>The R package <code>marketconf</code> reads data on <strong>U. S. Stock Market Confidence Indexes</strong> from the <a href="https://som.yale.edu/faculty-research/our-centers-initiatives/international-center-finance/data/stock-market-confidence">Yale School of Management’s International Center for Finance</a> web page.</p>
 <p>This package is designed for stock market prediction and risk valuation, and it is compatible with other packages like:</p>
-<p><a href="https://cran.r-project.org/web/packages/quantmod/index.html"><code>quantmod</code></a>, <a href="https://cran.r-project.org/web/packages/TTR/index.html"><code>TTR</code></a> or <a href="https://cran.r-project.org/web/packages/tidyquant/index.html"><code>tidyquant</code></a></p>
+<p><a href="https://CRAN.R-project.org/package=quantmod"><code>quantmod</code></a>, <a href="https://CRAN.R-project.org/package=TTR"><code>TTR</code></a> or <a href="https://CRAN.R-project.org/package=tidyquant"><code>tidyquant</code></a>.</p>
 <section id="package-installation" class="level2" data-number="1.1">
 <h2 data-number="1.1" data-anchor-id="package-installation"><span class="header-section-number">1.1</span> Package installation</h2>
+<p>Version <strong>1.0.2</strong> is ready for CRAN. Until it is published there, install it from GitHub:</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="co" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">library</span>(devtools)</span>
-<span id="cb1-2">devtools<span class="sc" style="color: #5E5E5E;
+font-style: inherit;"># install.packages("remotes")</span></span>
+<span id="cb1-2">remotes<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -1954,10 +1958,18 @@ font-style: inherit;">"EnriquePH/marketconf"</span>)</span></code></pre></div></
 </details>
 </div>
 </section>
-<section id="examples" class="level2" data-number="1.2">
-<h2 data-number="1.2" data-anchor-id="examples"><span class="header-section-number">1.2</span> Examples</h2>
-<section id="listing-confidence-indices" class="level3" data-number="1.2.1">
-<h3 data-number="1.2.1" data-anchor-id="listing-confidence-indices"><span class="header-section-number">1.2.1</span> Listing confidence indices</h3>
+<section id="what-is-new-in-1.0.2" class="level2" data-number="1.2">
+<h2 data-number="1.2" data-anchor-id="what-is-new-in-1.0.2"><span class="header-section-number">1.2</span> What is new in 1.0.2</h2>
+<ul>
+<li><code>get_index()</code> fails gracefully: if the data cannot be downloaded it shows an informative message and returns <code>NULL</code> invisibly.</li>
+<li><code>get_index()</code> returns end-of-month <code>Date</code> values, sorted by date.</li>
+<li><code>check_index_symbol()</code> checks that <code>symbol</code> is a single character string.</li>
+</ul>
+</section>
+<section id="examples" class="level2" data-number="1.3">
+<h2 data-number="1.3" data-anchor-id="examples"><span class="header-section-number">1.3</span> Examples</h2>
+<section id="listing-confidence-indices" class="level3" data-number="1.3.1">
+<h3 data-number="1.3.1" data-anchor-id="listing-confidence-indices"><span class="header-section-number">1.3.1</span> Listing confidence indices</h3>
 <p>The four U.S. stock market confidence indices are derived monthly from survey data on investors’ behavior. These indices are:</p>
 <div class="cell">
 <details open="" class="code-fold">
@@ -2015,16 +2027,16 @@ font-style: inherit;">4</span>)])</span></code></pre></div></div>
 <tr class="even">
 <td style="text-align: left;">USCI</td>
 <td style="text-align: left;">U.S. Crash Confidence Index</td>
-<td style="text-align: left;">The percent of the population who attach little probability to a stock market crash in the next-six months.</td>
+<td style="text-align: left;">The percent of the population who attach little probability to a stock market crash in the next six months.</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
 </section>
-<section id="plotting" class="level3" data-number="1.2.2">
-<h3 data-number="1.2.2" data-anchor-id="plotting"><span class="header-section-number">1.2.2</span> Plotting</h3>
-<p>This is a basic example that plots the <strong>U.S. Valuation Confidence Index</strong>:</p>
+<section id="plotting" class="level3" data-number="1.3.2">
+<h3 data-number="1.3.2" data-anchor-id="plotting"><span class="header-section-number">1.3.2</span> Plotting</h3>
+<p>This is a basic example that plots the <strong>U.S. Valuation Confidence Index</strong> (monthly data since 1989):</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -2077,14 +2089,15 @@ font-style: inherit;">get_index_description</span>(index_symbol))</span></code><
 </div>
 </section>
 </section>
-<section id="license" class="level2" data-number="1.3">
-<h2 data-number="1.3" data-anchor-id="license"><span class="header-section-number">1.3</span> License</h2>
-<p>The <code>markerconf</code> package is licensed under the <a href="https://github.com/EnriquePH/marketconf/blob/master/LICENSE">MIT License (MIT)</a>, but the <strong>Stock Market Confidence Indexes</strong> are produced and copyrighted by the <strong>International Center of Finance at the Yale School of Management</strong>. Please refer to the <a href="https://som.yale.edu/centers/international-center-for-finance/data/stock-market-confidence-indices/united-states">TERMS OF USE</a> on <a href="https://som.yale.edu/">Yale University</a>’s web page for further information.</p>
+<section id="license" class="level2" data-number="1.4">
+<h2 data-number="1.4" data-anchor-id="license"><span class="header-section-number">1.4</span> License</h2>
+<p>The <code>marketconf</code> package is licensed under the <a href="https://github.com/EnriquePH/marketconf/blob/main/LICENSE.md">MIT License (MIT)</a>, but the <strong>Stock Market Confidence Indexes</strong> are produced and copyrighted by the <strong>International Center of Finance at the Yale School of Management</strong>. Please refer to the <a href="https://som.yale.edu/centers/international-center-for-finance/data/stock-market-confidence-indices/united-states">TERMS OF USE</a> on <a href="https://som.yale.edu/">Yale University</a>’s web page for further information.</p>
 </section>
-<section id="links" class="level2" data-number="1.4">
-<h2 data-number="1.4" data-anchor-id="links"><span class="header-section-number">1.4</span> Links</h2>
+<section id="links" class="level2" data-number="1.5">
+<h2 data-number="1.5" data-anchor-id="links"><span class="header-section-number">1.5</span> Links</h2>
 <ul>
-<li><a href="https://github.com/EnriquePH/marketconf">Github marketconf R package</a></li>
+<li><a href="https://github.com/EnriquePH/marketconf">GitHub - EnriquePH/marketconf</a></li>
+<li><a href="https://enriqueph.github.io/marketconf/">Documentation (pkgdown)</a></li>
 </ul>
 
 
