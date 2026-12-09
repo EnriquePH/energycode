@@ -1,0 +1,30 @@
+[
+  {
+    "listing": "/projects.html",
+    "items": [
+      "/projects/01-oeis-tools-py/index.html",
+      "/projects/10-it8612-hwmon/index.html",
+      "/projects/09-mac-address/index.html",
+      "/projects/08-oeis-tools-R/index.html",
+      "/projects/07-lunar-orbiter-atlas/index.html",
+      "/projects/06-pari-gp-engine/index.html",
+      "/projects/05-OEIS-Mathematica/index.html",
+      "/projects/04-explocal/index.html",
+      "/projects/03-holocene-volcanic-eruptions/index.html",
+      "/projects/02-marketconf-package/index.html"
+    ]
+  },
+  {
+    "listing": "/index.html",
+    "items": [
+      "/posts/08012026-suma-reciprocos-tetraedricos/index.html",
+      "/posts/11062025-euclinacci/index.html",
+      "/posts/18052024-catalan-numbers/index.html",
+      "/posts/02082023-numpy-latex/index.html",
+      "/posts/01082023-blog-logo/index.html",
+      "/posts/09032022-confusion-matrix/index.html",
+      "/posts/05032022-max-determinant/index.html",
+      "/posts/12012026-binomial-matrix-i/index.html"
+    ]
+  }
+]

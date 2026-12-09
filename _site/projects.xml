@@ -1,0 +1,2105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss  xmlns:atom="http://www.w3.org/2005/Atom" 
+      xmlns:media="http://search.yahoo.com/mrss/" 
+      xmlns:content="http://purl.org/rss/1.0/modules/content/" 
+      xmlns:dc="http://purl.org/dc/elements/1.1/" 
+      version="2.0">
+<channel>
+<title>ENERGYCODE</title>
+<link>https://www.energycode.org/projects.html</link>
+<atom:link href="https://www.energycode.org/projects.xml" rel="self" type="application/rss+xml"/>
+<description>Personal blog focused on Data Science, Applied Mathematics, Engineering, and Programming with R and Python</description>
+<generator>quarto-1.9.38</generator>
+<lastBuildDate>Tue, 08 Dec 2026 23:00:00 GMT</lastBuildDate>
+<item>
+  <title>Python package oeis-tools</title>
+  <dc:creator>Enrique Pérez Herrero</dc:creator>
+  <link>https://www.energycode.org/projects/01-oeis-tools-py/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p><a href="https://pypi.org/project/oeis-tools/"><img src="https://img.shields.io/pypi/v/oeis-tools?label=PyPI.png" class="img-fluid" alt="PyPI"></a> <a href="https://github.com/oeistools/oeis-tools/actions/workflows/tests.yml"><img src="https://github.com/oeistools/oeis-tools/actions/workflows/tests.yml/badge.svg?branch=main" class="img-fluid" alt="CI"></a> <a href="https://pypi.org/project/oeis-tools/"><img src="https://img.shields.io/pypi/pyversions/oeis-tools.png" class="img-fluid" alt="Python"></a> <a href="https://github.com/oeistools/oeis-tools/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.png" class="img-fluid" alt="License: MIT"></a> <a href="https://oeistools.github.io/oeis-tools/"><img src="https://img.shields.io/badge/docs-MkDocs-blue.png" class="img-fluid" alt="Documentation"></a></p>
+<section id="introduction" class="level2" data-number="1">
+<h2 data-number="1" data-anchor-id="introduction"><span class="header-section-number">1</span> Introduction</h2>
+<p><code>oeis-tools</code> is a small Python toolkit for the <a href="https://oeis.org">On-Line Encyclopedia of Integer Sequences</a> (OEIS): it fetches a sequence’s metadata, reads and plots its b-file, writes b-files of your own and gives a ready-made BibTeX citation. It is the Python counterpart of the R package <a href="../../projects/08-oeis-tools-R/index.html"><code>oeis.tools</code></a>, and version <strong>0.2.1</strong> is on PyPI.</p>
+<p><a href="https://github.com/oeistools/oeis-tools" class="uri">https://github.com/oeistools/oeis-tools</a></p>
+<hr>
+</section>
+<section id="installation" class="level2" data-number="2">
+<h2 data-number="2" data-anchor-id="installation"><span class="header-section-number">2</span> Installation</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><span class="ex" style="color: null;
+background-color: null;
+font-style: inherit;">pip</span> install oeis-tools</span></code></pre></div></div>
+<p>With plotting support (matplotlib):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><span class="ex" style="color: null;
+background-color: null;
+font-style: inherit;">pip</span> install <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"oeis-tools[plot]"</span></span></code></pre></div></div>
+<p>The next release needs <strong>Python 3.10</strong> or later; 0.2.1 still installs on 3.9, which reached its end of life in October 2025.</p>
+<hr>
+</section>
+<section id="a-sequence-and-its-metadata" class="level2" data-number="3">
+<h2 data-number="3" data-anchor-id="a-sequence-and-its-metadata"><span class="header-section-number">3</span> A sequence and its metadata</h2>
+<p><code>Sequence</code> fetches the full JSON record of a sequence and exposes it as plain attributes:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">from</span> oeis_tools <span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">import</span> Sequence</span>
+<span id="cb3-2"></span>
+<span id="cb3-3">seq <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> Sequence(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"A000045"</span>)</span>
+<span id="cb3-4"></span>
+<span id="cb3-5">seq.name          <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># 'Fibonacci numbers'</span></span>
+<span id="cb3-6">seq.data          <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># [0, 1, 1, 2, 3, 5, ...]</span></span>
+<span id="cb3-7">seq.keyword       <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># ['nonn', 'core', 'easy', 'nice']</span></span>
+<span id="cb3-8">seq.offset        <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># [0, 2]</span></span>
+<span id="cb3-9">seq.get_xref_ids()                  <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># ['A000032', 'A000204', ...]</span></span>
+<span id="cb3-10">seq.get_keyword_description(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"nonn"</span>) <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># 'Displayed terms are nonnegative ...'</span></span>
+<span id="cb3-11">seq.get_graph_image()               <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># the OEIS graph, inline in Jupyter</span></span></code></pre></div></div>
+<p>The identifiers can be checked and turned into URLs without fetching anything:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">import</span> oeis_tools <span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">as</span> ot</span>
+<span id="cb4-2"></span>
+<span id="cb4-3">ot.check_id(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"A000045"</span>)              <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># True</span></span>
+<span id="cb4-4">ot.oeis_url(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"A000045"</span>)              <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># 'https://oeis.org/A000045'</span></span>
+<span id="cb4-5">ot.oeis_bfile(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"A000045"</span>)            <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># 'b000045.txt'</span></span></code></pre></div></div>
+</section>
+<section id="citing-a-sequence" class="level2" data-number="4">
+<h2 data-number="4" data-anchor-id="citing-a-sequence"><span class="header-section-number">4</span> Citing a sequence</h2>
+<p><code>get_bibtex()</code> builds a BibTeX entry with the authors, the creation date, the title prefixed with the A-number and the URL:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">print</span>(seq.get_bibtex())</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb6-1"><span class="va" style="color: #111111;
+background-color: null;
+font-style: inherit;">@misc</span>{<span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">A000045</span>,</span>
+<span id="cb6-2">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">author</span>       = {N. J. A. Sloane},</span>
+<span id="cb6-3">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">title</span>        = {A000045: Fibonacci numbers},</span>
+<span id="cb6-4">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">howpublished</span> = {The {O}n-{L}ine {E}ncyclopedia of {I}nteger {S}equences},</span>
+<span id="cb6-5">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">year</span>         = {1964},</span>
+<span id="cb6-6">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">month</span>        = <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">jan</span>,</span>
+<span id="cb6-7">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">day</span>          = {01},</span>
+<span id="cb6-8">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">date</span>         = {1964-01-01},</span>
+<span id="cb6-9">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">url</span>          = {https://oeis.org/A000045}</span>
+<span id="cb6-10">}</span></code></pre></div></div>
+</section>
+<section id="b-files-read-plot-and-write" class="level2" data-number="5">
+<h2 data-number="5" data-anchor-id="b-files-read-plot-and-write"><span class="header-section-number">5</span> B-files: read, plot and write</h2>
+<p>A b-file holds many more terms than the sequence’s entry. <code>BFile</code> downloads and parses it, with integers of any size:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">from</span> oeis_tools <span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">import</span> BFile</span>
+<span id="cb7-2"></span>
+<span id="cb7-3">bfile <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> BFile(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"A000045"</span>)</span>
+<span id="cb7-4">bfile.get_bfile_data()      <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># list[int], or None if it cannot be fetched</span></span>
+<span id="cb7-5">bfile.get_bfile_indices()   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># the first column, n</span></span></code></pre></div></div>
+<p>and plots it as a line, joined points or a scatter, on its own axes or on yours:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">import</span> matplotlib.pyplot <span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">as</span> plt</span>
+<span id="cb8-2"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">from</span> oeis_tools <span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">import</span> BFile</span>
+<span id="cb8-3"></span>
+<span id="cb8-4">bfile <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> BFile(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"A000045"</span>)</span>
+<span id="cb8-5">fig, ax <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> plt.subplots()</span>
+<span id="cb8-6">bfile.plot_data(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">80</span>, ax<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span>ax, show<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="va" style="color: #111111;
+background-color: null;
+font-style: inherit;">False</span>, plot_style<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"scatter"</span>, color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"black"</span>)</span>
+<span id="cb8-7">bfile.plot_data(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">80</span>, ax<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span>ax, show<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="va" style="color: #111111;
+background-color: null;
+font-style: inherit;">False</span>, plot_style<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"joined"</span>, color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"orange"</span>)</span>
+<span id="cb8-8">plt.show()</span></code></pre></div></div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://www.energycode.org/projects/01-oeis-tools-py/fibonacci-scatter-vs-joined.png" class="img-fluid figure-img" style="width:80.0%" alt="Scatter and joined plot of the first 80 Fibonacci numbers, made with oeis-tools"></p>
+<figcaption>The first 80 Fibonacci numbers (A000045), scatter and joined</figcaption>
+</figure>
+</div>
+<p>And for a sequence you computed yourself, <code>create_bfile</code> writes the standard <code>n a(n)</code> format, ready to submit:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">from</span> oeis_tools.bfile <span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">import</span> create_bfile</span>
+<span id="cb9-2"></span>
+<span id="cb9-3">create_bfile(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"A213676"</span>, [<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">8</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">13</span>], offset<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)  <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># writes b213676.txt</span></span></code></pre></div></div>
+<hr>
+</section>
+<section id="errors" class="level2" data-number="6">
+<h2 data-number="6" data-anchor-id="errors"><span class="header-section-number">6</span> Errors</h2>
+<p>An invalid A-number raises <code>ValueError</code>; HTTP errors from the OEIS reach the caller; a b-file that cannot be fetched or parsed gives <code>None</code>; and plotting without data, or without matplotlib, raises <code>ValueError</code> or <code>ImportError</code>.</p>
+</section>
+<section id="license" class="level2" data-number="7">
+<h2 data-number="7" data-anchor-id="license"><span class="header-section-number">7</span> License</h2>
+<p><code>oeis-tools</code> is distributed under the <a href="https://github.com/oeistools/oeis-tools/blob/main/LICENSE">MIT License</a>.</p>
+</section>
+<section id="links" class="level2" data-number="8">
+<h2 data-number="8" data-anchor-id="links"><span class="header-section-number">8</span> Links</h2>
+<ul>
+<li><a href="https://github.com/oeistools/oeis-tools">GitHub - oeis-tools</a></li>
+<li><a href="https://pypi.org/project/oeis-tools/">oeis-tools on PyPI</a></li>
+<li><a href="https://oeistools.github.io/oeis-tools/">Documentation</a></li>
+<li><a href="../../projects/08-oeis-tools-R/index.html">The R package oeis.tools</a></li>
+<li><a href="https://oeis.org">The OEIS</a></li>
+</ul>
+
+
+<!-- -->
+
+</section>
+
+ ]]></description>
+  <category>Python</category>
+  <category>Package</category>
+  <category>Mathematics</category>
+  <category>OEIS</category>
+  <guid>https://www.energycode.org/projects/01-oeis-tools-py/</guid>
+  <pubDate>Tue, 08 Dec 2026 23:00:00 GMT</pubDate>
+  <media:content url="https://www.energycode.org/projects/01-oeis-tools-py/fibonacci-scatter-vs-joined.png" medium="image" type="image/png" height="115" width="144"/>
+</item>
+<item>
+  <title>it8612-hwmon, a Linux driver for the ITE IT8612E</title>
+  <dc:creator>Enrique Pérez Herrero</dc:creator>
+  <link>https://www.energycode.org/projects/10-it8612-hwmon/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p><a href="https://github.com/EnriquePH/it8612-hwmon/releases/latest"><img src="https://img.shields.io/github/v/release/EnriquePH/it8612-hwmon?label=version.png" class="img-fluid" alt="Version"></a> <a href="https://github.com/EnriquePH/it8612-hwmon/actions/workflows/build.yml"><img src="https://github.com/EnriquePH/it8612-hwmon/actions/workflows/build.yml/badge.svg" class="img-fluid" alt="build"></a> <a href="https://github.com/EnriquePH/it8612-hwmon#tested-hardware"><img src="https://img.shields.io/badge/tested%20on-kernel%206.12-blue" class="img-fluid" alt="Tested on kernel 6.12"></a> <a href="https://github.com/EnriquePH/it8612-hwmon/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-GPL--2.0--or--later-blue" class="img-fluid" alt="License: GPL-2.0-or-later"></a></p>
+<div class="quarto-figure quarto-figure-left">
+<figure class="figure">
+<p><img src="https://www.energycode.org/projects/10-it8612-hwmon/it8612-hwmon-logo.jpg" class="img-fluid quarto-figure quarto-figure-left figure-img" alt="it8612-hwmon logo" width="300"></p>
+</figure>
+</div>
+<section id="introduction" class="level2" data-number="1">
+<h2 data-number="1" data-anchor-id="introduction"><span class="header-section-number">1</span> Introduction</h2>
+<p><code>it8612-hwmon</code> is a lightweight, <strong>read-only Linux kernel driver</strong> for the ITE <strong>IT8612E Super I/O</strong> controller, responsible for monitoring hardware temperatures and fan speeds on certain OEM desktop motherboards.</p>
+<p>The IT8612E is not currently supported by the upstream Linux <code>it87</code> driver. Consequently, systems equipped with this controller may lack access to motherboard temperature sensors and fan monitoring through the standard Linux hardware monitoring subsystem.</p>
+<p>This driver provides native integration with the Linux <code>hwmon</code> framework, making hardware readings available to standard monitoring applications such as <code>lm-sensors</code>, Prometheus and Grafana.</p>
+<p>The driver has been successfully tested on an <strong>HP Pavilion 500-526ns</strong>, featuring an HP 2B35 motherboard and an AMD A8-6500 APU.</p>
+<p>Project source code, documentation and releases are available at <a href="https://github.com/EnriquePH/it8612-hwmon">GitHub: EnriquePH/it8612-hwmon</a>. The current release is <a href="https://github.com/EnriquePH/it8612-hwmon/releases/latest">0.4.0</a> (8 December 2026).</p>
+</section>
+<section id="the-problem" class="level2" data-number="2">
+<h2 data-number="2" data-anchor-id="the-problem"><span class="header-section-number">2</span> The problem</h2>
+<p>The IT8612E presents several compatibility issues under Linux:</p>
+<ul>
+<li><p><strong>Chip identification:</strong> <code>sensors-detect</code> detects the controller but cannot identify it, reporting: <code>Found unknown chip with ID 0x8612</code>.</p></li>
+<li><p><strong>Missing kernel support:</strong> Neither the upstream Linux <a href="https://docs.kernel.org/hwmon/it87.html"><code>it87</code> driver</a> nor the <a href="https://github.com/frankcrawford/it87">out-of-tree frankcrawford/it87 driver</a> explicitly supports the IT8612E device ID (<code>0x8612</code>). Consequently, loading <code>it87</code> normally fails with <code>No such device</code>.</p></li>
+<li><p><strong>Incomplete CPU temperature reporting:</strong> On AMD Family 15h processors, including the A-series APUs, <code>k10temp</code> exposes a Tctl reading that represents a thermal control value rather than a directly usable physical temperature measurement. On the tested system, this reading remains at zero under idle conditions.</p>
+<p>The actual CPU temperature is measured by a thermistor connected to the Super I/O controller, but this information is not accessible through the standard Linux drivers.</p></li>
+</ul>
+<p>A commonly used workaround is:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sudo</span> modprobe it87 force_id=0x8603</span></code></pre></div></div>
+<p>This forces the IT87 driver to treat the controller as an IT8603E. Although this approach works on the tested hardware, it relies on a compatibility override intended for testing and uses the existing driver’s initialization routines, which may modify controller configuration registers.</p>
+<p><code>it8612-hwmon</code> addresses this limitation by implementing dedicated support for the IT8612E and avoiding modifications to the hardware monitoring configuration.</p>
+</section>
+<section id="register-identification-without-a-datasheet" class="level2" data-number="3">
+<h2 data-number="3" data-anchor-id="register-identification-without-a-datasheet"><span class="header-section-number">3</span> Register identification without a datasheet</h2>
+<p>ITE does not publicly provide the IT8612E register-level documentation required for developing an independent monitoring driver.</p>
+<p>To establish the register map, the controller’s Environment Controller (EC) register space was experimentally investigated.</p>
+<p>All 256 registers were inspected using <code>isadump</code> under three operating conditions:</p>
+<ol type="1">
+<li>System at idle.</li>
+<li>CPU under sustained full load across all cores.</li>
+<li>System cooling down after the load test.</li>
+</ol>
+<p>Registers showing temperature-dependent variations were compared with available Linux sensor readings and the physical behaviour of the cooling system.</p>
+<p>The following register assignments were identified:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Register</th>
+<th style="text-align: right;">Idle</th>
+<th style="text-align: right;">Full load (90 s)</th>
+<th style="text-align: right;">Cooling</th>
+<th style="text-align: left;">Identified function</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>0x29</code></td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: left;">CPU thermistor (°C)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>0x2A</code></td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: left;">Motherboard temperature (°C)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>0x2B</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">Tctl, corresponding to <code>k10temp</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>0x0E</code>, <code>0x19</code></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: left;">Fan 2, approximately 935 RPM</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>0x0F</code>, <code>0x1A</code></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: left;">Fan 3, approximately 850 RPM</td>
+</tr>
+</tbody>
+</table>
+<p>The register layout is consistent with the IT87 family, particularly the IT8603E and IT8613E controllers.</p>
+<p>Cross-validation using the existing <code>it87</code> driver with <code>force_id=0x8603</code> produced equivalent hardware readings.</p>
+<section id="bios-fan-control" class="level3" data-number="3.1">
+<h3 data-number="3.1" data-anchor-id="bios-fan-control"><span class="header-section-number">3.1</span> BIOS fan control</h3>
+<p>The BIOS configures all three fan channels to operate in the controller’s autonomous hardware mode.</p>
+<p>Fan speed regulation is performed directly by the Super I/O controller, using Tctl as the control input. During testing, the fans remained operational at idle and increased their speed automatically as Tctl rose from approximately 25–30.</p>
+<p>This behaviour is important because it allows the Linux driver to remain entirely independent of the motherboard’s fan control logic.</p>
+</section>
+</section>
+<section id="driver-implementation-and-functionality" class="level2" data-number="4">
+<h2 data-number="4" data-anchor-id="driver-implementation-and-functionality"><span class="header-section-number">4</span> Driver implementation and functionality</h2>
+<p>The driver identifies the IT8612E using its native hardware ID (<code>0x8612</code>) and exposes the available monitoring channels through the standard Linux <code>hwmon</code> interface.</p>
+<p>This makes the sensor data accessible through:</p>
+<ul>
+<li><code>lm-sensors</code> (<code>sensors</code>).</li>
+<li><code>/sys/class/hwmon/</code>.</li>
+<li>Prometheus Node Exporter.</li>
+<li>Grafana and other monitoring applications compatible with Linux hwmon.</li>
+</ul>
+<p>Example output:</p>
+<pre class="text"><code>$ sensors it8612-isa-*
+
+it8612-isa-0600
+Adapter: ISA adapter
+fan1:           0 RPM
+fan2:         944 RPM
+fan3:         859 RPM
+temp1:        +28.0°C
+temp2:        +31.0°C
+temp3:         +1.0°C</code></pre>
+<p>What each sensor means depends on how the board is wired. For the HP 2B35, the repository’s <a href="https://github.com/EnriquePH/it8612-hwmon/blob/main/sensors.d/hp-2b35.conf"><code>sensors.d/hp-2b35.conf</code></a> labels them (copy it to <code>/etc/sensors.d/</code>): temp1 CPU, temp2 Board, temp3 Tctl, fan1 not connected.</p>
+<blockquote class="blockquote">
+<p><strong>Tctl is not a temperature.</strong> On AMD family 15h boards, temp3 carries the CPU’s Tctl, a control value relative to the throttling limit (70 on the A8-6500) that reads 0 at idle. <code>sensors</code> prints it with <code>°C</code>, because hwmon reports every temperature in millidegrees, but it is <strong>not</strong> degrees: temp1, the CPU thermistor, is the real CPU temperature.</p>
+</blockquote>
+<p>A fan count of <code>0xffff</code> reads as <strong>0 RPM</strong> (stopped or not connected); a count of <code>0</code> is not a valid reading and shows as <strong>N/A</strong>, as in <code>it87</code>. Since 0.3.0 the driver reads a fan count again if the chip updates it between its two bytes, and since 0.4.0 a counter that keeps changing returns <code>-EAGAIN</code> rather than a value that may mix two counts.</p>
+<section id="read-only-operation" class="level3" data-number="4.1">
+<h3 data-number="4.1" data-anchor-id="read-only-operation"><span class="header-section-number">4.1</span> Read-only operation</h3>
+<p>A fundamental design principle is that the driver <strong>never modifies the Environment Controller’s monitoring registers or fan control settings</strong>.</p>
+<p>The driver only reads the hardware monitoring data. Fan speed regulation remains entirely under the control of the Super I/O hardware and the existing BIOS configuration.</p>
+<p>The only hardware writes are those required by the standard Super I/O configuration protocol to locate and identify the controller during initialization. This access sequence follows the established approach used by <code>sensors-detect</code> and the Linux <code>it87</code> driver.</p>
+</section>
+<section id="code-quality-and-build-verification" class="level3" data-number="4.2">
+<h3 data-number="4.2" data-anchor-id="code-quality-and-build-verification"><span class="header-section-number">4.2</span> Code quality and build verification</h3>
+<p>The implementation has been checked against the Linux kernel coding standards.</p>
+<p>Verification results:</p>
+<ul>
+<li><code>checkpatch.pl --strict</code>: no errors, warnings or checks.</li>
+<li>Kernel build with <code>W=1</code>: no compiler warnings.</li>
+<li>Continuous integration (GitHub Actions, since 0.2.0) runs both on every push, on Ubuntu and against the Debian 13 kernel headers.</li>
+<li>Native device identification using ID <code>0x8612</code>.</li>
+<li>Standard Linux hwmon interface integration.</li>
+</ul>
+</section>
+<section id="thermal-and-fan-performance-test" class="level3" data-number="4.3">
+<h3 data-number="4.3" data-anchor-id="thermal-and-fan-performance-test"><span class="header-section-number">4.3</span> Thermal and fan performance test</h3>
+<p>The driver was validated during a ten-minute sustained CPU full-load test.</p>
+<p>Observed results:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: right;">Initial</th>
+<th style="text-align: right;">Sustained load</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">CPU temperature</td>
+<td style="text-align: right;">27 °C</td>
+<td style="text-align: right;">50 °C</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fan 2</td>
+<td style="text-align: right;">935 RPM</td>
+<td style="text-align: right;">2,122 RPM</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fan 3</td>
+<td style="text-align: right;">850 RPM</td>
+<td style="text-align: right;">1,366 RPM</td>
+</tr>
+</tbody>
+</table>
+<p>The results confirm that the CPU temperature increases as expected and that the motherboard automatically adjusts fan speeds without requiring any intervention from the Linux driver.</p>
+</section>
+</section>
+<section id="installation" class="level2" data-number="5">
+<h2 data-number="5" data-anchor-id="installation"><span class="header-section-number">5</span> Installation</h2>
+<section id="requirements" class="level3" data-number="5.1">
+<h3 data-number="5.1" data-anchor-id="requirements"><span class="header-section-number">5.1</span> Requirements</h3>
+<p>Linux <strong>6.4 or later</strong> (the driver uses the constant hwmon channel information of 6.4), its headers and, for automatic rebuilds on kernel updates, DKMS. Install the headers <strong>metapackage</strong>, which follows every kernel update, not the headers of one version (<code>linux-headers-$(uname -r)</code>): with those, the next kernel has no headers, DKMS cannot rebuild the module and the fans disappear from <code>sensors</code> after the reboot. On Debian:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sudo</span> apt install linux-headers-amd64 dkms build-essential git</span></code></pre></div></div>
+<p>On Ubuntu, <code>linux-headers-generic</code> instead of <code>linux-headers-amd64</code>. <code>sudo make dkms-install</code> warns if no headers metapackage is installed.</p>
+</section>
+<section id="build-and-try" class="level3" data-number="5.2">
+<h3 data-number="5.2" data-anchor-id="build-and-try"><span class="header-section-number">5.2</span> Build and try</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">git</span> clone https://github.com/EnriquePH/it8612-hwmon.git</span>
+<span id="cb4-2"><span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">cd</span> it8612-hwmon</span>
+<span id="cb4-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">make</span> build</span>
+<span id="cb4-4"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sudo</span> rmmod it87 <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&gt;</span>/dev/null   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># it87 with force_id would hold the same ports</span></span>
+<span id="cb4-5"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sudo</span> insmod ./it8612.ko</span>
+<span id="cb4-6"><span class="ex" style="color: null;
+background-color: null;
+font-style: inherit;">sensors</span> it8612-isa-<span class="pp" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">*</span></span></code></pre></div></div>
+</section>
+<section id="install-with-dkms" class="level3" data-number="5.3">
+<h3 data-number="5.3" data-anchor-id="install-with-dkms"><span class="header-section-number">5.3</span> Install with DKMS</h3>
+<p>For automatic rebuilding whenever a new kernel is installed, and loading at boot:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sudo</span> make dkms-install</span>
+<span id="cb5-2"><span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">echo</span> it8612 <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">|</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sudo</span> tee /etc/modules-load.d/it8612.conf</span></code></pre></div></div>
+<p>If you used the <code>it87 force_id</code> workaround, remove its configuration (for example the <code>options it87 force_id=…</code> line in <code>/etc/modprobe.d/</code>).</p>
+</section>
+<section id="upgrade-and-uninstall" class="level3" data-number="5.4">
+<h3 data-number="5.4" data-anchor-id="upgrade-and-uninstall"><span class="header-section-number">5.4</span> Upgrade and uninstall</h3>
+<p><code>make dkms-install</code> installs the new version first and removes the others only once it has installed, so a failed build leaves the working one in place:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">git</span> pull</span>
+<span id="cb6-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sudo</span> make dkms-install</span>
+<span id="cb6-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sudo</span> modprobe <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">-r</span> it8612 <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">&amp;&amp;</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sudo</span> modprobe it8612</span></code></pre></div></div>
+<p>To uninstall, <code>sudo make dkms-purge</code> (every version) and delete <code>/etc/modules-load.d/it8612.conf</code>.</p>
+</section>
+<section id="module-parameters" class="level3" data-number="5.5">
+<h3 data-number="5.5" data-anchor-id="module-parameters"><span class="header-section-number">5.5</span> Module parameters</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Default</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>force_id</code></td>
+<td>0</td>
+<td>Treat another ITE chip (ID <code>0x86xx</code> or <code>0x87xx</code>) as an IT8612E, with a warning in the log (testing only)</td>
+</tr>
+<tr class="even">
+<td><code>ignore_resource_conflict</code></td>
+<td>false</td>
+<td>Skip the ACPI resource check, with a warning in the log; the ports must still be free</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="tested-hardware" class="level2" data-number="6">
+<h2 data-number="6" data-anchor-id="tested-hardware"><span class="header-section-number">6</span> Tested hardware</h2>
+<p>The driver has been validated on the following hardware configuration:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Component</th>
+<th style="text-align: left;">Specification</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Computer</td>
+<td style="text-align: left;">HP Pavilion 500-526ns</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Motherboard</td>
+<td style="text-align: left;">HP 2B35</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">BIOS</td>
+<td style="text-align: left;">AMI 80.06 (2015)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Processor</td>
+<td style="text-align: left;">AMD A8-6500</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Super I/O</td>
+<td style="text-align: left;">ITE IT8612E</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Linux kernel</td>
+<td style="text-align: left;">6.12 (Debian 13)</td>
+</tr>
+</tbody>
+</table>
+<p>Testing on additional motherboards is encouraged.</p>
+<p>If you have a system equipped with an IT8612E, please consider submitting a GitHub issue including:</p>
+<ul>
+<li>Motherboard manufacturer and model.</li>
+<li>BIOS version.</li>
+<li>CPU model.</li>
+<li>Linux kernel version.</li>
+<li>Output of <code>sensors</code>.</li>
+<li>Register dump, if available.</li>
+</ul>
+<p>Additional hardware reports will help establish compatibility across different motherboard implementations.</p>
+</section>
+<section id="disclaimer" class="level2" data-number="7">
+<h2 data-number="7" data-anchor-id="disclaimer"><span class="header-section-number">7</span> Disclaimer</h2>
+<p>This software is provided <strong>AS IS, without warranty of any kind</strong>, in accordance with Sections 11 and 12 of the GNU General Public License.</p>
+<p>The driver has been tested on a single motherboard configuration. Its operation on other systems has not yet been verified.</p>
+<p>This driver is intended exclusively for hardware monitoring. It does not control fans, implement thermal protection mechanisms or replace the motherboard’s BIOS thermal management.</p>
+<p>Use it at your own risk.</p>
+<p>See the <a href="https://github.com/EnriquePH/it8612-hwmon#disclaimer">full disclaimer</a>.</p>
+</section>
+<section id="license" class="level2" data-number="8">
+<h2 data-number="8" data-anchor-id="license"><span class="header-section-number">8</span> License</h2>
+<p>This project is distributed under the <strong>GNU General Public License v2.0 or later (GPL-2.0-or-later)</strong>.</p>
+<p>Super I/O access follows the established implementation patterns used in the Linux kernel <code>drivers/hwmon/it87.c</code> driver.</p>
+</section>
+<section id="references-and-project-links" class="level2" data-number="9">
+<h2 data-number="9" data-anchor-id="references-and-project-links"><span class="header-section-number">9</span> References and project links</h2>
+<ul>
+<li><strong>Source code:</strong> <a href="https://github.com/EnriquePH/it8612-hwmon">EnriquePH/it8612-hwmon</a></li>
+<li><strong>Project documentation:</strong> <a href="https://enriqueph.github.io/it8612-hwmon/">it8612-hwmon</a></li>
+<li><strong>Linux kernel documentation:</strong> <a href="https://docs.kernel.org/hwmon/it87.html">IT87 hardware monitoring driver</a></li>
+<li><strong>Linux kernel documentation:</strong> <a href="https://docs.kernel.org/hwmon/">Hardware Monitoring (hwmon) subsystem</a></li>
+<li><strong>Related implementation:</strong> <a href="https://github.com/frankcrawford/it87">frankcrawford/it87</a></li>
+</ul>
+
+
+<!-- -->
+
+</section>
+
+ ]]></description>
+  <category>Linux</category>
+  <category>Hardware</category>
+  <category>C</category>
+  <guid>https://www.energycode.org/projects/10-it8612-hwmon/</guid>
+  <pubDate>Fri, 20 Nov 2026 23:00:00 GMT</pubDate>
+  <media:content url="https://www.energycode.org/projects/10-it8612-hwmon/it8612-hwmon-logo.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+  <title>R Package MAC.address on CRAN</title>
+  <dc:creator>Enrique Pérez Herrero</dc:creator>
+  <link>https://www.energycode.org/projects/09-mac-address/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p><a href="https://CRAN.R-project.org/package=MAC.address"><img src="https://www.r-pkg.org/badges/version/MAC.address" class="img-fluid" alt="CRAN status"></a> <a href="https://github.com/EnriquePH/mac-address/actions/workflows/R-CMD-check.yaml"><img src="https://github.com/EnriquePH/mac-address/actions/workflows/R-CMD-check.yaml/badge.svg" class="img-fluid" alt="R-CMD-check"></a> <a href="https://www.r-project.org/"><img src="https://img.shields.io/badge/R-%E2%89%A5%204.0.0-276dc3" class="img-fluid" alt="R ≥ 4.0.0"></a> <a href="https://github.com/EnriquePH/mac-address/blob/main/DESCRIPTION"><img src="https://img.shields.io/badge/dependencies-base%20R%20only-brightgreen.png" class="img-fluid" alt="Dependencies: base R only"></a> <a href="https://github.com/EnriquePH/mac-address/blob/main/LICENSE.md"><img src="https://img.shields.io/badge/license-MIT-green.png" class="img-fluid" alt="License: MIT"></a></p>
+<div class="quarto-figure quarto-figure-left">
+<figure class="figure">
+<p><img src="https://www.energycode.org/projects/09-mac-address/mac-address-logo.png" class="img-fluid quarto-figure quarto-figure-left figure-img" alt="MAC.address logo" width="480"></p>
+</figure>
+</div>
+<section id="introduction" class="level2" data-number="1">
+<h2 data-number="1" data-anchor-id="introduction"><span class="header-section-number">1</span> Introduction</h2>
+<p>A <strong>MAC (Media Access Control) address</strong> is the 48-bit hardware identifier of a network interface, usually written as six hexadecimal bytes such as <code>00:00:5E:00:53:2A</code>. The first bytes identify the manufacturer: they are a block assigned by the <a href="https://regauth.standards.ieee.org/standards-ra-web/pub/view.html#registries">IEEE Registration Authority</a>.</p>
+<p><code>MAC.address</code> is an R package to work with these addresses: list the ones of your own device and of your local network, extract them from text, validate and normalize them, and find out who made the device. Version <strong>0.1.0</strong> is now available on <strong>CRAN</strong>, and it depends only on base R.</p>
+<p><a href="https://CRAN.R-project.org/package=MAC.address" class="uri">https://CRAN.R-project.org/package=MAC.address</a></p>
+<hr>
+</section>
+<section id="installation" class="level2" data-number="2">
+<h2 data-number="2" data-anchor-id="installation"><span class="header-section-number">2</span> Installation</h2>
+<p>Requires <strong>R ≥ 4.0.0</strong>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># From CRAN</span></span>
+<span id="cb1-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">install.packages</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"MAC.address"</span>)</span>
+<span id="cb1-3"></span>
+<span id="cb1-4"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Development version, from GitHub</span></span>
+<span id="cb1-5"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># install.packages("remotes")</span></span>
+<span id="cb1-6">remotes<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">install_github</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"EnriquePH/mac-address"</span>)</span>
+<span id="cb1-7"></span>
+<span id="cb1-8"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(MAC.address)</span></code></pre></div></div>
+<hr>
+</section>
+<section id="examples" class="level2" data-number="3">
+<h2 data-number="3" data-anchor-id="examples"><span class="header-section-number">3</span> Examples</h2>
+<section id="addresses-of-this-device-and-its-network" class="level3" data-number="3.1">
+<h3 data-number="3.1" data-anchor-id="addresses-of-this-device-and-its-network"><span class="header-section-number">3.1</span> Addresses of this device and its network</h3>
+<p><code>get_MAC()</code> returns the MAC addresses of the local network interfaces, named by interface, on Linux, macOS and Windows:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">get_MAC</span>()</span>
+<span id="cb2-2"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt;            enp3s0f1              wlp2s0</span></span>
+<span id="cb2-3"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; "9C:5C:8E:12:34:56" "10:02:B5:AB:CD:EF"</span></span></code></pre></div></div>
+<p><code>get_arp_table()</code> reads the ARP cache: the IP and MAC addresses of the neighbors your computer has talked to. Combined with <code>lookup_vendor()</code> it tells you what kind of devices are on the network:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1">arp <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">get_arp_table</span>()</span>
+<span id="cb3-2">arp<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>vendor <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">lookup_vendor</span>(arp<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>mac)</span>
+<span id="cb3-3">arp</span>
+<span id="cb3-4"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt;            ip               mac interface        vendor</span></span>
+<span id="cb3-5"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; 1 192.168.1.1 D4:61:95:00:11:22    wlp2s0 zte corporation</span></span></code></pre></div></div>
+<p>Both functions only read the local network configuration; they do not send any packets.</p>
+</section>
+<section id="search-validate-and-normalize" class="level3" data-number="3.2">
+<h3 data-number="3.2" data-anchor-id="search-validate-and-normalize"><span class="header-section-number">3.2</span> Search, validate and normalize</h3>
+<p><code>search_MAC()</code> extracts addresses from free text in colon, hyphen and Cisco dotted notation, and can convert them all to a common format:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1">txt <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"eth0 00:00:5e:00:53:2a, wlan0 00-1A-2B-3C-4D-5E, switch 001a.2b3c.4d5f"</span></span>
+<span id="cb4-2"></span>
+<span id="cb4-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">search_MAC</span>(txt)</span>
+<span id="cb4-4"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; [1] "00:00:5E:00:53:2A" "00-1A-2B-3C-4D-5E" "001A.2B3C.4D5F"</span></span>
+<span id="cb4-5"></span>
+<span id="cb4-6"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">search_MAC</span>(txt, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">normalize =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>)</span>
+<span id="cb4-7"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; [1] "00:00:5E:00:53:2A" "00:1A:2B:3C:4D:5E" "00:1A:2B:3C:4D:5F"</span></span>
+<span id="cb4-8"></span>
+<span id="cb4-9"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">is_MAC</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"00:00:5E:00:53:2A"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"00:00:5E:00:53"</span>))</span>
+<span id="cb4-10"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; [1]  TRUE FALSE</span></span>
+<span id="cb4-11"></span>
+<span id="cb4-12"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">normalize_MAC</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"0000.5e00.532a"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">sep =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"-"</span>)</span>
+<span id="cb4-13"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; [1] "00-00-5E-00-53-2A"</span></span></code></pre></div></div>
+</section>
+<section id="who-made-this-device" class="level3" data-number="3.3">
+<h3 data-number="3.3" data-anchor-id="who-made-this-device"><span class="header-section-number">3.3</span> Who made this device?</h3>
+<p><code>lookup_vendor()</code> identifies the manufacturer using the IEEE <strong>MA-L</strong> (the classic 24-bit OUI), <strong>MA-M</strong> (28-bit) and <strong>MA-S</strong> (36-bit) registries. They are downloaded once by <code>get_oui_registry()</code> and cached with <code>tools::R_user_dir()</code>, so later lookups work offline:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">lookup_vendor</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">get_MAC</span>())</span>
+<span id="cb5-2"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; [1] "ASUSTek COMPUTER INC." "Intel Corporate"</span></span></code></pre></div></div>
+</section>
+<section id="address-bits-and-conversions" class="level3" data-number="3.4">
+<h3 data-number="3.4" data-anchor-id="address-bits-and-conversions"><span class="header-section-number">3.4</span> Address bits and conversions</h3>
+<p>Two bits of the first byte carry meaning. The <strong>multicast</strong> bit marks group addresses, and the <strong>locally administered</strong> bit marks addresses that were not assigned by the IEEE, such as the randomized addresses of phones or the ones of virtual machines, so they will not have a vendor:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">is_local_MAC</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"DA:A1:19:00:00:00"</span>)</span>
+<span id="cb6-2"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; [1] TRUE</span></span>
+<span id="cb6-3"></span>
+<span id="cb6-4"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">is_multicast_MAC</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"01:00:5E:00:00:FB"</span>)</span>
+<span id="cb6-5"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; [1] TRUE</span></span>
+<span id="cb6-6"></span>
+<span id="cb6-7"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Random locally administered addresses, e.g. for virtual machines</span></span>
+<span id="cb6-8"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">set.seed</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)</span>
+<span id="cb6-9"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">random_MAC</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)</span>
+<span id="cb6-10"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; [1] "FA:80:D6:D1:E0:69" "42:A1:2A:BA:54:B5"</span></span></code></pre></div></div>
+<p><code>eui64_MAC()</code> derives the IPv6 interface identifier (modified EUI-64, <a href="https://www.rfc-editor.org/rfc/rfc4291#appendix-A">RFC 4291</a>) and the link-local address of an interface:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">eui64_MAC</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"00:00:5E:00:53:2A"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">link_local =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>)</span>
+<span id="cb7-2"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; [1] "fe80::200:5eff:fe00:532a"</span></span></code></pre></div></div>
+<hr>
+</section>
+</section>
+<section id="main-functions" class="level2" data-number="4">
+<h2 data-number="4" data-anchor-id="main-functions"><span class="header-section-number">4</span> Main functions</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>get_MAC()</code></td>
+<td>MAC addresses of the local network interfaces</td>
+</tr>
+<tr class="even">
+<td><code>get_arp_table()</code></td>
+<td>IP and MAC addresses of the neighbors in the ARP cache</td>
+</tr>
+<tr class="odd">
+<td><code>search_MAC()</code></td>
+<td>Extract MAC addresses from text</td>
+</tr>
+<tr class="even">
+<td><code>is_MAC()</code></td>
+<td>Check whether strings are valid MAC addresses</td>
+</tr>
+<tr class="odd">
+<td><code>normalize_MAC()</code></td>
+<td>Convert to a common notation (<code>XX:XX:XX:XX:XX:XX</code> by default)</td>
+</tr>
+<tr class="even">
+<td><code>is_local_MAC()</code></td>
+<td>Check the locally administered bit</td>
+</tr>
+<tr class="odd">
+<td><code>is_multicast_MAC()</code></td>
+<td>Check the multicast (group) bit</td>
+</tr>
+<tr class="even">
+<td><code>random_MAC()</code></td>
+<td>Generate random (by default locally administered) addresses</td>
+</tr>
+<tr class="odd">
+<td><code>eui64_MAC()</code></td>
+<td>IPv6 modified EUI-64 identifier and link-local address</td>
+</tr>
+<tr class="even">
+<td><code>get_oui_registry()</code></td>
+<td>Download (and cache) the IEEE MA-L, MA-M and MA-S registries</td>
+</tr>
+<tr class="odd">
+<td><code>lookup_vendor()</code></td>
+<td>Organization that owns each MAC address block</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="license" class="level2" data-number="5">
+<h2 data-number="5" data-anchor-id="license"><span class="header-section-number">5</span> License</h2>
+<p>The package is distributed under the <a href="https://github.com/EnriquePH/mac-address/blob/main/LICENSE.md">MIT License</a>.</p>
+</section>
+<section id="links" class="level2" data-number="6">
+<h2 data-number="6" data-anchor-id="links"><span class="header-section-number">6</span> Links</h2>
+<ul>
+<li><a href="https://CRAN.R-project.org/package=MAC.address">CRAN - MAC.address</a></li>
+<li><a href="https://github.com/EnriquePH/mac-address">GitHub - EnriquePH/mac-address</a></li>
+<li><a href="https://enriqueph.github.io/mac-address/">Documentation (pkgdown)</a></li>
+<li><a href="https://regauth.standards.ieee.org/standards-ra-web/pub/view.html#registries">IEEE Registration Authority - registries</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc4291#appendix-A">RFC 4291, appendix A - modified EUI-64</a></li>
+</ul>
+
+
+<!-- -->
+
+</section>
+
+ ]]></description>
+  <category>R</category>
+  <category>Package</category>
+  <category>Networking</category>
+  <guid>https://www.energycode.org/projects/09-mac-address/</guid>
+  <pubDate>Sun, 25 Oct 2026 23:00:00 GMT</pubDate>
+  <media:content url="https://www.energycode.org/projects/09-mac-address/mac-address-logo.png" medium="image" type="image/png" height="72" width="144"/>
+</item>
+<item>
+  <title>R Package oeis.tools on CRAN</title>
+  <dc:creator>Enrique Pérez Herrero</dc:creator>
+  <link>https://www.energycode.org/projects/08-oeis-tools-R/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p><a href="https://CRAN.R-project.org/package=oeis.tools"><img src="https://www.r-pkg.org/badges/version/oeis.tools" class="img-fluid" alt="CRAN"></a> <a href="https://github.com/oeistools/oeis-tools-R/actions/workflows/R-CMD-check.yaml"><img src="https://github.com/oeistools/oeis-tools-R/actions/workflows/R-CMD-check.yaml/badge.svg" class="img-fluid" alt="R-CMD-check"></a> <a href="https://www.r-project.org/"><img src="https://img.shields.io/badge/R-%E2%89%A5%204.1.0-276dc3" class="img-fluid" alt="R ≥ 4.1.0"></a> <a href="https://github.com/oeistools/oeis-tools-R/blob/main/LICENSE.md"><img src="https://img.shields.io/badge/license-MIT-blue.png" class="img-fluid" alt="License: MIT"></a></p>
+<section id="introduction" class="level2" data-number="1">
+<h2 data-number="1" data-anchor-id="introduction"><span class="header-section-number">1</span> Introduction</h2>
+<p><code>oeis.tools</code> is an R package to query the <a href="https://oeis.org">On-Line Encyclopedia of Integer Sequences</a> (OEIS) from R code. It is the R counterpart of the Python <a href="../../projects/01-oeis-tools-py/index.html"><code>oeis-tools</code></a> package, and version <strong>0.3.1</strong> is now available on <strong>CRAN</strong>, so it no longer has to be installed from GitHub.</p>
+<p><a href="https://CRAN.R-project.org/package=oeis.tools" class="uri">https://CRAN.R-project.org/package=oeis.tools</a></p>
+<hr>
+</section>
+<section id="installation" class="level2" data-number="2">
+<h2 data-number="2" data-anchor-id="installation"><span class="header-section-number">2</span> Installation</h2>
+<p>Requires <strong>R ≥ 4.1.0</strong>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">install.packages</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"oeis.tools"</span>)</span>
+<span id="cb1-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(oeis.tools)</span></code></pre></div></div>
+<hr>
+</section>
+<section id="examples" class="level2" data-number="3">
+<h2 data-number="3" data-anchor-id="examples"><span class="header-section-number">3</span> Examples</h2>
+<section id="reading-a-sequence" class="level3" data-number="3.1">
+<h3 data-number="3.1" data-anchor-id="reading-a-sequence"><span class="header-section-number">3.1</span> Reading a sequence</h3>
+<p><code>Sequence()</code> downloads the OEIS entry of a sequence and exposes its fields (name, keywords, formulas, programs, cross-references…):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1">fib <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">Sequence</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"A000045"</span>)</span>
+<span id="cb2-2"></span>
+<span id="cb2-3">fib<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>name</span>
+<span id="cb2-4"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; [1] "Fibonacci numbers: F(n) = F(n-1) + F(n-2) with F(0) = 0 and F(1) = 1."</span></span>
+<span id="cb2-5"></span>
+<span id="cb2-6">fib<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>keyword</span>
+<span id="cb2-7"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; [1] "nonn"    "core"    "nice"    "easy"    "hear"    "changed"</span></span></code></pre></div></div>
+</section>
+<section id="cross-references-and-citations" class="level3" data-number="3.2">
+<h3 data-number="3.2" data-anchor-id="cross-references-and-citations"><span class="header-section-number">3.2</span> Cross-references and citations</h3>
+<p><code>get_xref_ids()</code> returns the A-numbers cited in the <code>%Y</code> lines of the entry, and <code>get_bibtex()</code> builds a BibTeX record ready to paste into a paper:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">head</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">get_xref_ids</span>(fib))</span>
+<span id="cb3-2"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; [1] "A001622" "A039834" "A001519" "A001906" "A001690" "A000213"</span></span>
+<span id="cb3-3"></span>
+<span id="cb3-4"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">cat</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">get_bibtex</span>(fib))</span>
+<span id="cb3-5"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; @misc{A000045,</span></span>
+<span id="cb3-6"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt;   author       = {N. J. A. Sloane},</span></span>
+<span id="cb3-7"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt;   title        = {A000045: Fibonacci numbers: F(n) = F(n-1) + F(n-2) with F(0) = 0 and F(1) = 1.},</span></span>
+<span id="cb3-8"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt;   howpublished = {The {O}n-{L}ine {E}ncyclopedia of {I}nteger {S}equences},</span></span>
+<span id="cb3-9"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt;   year         = {1991},</span></span>
+<span id="cb3-10"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt;   ...</span></span>
+<span id="cb3-11"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt;   url          = {https://oeis.org/A000045}</span></span>
+<span id="cb3-12"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; }</span></span></code></pre></div></div>
+</section>
+<section id="downloading-and-plotting-b-files" class="level3" data-number="3.3">
+<h3 data-number="3.3" data-anchor-id="downloading-and-plotting-b-files"><span class="header-section-number">3.3</span> Downloading and plotting b-files</h3>
+<p><code>BFile()</code> downloads the b-file of a sequence (the long list of terms), and <code>plot_data()</code> draws it with <code>ggplot2</code>. With <code>return_plot = TRUE</code> it returns the plot object, so it can be themed and saved like any other <code>ggplot</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(ggplot2)</span>
+<span id="cb4-2"></span>
+<span id="cb4-3">psi <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">BFile</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"A001615"</span>)</span>
+<span id="cb4-4"></span>
+<span id="cb4-5">p <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">plot_data</span>(psi, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">n =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1000</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">plot_style =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"scatter"</span>,</span>
+<span id="cb4-6">              <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">show =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">FALSE</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">return_plot =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>,</span>
+<span id="cb4-7">              <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">color =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#1f6fb2"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.8</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb4-8">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">theme_minimal</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">base_size =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">13</span>)</span>
+<span id="cb4-9"></span>
+<span id="cb4-10"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggsave</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"dedekind-psi-A001615.png"</span>, p, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">width =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">7</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">height =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4.2</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">dpi =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">150</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">bg =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"white"</span>)</span></code></pre></div></div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://www.energycode.org/projects/08-oeis-tools-R/dedekind-psi-A001615.png" class="img-fluid figure-img" alt="Scatter plot of the Dedekind psi function for n up to 1000: points fan out in straight rays from the origin, the lowest ray psi(n) = n + 1 formed by the primes"></p>
+<figcaption>Dedekind psi function <img src="https://latex.codecogs.com/png.latex?%5Cpsi(n)%20=%20n%20%5Cprod_%7Bp%20%5Cmid%20n%7D%20(1%20+%201/p)"> (A001615) for <img src="https://latex.codecogs.com/png.latex?n%20%5Cle%201000">, plotted with <code>plot_data()</code></figcaption>
+</figure>
+</div>
+<p>The points fall on rays through the origin: the lowest one, <img src="https://latex.codecogs.com/png.latex?%5Cpsi(p)%20=%20p%20+%201">, is made of the primes, and the steeper rays collect the numbers that share the same set of small prime factors.</p>
+<hr>
+</section>
+</section>
+<section id="writing-a-b-file" class="level2" data-number="4">
+<h2 data-number="4" data-anchor-id="writing-a-b-file"><span class="header-section-number">4</span> Writing a b-file</h2>
+<p>For a sequence you computed yourself, <code>create_bfile()</code> writes the standard <code>n a(n)</code> format. Since 0.3.1 it never writes to the working directory on its own: <code>output_path</code> (a directory or a file) must be given.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">create_bfile</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"A213676"</span>, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">8</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">13</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">offset =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>,</span>
+<span id="cb5-2">             <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">output_path =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">tempdir</span>())</span></code></pre></div></div>
+</section>
+<section id="when-the-oeis-cannot-be-reached" class="level2" data-number="5">
+<h2 data-number="5" data-anchor-id="when-the-oeis-cannot-be-reached"><span class="header-section-number">5</span> When the OEIS cannot be reached</h2>
+<p>The OEIS may refuse requests from some cloud and CI hosts. <code>oeis_available()</code> (new in 0.3.1) says whether it answers, so a script or a vignette can skip the network parts; network and HTTP failures raise an error that names the URL, and <code>Sequence()</code> says clearly when an entry does not exist.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span> (<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">oeis_available</span>()) {</span>
+<span id="cb6-2">  fib <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">Sequence</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"A000045"</span>)</span>
+<span id="cb6-3">}</span></code></pre></div></div>
+<hr>
+</section>
+<section id="arbitrary-precision" class="level2" data-number="6">
+<h2 data-number="6" data-anchor-id="arbitrary-precision"><span class="header-section-number">6</span> Arbitrary precision</h2>
+<p>Terms are stored as <code>gmp::bigz</code> integers, so sequences whose values grow beyond <img src="https://latex.codecogs.com/png.latex?2%5E%7B53%7D">, the largest range where a <code>double</code> represents every integer exactly, keep all their digits:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">head</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">get_bfile_data</span>(psi))</span>
+<span id="cb7-2"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; Big Integer ('bigz') object of length 6:</span></span>
+<span id="cb7-3"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; [1] 1  3  4  6  6  12</span></span></code></pre></div></div>
+<p>When the terms are too large to convert to numbers, <code>plot_data()</code> switches to a <img src="https://latex.codecogs.com/png.latex?%5Coperatorname%7Bsign%7D(a_n)%5Clog_%7B10%7D%7Ca_n%7C"> scale automatically.</p>
+<hr>
+</section>
+<section id="main-functions" class="level2" data-number="7">
+<h2 data-number="7" data-anchor-id="main-functions"><span class="header-section-number">7</span> Main functions</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Sequence()</code></td>
+<td>Download an OEIS entry and its fields</td>
+</tr>
+<tr class="even">
+<td><code>BFile()</code></td>
+<td>Download the b-file (terms) of a sequence</td>
+</tr>
+<tr class="odd">
+<td><code>get_xref_ids()</code></td>
+<td>A-numbers cross-referenced by a sequence</td>
+</tr>
+<tr class="even">
+<td><code>get_bibtex()</code></td>
+<td>BibTeX citation of a sequence</td>
+</tr>
+<tr class="odd">
+<td><code>plot_data()</code></td>
+<td>Plot the terms of a b-file with <code>ggplot2</code></td>
+</tr>
+<tr class="even">
+<td><code>create_bfile()</code></td>
+<td>Write a b-file of your own terms</td>
+</tr>
+<tr class="odd">
+<td><code>get_graph_image()</code></td>
+<td>The OEIS graph of a sequence, shown inline in Jupyter</td>
+</tr>
+<tr class="even">
+<td><code>oeis_available()</code></td>
+<td>Whether the OEIS web service can be reached</td>
+</tr>
+<tr class="odd">
+<td><code>check_id()</code>, <code>oeis_url()</code></td>
+<td>Check an A-number and build its URLs</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="license" class="level2" data-number="8">
+<h2 data-number="8" data-anchor-id="license"><span class="header-section-number">8</span> License</h2>
+<p>The package is distributed under the <a href="https://github.com/oeistools/oeis-tools-R/blob/main/LICENSE.md">MIT License</a>. OEIS content is available under the <a href="https://oeis.org/LICENSE">OEIS End-User License Agreement</a> (CC BY-SA 4.0).</p>
+</section>
+<section id="links" class="level2" data-number="9">
+<h2 data-number="9" data-anchor-id="links"><span class="header-section-number">9</span> Links</h2>
+<ul>
+<li><a href="https://CRAN.R-project.org/package=oeis.tools">CRAN - oeis.tools</a></li>
+<li><a href="https://github.com/oeistools/oeis-tools-R">GitHub - oeistools/oeis-tools-R</a></li>
+<li><a href="https://github.com/oeistools/oeis-tools">GitHub - oeistools/oeis-tools (Python)</a></li>
+<li><a href="../../projects/01-oeis-tools-py/index.html">The Python package oeis-tools</a></li>
+<li><a href="https://oeis.org">The On-Line Encyclopedia of Integer Sequences</a></li>
+</ul>
+
+
+<!-- -->
+
+</section>
+
+ ]]></description>
+  <category>R</category>
+  <category>Package</category>
+  <category>Mathematics</category>
+  <category>OEIS</category>
+  <guid>https://www.energycode.org/projects/08-oeis-tools-R/</guid>
+  <pubDate>Mon, 12 Oct 2026 22:00:00 GMT</pubDate>
+  <media:content url="https://www.energycode.org/projects/08-oeis-tools-R/dedekind-psi-A001615.png" medium="image" type="image/png" height="86" width="144"/>
+</item>
+<item>
+  <title>LUNAR-ORBITER-ATLAS</title>
+  <dc:creator>Enrique Pérez Herrero</dc:creator>
+  <link>https://www.energycode.org/projects/07-lunar-orbiter-atlas/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p><a href="https://github.com/EnriquePH/LUNAR-ORBITER-ATLAS/actions/workflows/ci.yml"><img src="https://github.com/EnriquePH/LUNAR-ORBITER-ATLAS/actions/workflows/ci.yml/badge.svg" class="img-fluid" alt="CI"></a> <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.10%2B-blue" class="img-fluid" alt="Python"></a> <a href="https://github.com/EnriquePH/LUNAR-ORBITER-ATLAS/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.png" class="img-fluid" alt="License: MIT"></a> <a href="https://enriqueph.github.io/LUNAR-ORBITER-ATLAS/"><img src="https://img.shields.io/badge/docs-GitHub%20Pages-blue.png" class="img-fluid" alt="Documentation"></a></p>
+<div class="quarto-figure quarto-figure-left">
+<figure class="figure">
+<p><img src="https://www.energycode.org/projects/07-lunar-orbiter-atlas/lunar-orbiter-atlas-logo.png" class="img-fluid quarto-figure quarto-figure-left figure-img" alt="LUNAR-ORBITER-ATLAS logo" width="220"></p>
+</figure>
+</div>
+<section id="introduction" class="level2" data-number="1">
+<h2 data-number="1" data-anchor-id="introduction"><span class="header-section-number">1</span> Introduction</h2>
+<p>Between 1966 and 1967, NASA sent five <strong>Lunar Orbiter</strong> spacecraft to map the Moon and pick safe landing sites for Apollo. Their cameras returned hundreds of frames that are still some of the most beautiful pictures of the lunar surface. The <a href="https://www.lpi.usra.edu/resources/lunarorbiter/">Lunar and Planetary Institute (LPI)</a> keeps them online, frame by frame, with the metadata of every shot.</p>
+<p><strong>LUNAR-ORBITER-ATLAS</strong> is a local web app, written in Python with <a href="https://dash.plotly.com/">Dash</a> and <a href="https://plotly.com/python/">Plotly</a>, that puts those photographs back where they were taken: on an interactive 3D Moon.</p>
+<p><a href="https://github.com/EnriquePH/LUNAR-ORBITER-ATLAS" class="uri">https://github.com/EnriquePH/LUNAR-ORBITER-ATLAS</a></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://www.energycode.org/projects/07-lunar-orbiter-atlas/mission-4.webp" class="img-fluid figure-img" alt="Screenshot of the atlas showing the Lunar Orbiter 4 mosaic on the 3D globe and frame 4114 in the side panel"></p>
+<figcaption>Lunar Orbiter 4 mosaic: high-altitude frames covering the near side of the Moon</figcaption>
+</figure>
+</div>
+<hr>
+</section>
+<section id="features" class="level2" data-number="2">
+<h2 data-number="2" data-anchor-id="features"><span class="header-section-number">2</span> Features</h2>
+<ul>
+<li><strong>Mission mosaic.</strong> Every frame of the selected mission (890 frames over the five missions) is projected onto the part of the Moon it photographed and labelled with its frame ID.</li>
+<li><strong>Picking photos.</strong> Click a photo, choose it from the selector, type its ID or press <strong>Random</strong> to show it in the side panel.</li>
+<li><strong>Close-up navigation.</strong> Rotation and zoom slow down near the surface, and the camera can come down to about 17 km above it.</li>
+<li><strong>Frame details.</strong> LPI preview, principal point, spacecraft altitude and position, illumination angles (sun azimuth, incidence, emission, phase), camera (80 mm or 610 mm) and ground footprint in km.</li>
+<li><strong>Export.</strong> Download the loaded frames of a mission as <strong>CSV</strong> (metadata and geometry) or <strong>GeoJSON</strong> (projected footprints as polygons).</li>
+<li><strong>Reference tabs.</strong> Short facts about the Moon and the Lunar Orbiter program, summarised from Wikipedia.</li>
+<li><strong>English and Spanish.</strong> Switch with the <strong>ES | EN</strong> control, or open <code>?lang=en</code> / <code>?lang=es</code>.</li>
+</ul>
+<hr>
+</section>
+<section id="how-photos-are-placed" class="level2" data-number="3">
+<h2 data-number="3" data-anchor-id="how-photos-are-placed"><span class="header-section-number">3</span> How photos are placed</h2>
+<p>The interesting part is geometry. A photo is not just pasted on the globe: each frame is projected <strong>from the spacecraft</strong>. Every pixel becomes a ray that starts at the spacecraft position published by the LPI, goes through the camera aimed at the principal point, and lands where it meets the Moon. So oblique and high-altitude shots cover the area they really saw, and pixels that look past the limb are dropped.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Aspect</th>
+<th>How it is handled</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Camera</strong></td>
+<td>The 80 mm medium-resolution frame (55 × 65 mm) when the gallery has one, otherwise the middle third of the 610 mm high-resolution frame. From 46 km the model covers 31.7 × 37.5 km, against the documented 31.6 × 37.4 km.</td>
+</tr>
+<tr class="even">
+<td><strong>Check</strong></td>
+<td>For the 890 frames, the emission angle implied by the spacecraft position matches the LPI’s with a median error of 0.06°. The 22 frames whose metadata disagree by more than 5° fall back to a simple north-up patch.</td>
+</tr>
+<tr class="odd">
+<td><strong>Orientation</strong></td>
+<td>The image rotation is not published: near-vertical frames are drawn north-up, oblique ones level with the horizon, and high-altitude frames are turned so their black sky falls off the Moon.</td>
+</tr>
+<tr class="even">
+<td><strong>Limits</strong></td>
+<td>Terrain relief and lens distortion are ignored; positions are as good as the published metadata.</td>
+</tr>
+</tbody>
+</table>
+<p>The coordinate conversions are public, so they can be reused in other projects: <code>selenographic_to_cartesian</code> and <code>cartesian_to_selenographic</code> in <code>orbiter.globe</code>.</p>
+<hr>
+</section>
+<section id="installation" class="level2" data-number="4">
+<h2 data-number="4" data-anchor-id="installation"><span class="header-section-number">4</span> Installation</h2>
+<p>Requires <strong>Python ≥ 3.10</strong>, on Linux or macOS.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">git</span> clone https://github.com/EnriquePH/LUNAR-ORBITER-ATLAS.git</span>
+<span id="cb1-2"><span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">cd</span> LUNAR-ORBITER-ATLAS</span>
+<span id="cb1-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">make</span> install   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># create .venv and install the app</span></span>
+<span id="cb1-4"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">make</span> download  <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># optional: fetch all 890 photos now (MISSIONS="1 4" to limit)</span></span>
+<span id="cb1-5"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">make</span> run       <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># start the app</span></span></code></pre></div></div>
+<p>Then open <a href="http://127.0.0.1:8202/" class="uri">http://127.0.0.1:8202/</a> (the port is fixed and can be changed in <code>config.json</code>). Without <code>make</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><span class="ex" style="color: null;
+background-color: null;
+font-style: inherit;">python3</span> <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">-m</span> venv .venv</span>
+<span id="cb2-2"><span class="ex" style="color: null;
+background-color: null;
+font-style: inherit;">.venv/bin/python</span> <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">-m</span> pip install <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">-e</span> .</span>
+<span id="cb2-3"><span class="ex" style="color: null;
+background-color: null;
+font-style: inherit;">.venv/bin/lunar-orbiter</span></span></code></pre></div></div>
+<p>The first time a mission is shown, the app downloads the LPI page and thumbnail of each frame (about 200 per mission) and caches them in <code>data/lpi/</code>, politely: three workers and at most four requests per second. Later runs work from disk.</p>
+<hr>
+</section>
+<section id="exported-files" class="level2" data-number="5">
+<h2 data-number="5" data-anchor-id="exported-files"><span class="header-section-number">5</span> Exported files</h2>
+<ul>
+<li><strong>CSV</strong>: one row per frame with the LPI metadata (principal point, spacecraft position, illumination angles, preview URL), plus <code>camera</code>, <code>footprint_width_km</code>, <code>footprint_height_km</code>, <code>projected</code> and <code>implied_emission_angle</code>.</li>
+<li><strong>GeoJSON</strong>: a <code>FeatureCollection</code> with one polygon per frame, following the outline drawn on the globe. Coordinates are selenographic degrees, east and north positive, <strong>not</strong> WGS 84.</li>
+</ul>
+<hr>
+</section>
+<section id="license" class="level2" data-number="6">
+<h2 data-number="6" data-anchor-id="license"><span class="header-section-number">6</span> License</h2>
+<p>The code is distributed under the <a href="https://github.com/EnriquePH/LUNAR-ORBITER-ATLAS/blob/main/LICENSE">MIT License</a>. LPI images and metadata belong to their respective owners, and the reference tabs summarise Wikipedia articles under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+</section>
+<section id="how-to-cite" class="level2" data-number="7">
+<h2 data-number="7" data-anchor-id="how-to-cite"><span class="header-section-number">7</span> How to cite</h2>
+<pre><code>ENERGYCODE (2026). Lunar Orbiter Atlas, version 1.0.0.
+https://github.com/EnriquePH/LUNAR-ORBITER-ATLAS</code></pre>
+<p>For photographs or metadata, also cite the LPI Lunar Orbiter Photo Gallery and the frame record used.</p>
+</section>
+<section id="links" class="level2" data-number="8">
+<h2 data-number="8" data-anchor-id="links"><span class="header-section-number">8</span> Links</h2>
+<ul>
+<li><a href="https://github.com/EnriquePH/LUNAR-ORBITER-ATLAS">GitHub - LUNAR-ORBITER-ATLAS</a></li>
+<li><a href="https://enriqueph.github.io/LUNAR-ORBITER-ATLAS/">Project page</a></li>
+<li><a href="https://github.com/EnriquePH/LUNAR-ORBITER-ATLAS/blob/main/CHANGELOG.md">Changelog</a></li>
+<li><a href="https://www.lpi.usra.edu/resources/lunarorbiter/">LPI - Lunar Orbiter Photo Gallery</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Lunar_Orbiter_program">Wikipedia - Lunar Orbiter program</a></li>
+</ul>
+
+
+<!-- -->
+
+</section>
+
+ ]]></description>
+  <category>Python</category>
+  <category>Dash</category>
+  <category>Plotly</category>
+  <category>Moon</category>
+  <guid>https://www.energycode.org/projects/07-lunar-orbiter-atlas/</guid>
+  <pubDate>Mon, 28 Sep 2026 22:00:00 GMT</pubDate>
+  <media:content url="https://www.energycode.org/projects/07-lunar-orbiter-atlas/lunar-orbiter-atlas-logo.png" medium="image" type="image/png" height="144" width="144"/>
+</item>
+<item>
+  <title>PARI-GP-ENGINE</title>
+  <dc:creator>Enrique Pérez Herrero</dc:creator>
+  <link>https://www.energycode.org/projects/06-pari-gp-engine/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p><a href="https://github.com/oeistools/PARI-GP-ENGINE/releases/latest"><img src="https://img.shields.io/github/v/release/oeistools/PARI-GP-ENGINE?label=version.png" class="img-fluid" alt="Version"></a> <a href="https://github.com/oeistools/PARI-GP-ENGINE/actions/workflows/test.yml"><img src="https://github.com/oeistools/PARI-GP-ENGINE/actions/workflows/test.yml/badge.svg" class="img-fluid" alt="CI"></a> <a href="https://quarto.org"><img src="https://img.shields.io/badge/quarto-%E2%89%A5%201.9-2596be" class="img-fluid" alt="Quarto"></a> <a href="https://github.com/oeistools/PARI-GP-ENGINE/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.png" class="img-fluid" alt="License: MIT"></a></p>
+<div class="quarto-figure quarto-figure-left">
+<figure class="figure">
+<p><img src="https://www.energycode.org/projects/06-pari-gp-engine/pari-gp-engine-logo.png" class="img-fluid quarto-figure quarto-figure-left figure-img" alt="PARI-GP-ENGINE logo" width="220"></p>
+</figure>
+</div>
+<section id="introduction" class="level2" data-number="1">
+<h2 data-number="1" data-anchor-id="introduction"><span class="header-section-number">1</span> Introduction</h2>
+<p><a href="https://pari.math.u-bordeaux.fr/">PARI/GP</a> is a computer algebra system designed for fast computations in number theory: factorizations, algebraic number theory, elliptic curves, modular forms and more. <strong>PARI-GP-ENGINE</strong> brings it to <a href="https://quarto.org">Quarto</a>, so PARI/GP code can live in a Quarto document, run when the document is rendered, and show its results with proper syntax highlighting:</p>
+<p><a href="https://github.com/oeistools/PARI-GP-ENGINE" class="uri">https://github.com/oeistools/PARI-GP-ENGINE</a></p>
+<p>The repository provides two parts that fit together but can be used apart:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Engine</strong></td>
+<td>A Quarto <a href="https://quarto.org/docs/extensions/engine.html">engine extension</a> that executes <code>{gp}</code> cells with the <code>gp</code> interpreter and puts the results in the rendered document.</td>
+</tr>
+<tr class="even">
+<td><strong>Highlighting</strong></td>
+<td>A KDE/Skylighting syntax definition covering the PARI/GP 2.17 function set, applied automatically, with nothing to configure.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="features" class="level2" data-number="2">
+<h2 data-number="2" data-anchor-id="features"><span class="header-section-number">2</span> Features</h2>
+<ul>
+<li><strong>Execution.</strong> <code>{gp}</code> cells run in one <code>gp</code> session per document, so state carries from cell to cell, exactly as it would at the <code>gp</code> prompt.</li>
+<li><strong>Highlighting.</strong> The full function set of PARI/GP 2.17 is recognized out of the box.</li>
+<li><strong>Figures.</strong> Plots exported as SVG become real Quarto figures, with captions and cross-references.</li>
+<li><strong>Errors that behave.</strong> A PARI/GP error stops the render and tells you which cell failed, unless you asked for the error to be part of the document. A cell’s output keeps its kinds apart, in order: what gp printed, its warnings and its errors.</li>
+<li><strong>LaTeX output</strong> (since 0.3.0). <code>#| output: latex</code> shows a cell’s last result as a formula, and <code>tex(x)</code> shows any value as one, in a cell or inline in the prose, ready for MathJax and for PDF.</li>
+<li><strong>Export</strong> (since 0.3.0). <code>#| export: file.json</code> or <code>file.csv</code> writes the value of a cell’s last statement to a file next to the document, without losing precision: large integers, reals and polynomials stay in gp’s notation.</li>
+<li><strong>A catalog for editors</strong> (since 0.3.0): every built-in function with its signature and gp’s short help, in JSON, and a TextMate grammar.</li>
+</ul>
+<hr>
+</section>
+<section id="installation" class="level2" data-number="3">
+<h2 data-number="3" data-anchor-id="installation"><span class="header-section-number">3</span> Installation</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><span class="ex" style="color: null;
+background-color: null;
+font-style: inherit;">quarto</span> add oeistools/PARI-GP-ENGINE</span></code></pre></div></div>
+<p>Requirements:</p>
+<ul>
+<li><strong>Quarto ≥ 1.9</strong>, since engine extensions do not exist in earlier versions.</li>
+<li><strong>PARI/GP ≥ 2.13</strong>, with the <code>gp</code> executable on your <code>PATH</code>. CI tests 2.13.3, 2.15.5, 2.17.3 and 2.19.1, the current stable release.</li>
+<li>Linux, macOS and Windows, all tested in CI (Windows since 0.3.0).</li>
+</ul>
+<p>Or clone the repository and run the installer, which checks the prerequisites first: <code>./install.sh</code> on Linux and macOS, <code>install.cmd</code> on Windows (it works under the default PowerShell policy, without changing it); <code>--check</code> (<code>-Check</code> on Windows) only reports.</p>
+<hr>
+</section>
+<section id="usage" class="level2" data-number="4">
+<h2 data-number="4" data-anchor-id="usage"><span class="header-section-number">4</span> Usage</h2>
+<p>Set <code>engine: pari-gp</code> in the front matter, then write <code>{gp}</code> cells:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">---</span></span>
+<span id="cb2-2"><span class="an" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">title:</span><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"> "Mersenne factors"</span></span>
+<span id="cb2-3"><span class="an" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">engine:</span><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"> pari-gp</span></span>
+<span id="cb2-4"><span class="an" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">format:</span><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"> html</span></span>
+<span id="cb2-5"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">---</span></span>
+<span id="cb2-6"></span>
+<span id="cb2-7"><span class="in" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">```{gp}</span></span>
+<span id="cb2-8"><span class="in" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">M = 2^101 - 1</span></span>
+<span id="cb2-9"><span class="in" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">factor(M)</span></span>
+<span id="cb2-10"><span class="in" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">```</span></span></code></pre></div></div>
+</section>
+<section id="a-taste" class="level2" data-number="5">
+<h2 data-number="5" data-anchor-id="a-taste"><span class="header-section-number">5</span> A taste</h2>
+<p>Factoring <img src="https://latex.codecogs.com/png.latex?p%20-%201"> for the first prime after <img src="https://latex.codecogs.com/png.latex?10%5E%7B40%7D">:</p>
+<pre class="gp"><code>p = nextprime(10^40)
+factor(p - 1)</code></pre>
+<pre><code>10000000000000000000000000000000000000121
+[                      2 3]
+[                      5 1]
+[                     11 1]
+[                     17 1]
+[                  12973 1]
+[             1821309023 1]
+[56581485446137975519811 1]</code></pre>
+<p>The class number and regulator of <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%7BQ%7D(%5Csqrt%5B3%5D%7B2%7D)">:</p>
+<pre class="gp"><code>K = bnfinit(x^3 - 2, 1);
+[K.no, K.reg]</code></pre>
+<pre><code>[1, 1.3473773483293841009181878914456530463]</code></pre>
+<p>And because the session persists, its fundamental units are still one cell away:</p>
+<pre class="gp"><code>K.fu</code></pre>
+<pre><code>[Mod(x - 1, x^3 - 2)]</code></pre>
+<p>With <code>#| output: latex</code>, the tenth harmonic number comes out as a formula (gp’s <code>strtex()</code> gives <code>\frac{7381}{2520}</code>):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" style="background: #f1f3f5;"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb9-1"><span class="in" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">```{gp}</span></span>
+<span id="cb9-2"><span class="in" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#| output: latex</span></span>
+<span id="cb9-3"><span class="in" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">sum(n = 1, 10, 1/n)</span></span>
+<span id="cb9-4"><span class="in" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">```</span></span></code></pre></div></div>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cfrac%7B7381%7D%7B2520%7D"></p>
+<hr>
+</section>
+<section id="license" class="level2" data-number="6">
+<h2 data-number="6" data-anchor-id="license"><span class="header-section-number">6</span> License</h2>
+<p>PARI-GP-ENGINE is distributed under the <a href="https://github.com/oeistools/PARI-GP-ENGINE/blob/main/LICENSE">MIT License</a>. PARI/GP itself is GPL software by the PARI Group; since <code>gp</code> runs as an external program, its GPL does not reach the extension code.</p>
+</section>
+<section id="links" class="level2" data-number="7">
+<h2 data-number="7" data-anchor-id="links"><span class="header-section-number">7</span> Links</h2>
+<ul>
+<li><a href="https://github.com/oeistools/PARI-GP-ENGINE">GitHub - PARI-GP-ENGINE</a></li>
+<li><a href="https://oeistools.github.io/PARI-GP-ENGINE/">Documentation</a></li>
+<li><a href="https://oeistools.github.io/PARI-GP-ENGINE/getting-started.html">Get started</a></li>
+<li><a href="https://oeistools.github.io/PARI-GP-ENGINE/gallery.html">Gallery</a></li>
+<li><a href="https://pari.math.u-bordeaux.fr/">PARI/GP home page</a></li>
+</ul>
+
+
+<!-- -->
+
+</section>
+
+ ]]></description>
+  <category>Mathematics</category>
+  <category>PARI/GP</category>
+  <category>Quarto</category>
+  <guid>https://www.energycode.org/projects/06-pari-gp-engine/</guid>
+  <pubDate>Tue, 22 Sep 2026 22:00:00 GMT</pubDate>
+  <media:content url="https://www.energycode.org/projects/06-pari-gp-engine/pari-gp-engine-logo.png" medium="image" type="image/png" height="149" width="144"/>
+</item>
+<item>
+  <title>Package OEIS-Mathematica</title>
+  <dc:creator>Enrique Pérez Herrero</dc:creator>
+  <link>https://www.energycode.org/projects/05-OEIS-Mathematica/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" class="img-fluid" alt="License: GPL v3"> <img src="https://img.shields.io/badge/Wolfram-Language%2011%2F13%2F14-ff6b6b.svg" class="img-fluid" alt="Wolfram Language"> <img src="https://img.shields.io/badge/Package-OEIS.m-success.svg" class="img-fluid" alt="Package"> <img src="https://img.shields.io/badge/Paclet-3.1.0-9c27b0.svg" class="img-fluid" alt="Paclet"> <a href="https://github.com/EnriquePH/OEIS-Mathematica/actions/workflows/mathics-offline.yml"><img src="https://github.com/EnriquePH/OEIS-Mathematica/actions/workflows/mathics-offline.yml/badge.svg" class="img-fluid" alt="Mathics offline tests"></a> <a href="https://doi.org/10.5281/zenodo.21539225"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.21539225.svg" class="img-fluid" alt="DOI"></a></p>
+<section id="introduction" class="level2" data-number="1">
+<h2 data-number="1" data-anchor-id="introduction"><span class="header-section-number">1</span> Introduction</h2>
+<p>The <a href="https://oeis.org">Online Encyclopedia of Integer Sequences</a> (OEIS) is one of the most valuable mathematical resources on the web. <code>OEIS.m</code> is a multipurpose Wolfram Language package that brings OEIS data directly into Mathematica:</p>
+<p><a href="https://github.com/EnriquePH/OEIS-Mathematica" class="uri">https://github.com/EnriquePH/OEIS-Mathematica</a></p>
+<p>This is version 3.1.0 of the package, a streamlined rewrite that queries the official OEIS JSON API instead of scraping HTML pages. It works on Wolfram Language 11, 13 and 14, keeps the public functions of the earlier package, and is now distributed as an installable Wolfram Language <strong>paclet</strong>.</p>
+<hr>
+</section>
+<section id="features" class="level2" data-number="2">
+<h2 data-number="2" data-anchor-id="features"><span class="header-section-number">2</span> Features</h2>
+<ul>
+<li>Access to OEIS sequence metadata through the official JSON API</li>
+<li>Compatible with Wolfram Language 11, 13 and 14 (paclet installation needs 12.1+)</li>
+<li>Lightweight and easier to maintain than the previous HTML-based implementation</li>
+<li>Support for common package operations such as validation, import and export</li>
+<li><code>OEISbFile</code> computes b-file terms beyond what OEIS has published, using a locally defined <code>id[n_] := ...</code>, as documented on the <a href="https://oeis.org/wiki/User:Enrique_P%C3%A9rez_Herrero/OEIS_Package">OEIS wiki page</a> for this package</li>
+</ul>
+<hr>
+</section>
+<section id="installation" class="level2" data-number="3">
+<h2 data-number="3" data-anchor-id="installation"><span class="header-section-number">3</span> Installation</h2>
+<p>As a paclet (recommended, WL 12.1+):</p>
+<pre class="wl"><code>PacletInstall["https://github.com/EnriquePH/OEIS-Mathematica/releases/latest/download/OEIS-3.1.0.paclet"]
+Needs["OEIS`"]</code></pre>
+<p>Or, working from a local clone without installing anything:</p>
+<pre class="wl"><code>PacletDirectoryLoad["/path/to/OEIS-Mathematica"]
+Needs["OEIS`"]</code></pre>
+<p>Legacy <code>Get</code>, for older Wolfram Language versions or a single-file drop-in:</p>
+<pre class="wl"><code>Get["/path/to/OEIS-Mathematica/OEIS.m"]</code></pre>
+<hr>
+</section>
+<section id="quick-start" class="level2" data-number="4">
+<h2 data-number="4" data-anchor-id="quick-start"><span class="header-section-number">4</span> Quick start</h2>
+<p>Load the package in a Wolfram notebook with:</p>
+<pre class="wl"><code>&lt;&lt;OEIS`</code></pre>
+<p>Example:</p>
+<pre class="wl"><code>OEISImport["A000045", "Description"]</code></pre>
+<section id="main-functions" class="level3" data-number="4.1">
+<h3 data-number="4.1" data-anchor-id="main-functions"><span class="header-section-number">4.1</span> Main functions</h3>
+<ul>
+<li><code>OEISTotalNumberOfSequences</code></li>
+<li><code>OEISValidateIDQ</code></li>
+<li><code>OEISImport</code></li>
+<li><code>OEISURL</code></li>
+<li><code>OEISFunction</code></li>
+<li><code>OEISExport</code></li>
+<li><code>OEISbFile</code></li>
+<li><code>OEISData</code></li>
+<li><code>OEISSearch</code></li>
+<li><code>OEISRelated</code></li>
+<li><code>OEISCitation</code></li>
+<li><code>OEISGraph</code></li>
+<li><code>OEISRandom</code></li>
+<li><code>OEISSequence</code></li>
+<li><code>OEISCode</code> (development version, see below)</li>
+</ul>
+<p>See the <a href="https://enriqueph.github.io/OEIS-Mathematica/functions.html">Function Index</a> for full signatures, options and links to each reference page.</p>
+<hr>
+</section>
+</section>
+<section id="in-the-development-version" class="level2" data-number="5">
+<h2 data-number="5" data-anchor-id="in-the-development-version"><span class="header-section-number">5</span> In the development version</h2>
+<p>The repository’s <code>main</code> branch already has what the next release will bring:</p>
+<ul>
+<li><strong><code>OEISCode[id]</code></strong> fetches the Mathematica program the OEIS lists for a sequence and defines it in the session under the name <code>id</code>, as if it had been copied from the OEIS page and pasted into the notebook. OEIS names the sequence function <code>a</code>; that name is changed to <code>id</code> before anything runs. Unlike the rest of the package, this runs community-submitted code, so the code is printed before it runs, and <code>Define -&gt; False</code> only returns it as a string.</li>
+<li><strong><code>OEISbFile</code></strong> writes the b-file next to the notebook when it is called from a notebook, instead of in the kernel’s working directory.</li>
+<li><strong>Mathics3.</strong> <code>OEIS.m</code> loads in <a href="https://mathics.org">Mathics3</a>, the free Wolfram Language implementation (<code>pip install Mathics3</code>), with no Wolfram license. Only the functions that do not use the network work there (<code>OEISValidateIDQ</code>, <code>OEISURL</code>, <code>OEISServerURL</code>): Mathics3 cannot fetch live URLs, so the rest fail cleanly with <code>$Failed</code>.</li>
+</ul>
+<hr>
+</section>
+<section id="documentation-and-tutorial" class="level2" data-number="6">
+<h2 data-number="6" data-anchor-id="documentation-and-tutorial"><span class="header-section-number">6</span> Documentation and tutorial</h2>
+<p>A full walkthrough with real, verified output is available at <a href="https://enriqueph.github.io/OEIS-Mathematica/">EnriquePH.github.io/OEIS-Mathematica</a> and as a <a href="https://enriqueph.github.io/OEIS-Mathematica/functions.html">Function Index</a>. The runnable, plain-script source for that tutorial is <a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/main/test/OEISTutorial.wl">test/OEISTutorial.wl</a>.</p>
+<p>There is also a real Wolfram Notebook version, with the same live-executed output, plus a guide page and one reference page per function:</p>
+<ul>
+<li><a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/main/Documentation/English/Tutorials/OEIS.nb">Documentation/English/Tutorials/OEIS.nb</a></li>
+<li><a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/main/Documentation/English/Guides/OEIS.nb">Documentation/English/Guides/OEIS.nb</a></li>
+<li><a href="https://github.com/EnriquePH/OEIS-Mathematica/tree/main/Documentation/English/ReferencePages/Symbols">Documentation/English/ReferencePages/Symbols/</a></li>
+</ul>
+<p>The original package page, with its own usage examples, is on the OEIS wiki: <a href="https://oeis.org/wiki/User:Enrique_P%C3%A9rez_Herrero/OEIS_Package">User:Enrique Pérez Herrero/OEIS Package</a>.</p>
+<hr>
+</section>
+<section id="testing" class="level2" data-number="7">
+<h2 data-number="7" data-anchor-id="testing"><span class="header-section-number">7</span> Testing</h2>
+<pre><code>wolframscript -file Tests/RunTests.wls            # everything, incl. live OEIS API calls
+wolframscript -file Tests/RunTests.wls --offline   # ID validation / URL building only</code></pre>
+<p>CI (<a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/main/.github/workflows/mathics-offline.yml">.github/workflows/mathics-offline.yml</a>) runs the ID-validation/URL-building subset on every push and pull request using <a href="https://mathics.org">Mathics3</a>, a free, open-source Wolfram Language implementation, so it needs no Wolfram Engine license. It runs <a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/main/Tests/OfflineTests.mathics.wls">Tests/OfflineTests.mathics.wls</a>, a hand-ported mirror of <a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/main/Tests/OfflineTests.wlt">Tests/OfflineTests.wlt</a> (Mathics3 doesn’t implement <code>VerificationTest</code>/<code>TestReport</code> or the live JSON API path, so the real <code>.wlt</code> suite and anything network-dependent still needs a licensed <code>wolframscript</code>, e.g.&nbsp;locally or in your own CI with <code>WOLFRAMSCRIPT_ENTITLEMENTID</code> configured).</p>
+<hr>
+</section>
+<section id="license" class="level2" data-number="8">
+<h2 data-number="8" data-anchor-id="license"><span class="header-section-number">8</span> License</h2>
+<p>The package is distributed under the <a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/main/LICENSE">GNU General Public License v3.0</a>.</p>
+</section>
+<section id="how-to-cite" class="level2" data-number="9">
+<h2 data-number="9" data-anchor-id="how-to-cite"><span class="header-section-number">9</span> How to cite</h2>
+<p>If you use this package in a project or publication, please cite it using the metadata in <a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/main/CITATION.cff">CITATION.cff</a>, which includes the archived Zenodo DOI: <a href="https://doi.org/10.5281/zenodo.21539225">10.5281/zenodo.21539225</a>.</p>
+</section>
+<section id="links" class="level2" data-number="10">
+<h2 data-number="10" data-anchor-id="links"><span class="header-section-number">10</span> Links</h2>
+<ul>
+<li><a href="https://github.com/EnriquePH/OEIS-Mathematica">GitHub - OEIS-Mathematica</a></li>
+<li><a href="https://enriqueph.github.io/OEIS-Mathematica/">Documentation and tutorial</a></li>
+<li><a href="https://enriqueph.github.io/OEIS-Mathematica/functions.html">Function Index</a></li>
+<li><a href="https://oeis.org/wiki/User:Enrique_P%C3%A9rez_Herrero/OEIS_Package">OEIS wiki page for this package</a></li>
+<li><a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/main/CHANGELOG.md">CHANGELOG</a></li>
+<li><a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/main/CONTRIBUTING.md">CONTRIBUTING</a></li>
+<li><a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a></li>
+<li><a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/main/CITATION.cff">CITATION.cff</a></li>
+<li><a href="https://doi.org/10.5281/zenodo.21539225">DOI on Zenodo</a></li>
+</ul>
+
+
+<!-- -->
+
+</section>
+
+ ]]></description>
+  <category>Mathematics</category>
+  <category>Wolfram Language</category>
+  <category>Package</category>
+  <guid>https://www.energycode.org/projects/05-OEIS-Mathematica/</guid>
+  <pubDate>Thu, 23 Jul 2026 22:00:00 GMT</pubDate>
+  <media:content url="https://www.energycode.org/projects/05-OEIS-Mathematica/oeis-mathematica-logo.png" medium="image" type="image/png" height="142" width="144"/>
+</item>
+<item>
+  <title>Explocal</title>
+  <dc:creator>Enrique Pérez Herrero</dc:creator>
+  <link>https://www.energycode.org/projects/04-explocal/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p><a href="https://doi.org/10.5281/zenodo.21306995"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.21306995.svg" class="img-fluid" alt="DOI"></a> <a href="https://github.com/EnriquePH/EXPLOCAL/actions/workflows/check-site.yml"><img src="https://github.com/EnriquePH/EXPLOCAL/actions/workflows/check-site.yml/badge.svg" class="img-fluid" alt="Check site"></a> <a href="https://github.com/EnriquePH/EXPLOCAL/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.png" class="img-fluid" alt="License: MIT"></a> <a href="https://enriqueph.github.io/EXPLOCAL/"><img src="https://img.shields.io/badge/docs-site-blue.png" class="img-fluid" alt="Website"></a> <a href="https://github.com/EnriquePH/EXPLOCAL/blob/main/CONTRIBUTING.md"><img src="https://img.shields.io/badge/since-1996-orange.png" class="img-fluid" alt="Since 1996"></a> <a href="https://github.com/XploraHub/awesome-mining"><img src="https://awesome.re/mentioned-badge.svg" class="img-fluid" alt="Mentioned in Awesome Mining"></a></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://www.energycode.org/projects/04-explocal/explocal-logo.png" class="img-fluid figure-img" width="300"></p>
+<figcaption>Logo de Explocal</figcaption>
+</figure>
+</div>
+<section id="descripción" class="level2" data-number="1">
+<h2 data-number="1" data-anchor-id="descripción"><span class="header-section-number">1</span> Descripción</h2>
+<p><strong>Explocal</strong> es una aplicación informática que calcula las principales características teóricas de una mezcla explosiva (calor y temperatura de explosión, velocidad y presión de detonación, balance de oxígeno, composición de los productos de explosión…) siguiendo el método simplificado de la norma española <strong>UNE 31-002</strong>. Se desarrolló en C++ (Borland C++ 3.1 + Object Windows 1.0) para <em>Windows 3.1</em> en 1996, como Proyecto Fin de Carrera de Enrique Pérez Herrero (<a href="https://minasyenergia.upm.es/">E.T.S.I. de Minas de Madrid</a>, especialidad Laboreo y Explosivos).</p>
+<p>El repositorio conserva el código y los datos originales de 1996 tal cual, y reconstruye la memoria completa del proyecto (texto, fórmulas, figuras, tablas y anexos con el código fuente) como libro digital, publicado en GitHub Pages.</p>
+</section>
+<section id="historia-del-proyecto" class="level2" data-number="2">
+<h2 data-number="2" data-anchor-id="historia-del-proyecto"><span class="header-section-number">2</span> Historia del proyecto</h2>
+<ul>
+<li><strong>1996</strong> — Proyecto Fin de Carrera original: memoria en papel/Word y aplicación <code>EXPLOCAL.EXE</code> en C++ para Windows 3.1.</li>
+<li><strong>2015-2016</strong> — Primer intento de modernización: exploración de los ficheros <code>*.DAT</code> con R/ggplot, sin llegar a reimplementar el motor de cálculo.</li>
+<li><strong>2026</strong> — Reconstrucción completa: la memoria original se transcribe y corrige como libro Markdown/Quarto, publicado en GitHub Pages; en paralelo se reimplementa el motor de cálculo en Python. El código C++ de 1996 se conserva sin modificar como referencia histórica.</li>
+</ul>
+</section>
+<section id="estructura-del-repositorio" class="level2" data-number="3">
+<h2 data-number="3" data-anchor-id="estructura-del-repositorio"><span class="header-section-number">3</span> Estructura del repositorio</h2>
+<ul>
+<li><strong><code>code/</code></strong> — código fuente C++ original de 1996 (Borland C++ 3.1 + Object Windows 1.0), datos, recursos y el ejecutable <code>EXPLOCAL.EXE</code> compilado. Referencia histórica.</li>
+<li><strong><code>site/</code></strong> — la memoria (PFC) reconstruida como libro Markdown/Quarto: capítulos numerados, índices de figuras/tablas y los anexos originales. Se publica como web en GitHub Pages y también se compila a PDF/DOCX/LaTeX con pandoc.</li>
+<li><strong><code>docs/</code></strong> — documentos originales sin procesar (<code>.DOC</code>/LaTeX/Word de 1994-2015) de los que parte la reconstrucción de <code>site/</code>.</li>
+<li><strong><code>catalog.json</code></strong> — índice machine-readable de todos los capítulos y anexos del libro (título, ruta y URL de cada uno) más los formatos disponibles (HTML/PDF/DOCX/LaTeX).</li>
+</ul>
+</section>
+<section id="estado-actual" class="level2" data-number="4">
+<h2 data-number="4" data-anchor-id="estado-actual"><span class="header-section-number">4</span> Estado actual</h2>
+<ul>
+<li><strong>Hecho.</strong> Memoria completa reconstruida, corregida y publicada como libro web (HTML), y disponible en PDF/DOCX/LaTeX.</li>
+<li><strong>Hecho.</strong> Código y datos originales de 1996 preservados íntegros en <code>code/</code>.</li>
+<li><strong>En curso.</strong> Reimplementación en Python del motor de cálculo: en desarrollo, aún fuera del repositorio público.</li>
+</ul>
+</section>
+<section id="reconocimiento" class="level2" data-number="5">
+<h2 data-number="5" data-anchor-id="reconocimiento"><span class="header-section-number">5</span> Reconocimiento</h2>
+<p>En noviembre de 2026, Explocal entró en <a href="https://github.com/XploraHub/awesome-mining#drill-and-blast">Awesome Mining</a>, una lista seleccionada de software libre para minas en explotación, en el apartado <em>Drill and blast</em>: «Calculates the theoretical properties of commercial explosives, such as detonation velocity, energy and gas volume, from their composition». Las calculadoras de explosivos de código abierto son difíciles de encontrar.</p>
+</section>
+<section id="cómo-contribuir" class="level2" data-number="6">
+<h2 data-number="6" data-anchor-id="cómo-contribuir"><span class="header-section-number">6</span> Cómo contribuir</h2>
+<p>¿Una errata en la memoria, un enlace roto o un error en el código reproducido? Se puede abrir un <a href="https://github.com/EnriquePH/EXPLOCAL/issues">issue</a>; las instrucciones para compilar el libro y las convenciones del proyecto están en <a href="https://github.com/EnriquePH/EXPLOCAL/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>
+</section>
+<section id="licencia" class="level2" data-number="7">
+<h2 data-number="7" data-anchor-id="licencia"><span class="header-section-number">7</span> Licencia</h2>
+<p><a href="https://github.com/EnriquePH/EXPLOCAL/blob/main/LICENSE">MIT</a> © 1996 Enrique Pérez Herrero.</p>
+</section>
+<section id="cómo-citar" class="level2" data-number="8">
+<h2 data-number="8" data-anchor-id="cómo-citar"><span class="header-section-number">8</span> Cómo citar</h2>
+<pre><code>Pérez Herrero, Enrique (1996). Proyecto de una aplicación informática
+para el cálculo de las principales características teóricas de los
+explosivos (Explocal). Proyecto Fin de Carrera, E.T.S.I. de Minas de
+Madrid. https://enriqueph.github.io/EXPLOCAL/
+DOI: 10.5281/zenodo.21306995</code></pre>
+</section>
+<section id="enlaces" class="level2" data-number="9">
+<h2 data-number="9" data-anchor-id="enlaces"><span class="header-section-number">9</span> Enlaces</h2>
+<ul>
+<li><a href="https://github.com/EnriquePH/EXPLOCAL">GitHub - Explocal</a></li>
+<li><a href="https://enriqueph.github.io/EXPLOCAL/">Libro / memoria del proyecto</a></li>
+<li><a href="https://doi.org/10.5281/zenodo.21306995">DOI en Zenodo</a></li>
+<li><a href="https://github.com/XploraHub/awesome-mining#drill-and-blast">Awesome Mining, <em>Drill and blast</em></a></li>
+</ul>
+
+
+<!-- -->
+
+</section>
+
+ ]]></description>
+  <category>C++</category>
+  <category>Python</category>
+  <category>Quarto</category>
+  <category>Explosivos</category>
+  <guid>https://www.energycode.org/projects/04-explocal/</guid>
+  <pubDate>Fri, 10 Jul 2026 22:00:00 GMT</pubDate>
+  <media:content url="https://www.energycode.org/projects/04-explocal/explocal-logo.png" medium="image" type="image/png" height="144" width="144"/>
+</item>
+<item>
+  <title>Volcanic Eruptions in the Holocene Period</title>
+  <dc:creator>Enrique Pérez Herrero</dc:creator>
+  <link>https://www.energycode.org/projects/03-holocene-volcanic-eruptions/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="https://www.kaggle.com/code/enrique1500/holocene-volcanic-eruptions-data-exploration"><img src="https://www.energycode.org/projects/03-holocene-volcanic-eruptions/20210115_131231.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img"></a></p>
+</figure>
+</div>
+<figcaption>Volcán de Teneguía (La Palma)</figcaption>
+</figure>
+</div>
+<section id="volcanic-eruptions-in-the-holocene-period" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Volcanic Eruptions in the Holocene Period</h1>
+<section id="data-source" class="level2" data-number="1.1">
+<h2 data-number="1.1" data-anchor-id="data-source"><span class="header-section-number">1.1</span> Data source</h2>
+<p>The <a href="https://volcano.si.edu/">Smithsonian Institution’s Global Volcanism Program (GVP)</a> documents Earth’s volcanoes and their eruptive history. The <em>Volcanoes of the World</em> database is a catalog of Holocene and Pleistocene volcanoes, as well as eruptions from the past 12,000 years in the Holocene period. The GVP database includes the names, locations, types, and features of more than 1,500 volcanoes that have erupted during the Holocene period or are currently exhibiting signs of unrest.</p>
+</section>
+<section id="eda-exploratory-data-analysis-notebook" class="level2" data-number="1.2">
+<h2 data-number="1.2" data-anchor-id="eda-exploratory-data-analysis-notebook"><span class="header-section-number">1.2</span> EDA (Exploratory Data Analysis) Notebook</h2>
+<p>This notebook processes GVP data by simplifying the main variables. It also tests various map plotting systems in R to effectively visualize and explore the data.</p>
+<iframe src="https://www.kaggle.com/embed/enrique1500/holocene-volcanic-eruptions-data-exploration?kernelSessionId=1144498" height="800" style="margin: 0 auto; width: 100%; max-width: 950px;" frameborder="0" scrolling="auto" title="Holocene Volcanic Eruptions: Data Exploration">
+</iframe>
+</section>
+<section id="comments" class="level2" data-number="1.3">
+<h2 data-number="1.3" data-anchor-id="comments"><span class="header-section-number">1.3</span> Comments</h2>
+<p>This kaggle notebook is mentioned in <a href="https://www.kaggle.com/code/headsortails/hidden-gems-a-collection-of-underrated-notebooks">Hidden Gems: A Collection of Underrated Notebooks</a> <strong>Volume 61 - 2021-07-06</strong></p>
+<p><em>“A well-designed analysis of volcano activity that features a clear structure, clean code, and a set of great interactive visuals.”</em></p>
+</section>
+<section id="links" class="level2" data-number="1.4">
+<h2 data-number="1.4" data-anchor-id="links"><span class="header-section-number">1.4</span> Links</h2>
+<ul>
+<li><p><a href="https://www.kaggle.com/code/enrique1500/holocene-volcanic-eruptions-data-exploration?kernelSessionId=1144498">kaggle - Holocene Volcanic Eruptions: Data Exploration</a></p></li>
+<li><p><a href="https://www.kaggle.com/code/headsortails/hidden-gems-a-collection-of-underrated-notebooks">kaggle - Hidden Gems: A Collection of Underrated Notebooks</a></p></li>
+<li><p><a href="https://www.kaggle.com/datasets/smithsonian/volcanic-eruptions">kaggle - Dataset: Volcanic Eruptions in the Holocene Period</a></p></li>
+<li><p><a href="https://volcano.si.edu/">Smithsonian Institution’s Global Volcanism Program (GVP)</a></p></li>
+</ul>
+
+
+<!-- -->
+
+</section>
+</section>
+
+ ]]></description>
+  <category>R</category>
+  <category>Kaggle</category>
+  <category>EDA</category>
+  <guid>https://www.energycode.org/projects/03-holocene-volcanic-eruptions/</guid>
+  <pubDate>Wed, 02 Aug 2023 22:00:00 GMT</pubDate>
+  <media:content url="https://www.energycode.org/projects/03-holocene-volcanic-eruptions/dominant_rock_type.png" medium="image" type="image/png" height="90" width="144"/>
+</item>
+<item>
+  <title>Stock Market Confidence Indexes</title>
+  <dc:creator>Enrique Pérez Herrero</dc:creator>
+  <link>https://www.energycode.org/projects/02-marketconf-package/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<section id="package-marketconf-stock-market-confidence-indexes" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Package marketconf: Stock Market Confidence Indexes</h1>
+<p>The R package <code>marketconf</code> reads data on <strong>U. S. Stock Market Confidence Indexes</strong> from the <a href="https://som.yale.edu/faculty-research/our-centers-initiatives/international-center-finance/data/stock-market-confidence">Yale School of Management’s International Center for Finance</a> web page.</p>
+<p>This package is designed for stock market prediction and risk valuation, and it is compatible with other packages like:</p>
+<p><a href="https://cran.r-project.org/web/packages/quantmod/index.html"><code>quantmod</code></a>, <a href="https://cran.r-project.org/web/packages/TTR/index.html"><code>TTR</code></a> or <a href="https://cran.r-project.org/web/packages/tidyquant/index.html"><code>tidyquant</code></a></p>
+<section id="package-installation" class="level2" data-number="1.1">
+<h2 data-number="1.1" data-anchor-id="package-installation"><span class="header-section-number">1.1</span> Package installation</h2>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(devtools)</span>
+<span id="cb1-2">devtools<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">install_github</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"EnriquePH/marketconf"</span>)</span></code></pre></div></div>
+</details>
+</div>
+</section>
+<section id="examples" class="level2" data-number="1.2">
+<h2 data-number="1.2" data-anchor-id="examples"><span class="header-section-number">1.2</span> Examples</h2>
+<section id="listing-confidence-indices" class="level3" data-number="1.2.1">
+<h3 data-number="1.2.1" data-anchor-id="listing-confidence-indices"><span class="header-section-number">1.2.1</span> Listing confidence indices</h3>
+<p>The four U.S. stock market confidence indices are derived monthly from survey data on investors’ behavior. These indices are:</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(marketconf)</span>
+<span id="cb2-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(knitr)</span>
+<span id="cb2-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">kable</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">US_confidence_indices</span>()[<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span>)])</span></code></pre></div></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 4%">
+<col style="width: 22%">
+<col style="width: 72%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Info</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">US1YI</td>
+<td style="text-align: left;">U.S. One Year Confidence Index</td>
+<td style="text-align: left;">The percent of the population expecting an increase in the Dow in the coming year.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">USVI</td>
+<td style="text-align: left;">U.S. Valuation Confidence Index</td>
+<td style="text-align: left;">The percent of the population who think that the market is not too high.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">USBODI</td>
+<td style="text-align: left;">U.S. Buy-On-Dips Confidence Index</td>
+<td style="text-align: left;">The percent of the population expecting a rebound the next day should the market ever drop 3% in one day.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">USCI</td>
+<td style="text-align: left;">U.S. Crash Confidence Index</td>
+<td style="text-align: left;">The percent of the population who attach little probability to a stock market crash in the next-six months.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="plotting" class="level3" data-number="1.2.2">
+<h3 data-number="1.2.2" data-anchor-id="plotting"><span class="header-section-number">1.2.2</span> Plotting</h3>
+<p>This is a basic example that plots the <strong>U.S. Valuation Confidence Index</strong>:</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(ggplot2)</span>
+<span id="cb3-2"></span>
+<span id="cb3-3">index_symbol <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"USVI"</span></span>
+<span id="cb3-4">index_df <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">get_index</span>(index_symbol)</span>
+<span id="cb3-5"></span>
+<span id="cb3-6"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggplot</span>(index_df, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> Date, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> USVI.Value, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">color =</span> Investor)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb3-7">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_line</span>() <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb3-8">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggtitle</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">get_index_description</span>(index_symbol))</span></code></pre></div></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="https://www.energycode.org/projects/02-marketconf-package/index_files/figure-html/example-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="license" class="level2" data-number="1.3">
+<h2 data-number="1.3" data-anchor-id="license"><span class="header-section-number">1.3</span> License</h2>
+<p>The <code>markerconf</code> package is licensed under the <a href="https://github.com/EnriquePH/marketconf/blob/master/LICENSE">MIT License (MIT)</a>, but the <strong>Stock Market Confidence Indexes</strong> are produced and copyrighted by the <strong>International Center of Finance at the Yale School of Management</strong>. Please refer to the <a href="https://som.yale.edu/centers/international-center-for-finance/data/stock-market-confidence-indices/united-states">TERMS OF USE</a> on <a href="https://som.yale.edu/">Yale University</a>’s web page for further information.</p>
+</section>
+<section id="links" class="level2" data-number="1.4">
+<h2 data-number="1.4" data-anchor-id="links"><span class="header-section-number">1.4</span> Links</h2>
+<ul>
+<li><a href="https://github.com/EnriquePH/marketconf">Github marketconf R package</a></li>
+</ul>
+
+
+<!-- -->
+
+</section>
+</section>
+
+ ]]></description>
+  <category>R</category>
+  <category>Package</category>
+  <category>Stock market</category>
+  <guid>https://www.energycode.org/projects/02-marketconf-package/</guid>
+  <pubDate>Tue, 01 Aug 2023 22:00:00 GMT</pubDate>
+  <media:content url="https://www.energycode.org/projects/02-marketconf-package/USVI-plot.png" medium="image" type="image/png" height="103" width="144"/>
+</item>
+</channel>
+</rss>
