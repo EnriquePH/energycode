@@ -4,7 +4,7 @@
     "href": "projects.html",
     "title": "Projects",
     "section": "",
-    "text": "it8612-hwmon, a Linux driver for the ITE IT8612E\n\n\n\nLinux\n\nHardware\n\nC\n\n\n\nRead fan speeds and the real CPU temperature on boards with the ITE IT8612E Super I/O\n\n\n\nNovember 21, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nR Package MAC.address on CRAN\n\n\n\nR\n\nPackage\n\nNetworking\n\n\n\nFind, validate and identify device MAC addresses from R\n\n\n\nOctober 26, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nR Package oeis.tools on CRAN\n\n\n\nR\n\nPackage\n\nMathematics\n\nOEIS\n\n\n\nWork with OEIS integer sequences from R, now on CRAN\n\n\n\nOctober 13, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nLUNAR-ORBITER-ATLAS\n\n\n\nPython\n\nDash\n\nPlotly\n\nMoon\n\n\n\nAn interactive 3D atlas of NASA’s Lunar Orbiter photographs (1966–1967)\n\n\n\nSeptember 29, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nPARI-GP-ENGINE\n\n\n\nMathematics\n\nPARI/GP\n\nQuarto\n\n\n\nA Quarto engine extension to run PARI/GP code in documents\n\n\n\nSeptember 23, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nPackage OEIS-Mathematica\n\n\n\nMathematics\n\nWolfram Language\n\nPackage\n\n\n\nA Wolfram Language package for using OEIS data in Mathematica\n\n\n\nJuly 24, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nExplocal\n\n\n\nC++\n\nPython\n\nQuarto\n\nExplosivos\n\n\n\nCálculo de las características teóricas de mezclas explosivas (UNE 31-002)\n\n\n\nJuly 11, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nVolcanic Eruptions in the Holocene Period\n\n\n\nR\n\nKaggle\n\nEDA\n\n\n\nkaggle Data Exploration notebook\n\n\n\nAugust 3, 2023\n\n\n\n\n\n\n\n\n\n\n\n\n\nStock Market Confidence Indexes\n\n\n\nR\n\nPackage\n\nStock market\n\n\n\nR Package marketconf\n\n\n\nAugust 2, 2023\n\n\n\n\n\n\nNo matching items"
+    "text": "Python package oeis-tools\n\n\n\nPython\n\nPackage\n\nMathematics\n\nOEIS\n\n\n\nWork with OEIS integer sequences from Python\n\n\n\nDecember 9, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nit8612-hwmon, a Linux driver for the ITE IT8612E\n\n\n\nLinux\n\nHardware\n\nC\n\n\n\nRead fan speeds and the real CPU temperature on boards with the ITE IT8612E Super I/O\n\n\n\nNovember 21, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nR Package MAC.address on CRAN\n\n\n\nR\n\nPackage\n\nNetworking\n\n\n\nFind, validate and identify device MAC addresses from R\n\n\n\nOctober 26, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nR Package oeis.tools on CRAN\n\n\n\nR\n\nPackage\n\nMathematics\n\nOEIS\n\n\n\nWork with OEIS integer sequences from R, now on CRAN\n\n\n\nOctober 13, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nLUNAR-ORBITER-ATLAS\n\n\n\nPython\n\nDash\n\nPlotly\n\nMoon\n\n\n\nAn interactive 3D atlas of NASA’s Lunar Orbiter photographs (1966–1967)\n\n\n\nSeptember 29, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nPARI-GP-ENGINE\n\n\n\nMathematics\n\nPARI/GP\n\nQuarto\n\n\n\nA Quarto engine extension to run PARI/GP code in documents\n\n\n\nSeptember 23, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nPackage OEIS-Mathematica\n\n\n\nMathematics\n\nWolfram Language\n\nPackage\n\n\n\nA Wolfram Language package for using OEIS data in Mathematica\n\n\n\nJuly 24, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nExplocal\n\n\n\nC++\n\nPython\n\nQuarto\n\nExplosivos\n\n\n\nCálculo de las características teóricas de mezclas explosivas (UNE 31-002)\n\n\n\nJuly 11, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nVolcanic Eruptions in the Holocene Period\n\n\n\nR\n\nKaggle\n\nEDA\n\n\n\nkaggle Data Exploration notebook\n\n\n\nAugust 3, 2023\n\n\n\n\n\n\n\n\n\n\n\n\n\nStock Market Confidence Indexes\n\n\n\nR\n\nPackage\n\nStock market\n\n\n\nR Package marketconf\n\n\n\nAugust 2, 2023\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "posts/02082023-numpy-latex/index.html",
@@ -831,5 +831,61 @@
     "title": "Explocal",
     "section": "6 Cómo contribuir",
     "text": "6 Cómo contribuir\n¿Una errata en la memoria, un enlace roto o un error en el código reproducido? Se puede abrir un issue; las instrucciones para compilar el libro y las convenciones del proyecto están en CONTRIBUTING.md."
+  },
+  {
+    "objectID": "projects/01-oeis-tools-py/index.html#introduction",
+    "href": "projects/01-oeis-tools-py/index.html#introduction",
+    "title": "Python package oeis-tools",
+    "section": "1 Introduction",
+    "text": "1 Introduction\noeis-tools is a small Python toolkit for the On-Line Encyclopedia of Integer Sequences (OEIS): it fetches a sequence’s metadata, reads and plots its b-file, writes b-files of your own and gives a ready-made BibTeX citation. It is the Python counterpart of the R package oeis.tools, and version 0.2.1 is on PyPI.\n👉 https://github.com/oeistools/oeis-tools"
+  },
+  {
+    "objectID": "projects/01-oeis-tools-py/index.html#installation",
+    "href": "projects/01-oeis-tools-py/index.html#installation",
+    "title": "Python package oeis-tools",
+    "section": "2 Installation",
+    "text": "2 Installation\npip install oeis-tools\nWith plotting support (matplotlib):\npip install \"oeis-tools[plot]\"\nThe next release needs Python 3.10 or later; 0.2.1 still installs on 3.9, which reached its end of life in October 2025."
+  },
+  {
+    "objectID": "projects/01-oeis-tools-py/index.html#a-sequence-and-its-metadata",
+    "href": "projects/01-oeis-tools-py/index.html#a-sequence-and-its-metadata",
+    "title": "Python package oeis-tools",
+    "section": "3 A sequence and its metadata",
+    "text": "3 A sequence and its metadata\nSequence fetches the full JSON record of a sequence and exposes it as plain attributes:\nfrom oeis_tools import Sequence\n\nseq = Sequence(\"A000045\")\n\nseq.name          # 'Fibonacci numbers'\nseq.data          # [0, 1, 1, 2, 3, 5, ...]\nseq.keyword       # ['nonn', 'core', 'easy', 'nice']\nseq.offset        # [0, 2]\nseq.get_xref_ids()                  # ['A000032', 'A000204', ...]\nseq.get_keyword_description(\"nonn\") # 'Displayed terms are nonnegative ...'\nseq.get_graph_image()               # the OEIS graph, inline in Jupyter\nThe identifiers can be checked and turned into URLs without fetching anything:\nimport oeis_tools as ot\n\not.check_id(\"A000045\")              # True\not.oeis_url(\"A000045\")              # 'https://oeis.org/A000045'\not.oeis_bfile(\"A000045\")            # 'b000045.txt'"
+  },
+  {
+    "objectID": "projects/01-oeis-tools-py/index.html#citing-a-sequence",
+    "href": "projects/01-oeis-tools-py/index.html#citing-a-sequence",
+    "title": "Python package oeis-tools",
+    "section": "4 Citing a sequence",
+    "text": "4 Citing a sequence\nget_bibtex() builds a BibTeX entry with the authors, the creation date, the title prefixed with the A-number and the URL:\nprint(seq.get_bibtex())\n@misc{A000045,\n  author       = {N. J. A. Sloane},\n  title        = {A000045: Fibonacci numbers},\n  howpublished = {The {O}n-{L}ine {E}ncyclopedia of {I}nteger {S}equences},\n  year         = {1964},\n  month        = jan,\n  day          = {01},\n  date         = {1964-01-01},\n  url          = {https://oeis.org/A000045}\n}"
+  },
+  {
+    "objectID": "projects/01-oeis-tools-py/index.html#b-files-read-plot-and-write",
+    "href": "projects/01-oeis-tools-py/index.html#b-files-read-plot-and-write",
+    "title": "Python package oeis-tools",
+    "section": "5 B-files: read, plot and write",
+    "text": "5 B-files: read, plot and write\nA b-file holds many more terms than the sequence’s entry. BFile downloads and parses it, with integers of any size:\nfrom oeis_tools import BFile\n\nbfile = BFile(\"A000045\")\nbfile.get_bfile_data()      # list[int], or None if it cannot be fetched\nbfile.get_bfile_indices()   # the first column, n\nand plots it as a line, joined points or a scatter, on its own axes or on yours:\nimport matplotlib.pyplot as plt\nfrom oeis_tools import BFile\n\nbfile = BFile(\"A000045\")\nfig, ax = plt.subplots()\nbfile.plot_data(80, ax=ax, show=False, plot_style=\"scatter\", color=\"black\")\nbfile.plot_data(80, ax=ax, show=False, plot_style=\"joined\", color=\"orange\")\nplt.show()\n\n\n\nThe first 80 Fibonacci numbers (A000045), scatter and joined\n\n\nAnd for a sequence you computed yourself, create_bfile writes the standard n a(n) format, ready to submit:\nfrom oeis_tools.bfile import create_bfile\n\ncreate_bfile(\"A213676\", [1, 2, 3, 5, 8, 13], offset=1)  # writes b213676.txt"
+  },
+  {
+    "objectID": "projects/01-oeis-tools-py/index.html#errors",
+    "href": "projects/01-oeis-tools-py/index.html#errors",
+    "title": "Python package oeis-tools",
+    "section": "6 Errors",
+    "text": "6 Errors\nAn invalid A-number raises ValueError; HTTP errors from the OEIS reach the caller; a b-file that cannot be fetched or parsed gives None; and plotting without data, or without matplotlib, raises ValueError or ImportError."
+  },
+  {
+    "objectID": "projects/01-oeis-tools-py/index.html#license",
+    "href": "projects/01-oeis-tools-py/index.html#license",
+    "title": "Python package oeis-tools",
+    "section": "7 License",
+    "text": "7 License\noeis-tools is distributed under the MIT License."
+  },
+  {
+    "objectID": "projects/01-oeis-tools-py/index.html#links",
+    "href": "projects/01-oeis-tools-py/index.html#links",
+    "title": "Python package oeis-tools",
+    "section": "8 Links",
+    "text": "8 Links\n\nGitHub - oeis-tools\noeis-tools on PyPI\nDocumentation\nThe R package oeis.tools\nThe OEIS"
   }
 ]

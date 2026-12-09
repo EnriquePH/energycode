@@ -1,74 +1,164 @@
 ---
 title: Python package oeis-tools
-description:  A Toolkit for Working with Integer Sequences
+description: Work with OEIS integer sequences from Python
 author: 'Enrique Pérez Herrero'
-date: 2026-03-01
+date: '2026-12-09'
+image: 'fibonacci-scatter-vs-joined.png'
+image-alt: "Scatter and joined plot of the first 80 Fibonacci numbers (OEIS A000045), made with oeis-tools"
 categories:
-  - Mathematics
   - Python
   - Package
+  - Mathematics
+  - OEIS
 editor: source
 lang: en
-draft: true
+draft: false
+engine: markdown
 ---
+
+[![PyPI](https://img.shields.io/pypi/v/oeis-tools?label=PyPI)](https://pypi.org/project/oeis-tools/)
+[![CI](https://github.com/oeistools/oeis-tools/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/oeistools/oeis-tools/actions/workflows/tests.yml)
+[![Python](https://img.shields.io/pypi/pyversions/oeis-tools)](https://pypi.org/project/oeis-tools/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/oeistools/oeis-tools/blob/main/LICENSE)
+[![Documentation](https://img.shields.io/badge/docs-MkDocs-blue)](https://oeistools.github.io/oeis-tools/)
 
 ## Introduction
 
-The [Online Encyclopedia of Integer Sequences](https://oeis.org) (OEIS) is one
-of the most valuable mathematical resources on the web. It provides a massive,
-searchable database of integer sequences used across mathematics, computer
-science, physics, engineering, and data science.
-
-Recently, I explored the GitHub repository:
+`oeis-tools` is a small Python toolkit for the
+[On-Line Encyclopedia of Integer Sequences](https://oeis.org) (OEIS): it
+fetches a sequence's metadata, reads and plots its b-file, writes b-files of
+your own and gives a ready-made BibTeX citation. It is the Python counterpart
+of the R package [`oeis.tools`](../08-oeis-tools-R/index.qmd), and version
+**0.2.1** is on PyPI.
 
 👉 https://github.com/oeistools/oeis-tools
 
-This open-source project aims to provide programmatic tools for working with
-OEIS sequences. Instead of manually browsing the OEIS website, `oeis-tools`
-helps integrate sequence lookup and analysis directly into computational
-workflows.
+---
+
+## Installation
+
+```bash
+pip install oeis-tools
+```
+
+With plotting support (matplotlib):
+
+```bash
+pip install "oeis-tools[plot]"
+```
+
+The next release needs **Python 3.10** or later; 0.2.1 still installs on
+3.9, which reached its end of life in October 2025.
 
 ---
 
-## Why Programmatic Access to OEIS Matters
+## A sequence and its metadata
 
-The OEIS website is fantastic for interactive exploration. However, many
-workflows require automation:
-
-- Searching sequences from within scripts
-- Comparing generated data to known sequences
-- Downloading extended sequence data
-- Building reproducible notebooks
-- Performing batch analyses
-
-When doing experimental mathematics or algorithm development, manually copying
-and pasting from a browser quickly becomes inefficient. Tools like `oeis-tools`
-bridge this gap by enabling direct integration into code.
-
----
-
-## What is `oeis-tools`?
-
-`oeis-tools` is an open-source repository designed to support interaction with
-OEIS data. While APIs and features may evolve, the core goal is clear:
-
-> Make OEIS sequences easier to search, retrieve, and process programmatically.
-
-This allows researchers, students, and developers to:
-
-- Query sequences by terms
-- Retrieve metadata (name, description, formula, references)
-- Access related sequences
-- Download extended data files
-- Integrate sequence data into computational experiments
-
----
-
-## Example Use Cases
-
-### 1. Identifying a Sequence
-
-Suppose you generate a sequence in code:
+`Sequence` fetches the full JSON record of a sequence and exposes it as plain
+attributes:
 
 ```python
-[1, 1, 2, 3, 5, 8]
+from oeis_tools import Sequence
+
+seq = Sequence("A000045")
+
+seq.name          # 'Fibonacci numbers'
+seq.data          # [0, 1, 1, 2, 3, 5, ...]
+seq.keyword       # ['nonn', 'core', 'easy', 'nice']
+seq.offset        # [0, 2]
+seq.get_xref_ids()                  # ['A000032', 'A000204', ...]
+seq.get_keyword_description("nonn") # 'Displayed terms are nonnegative ...'
+seq.get_graph_image()               # the OEIS graph, inline in Jupyter
+```
+
+The identifiers can be checked and turned into URLs without fetching
+anything:
+
+```python
+import oeis_tools as ot
+
+ot.check_id("A000045")              # True
+ot.oeis_url("A000045")              # 'https://oeis.org/A000045'
+ot.oeis_bfile("A000045")            # 'b000045.txt'
+```
+
+## Citing a sequence
+
+`get_bibtex()` builds a BibTeX entry with the authors, the creation date, the
+title prefixed with the A-number and the URL:
+
+```python
+print(seq.get_bibtex())
+```
+
+```bibtex
+@misc{A000045,
+  author       = {N. J. A. Sloane},
+  title        = {A000045: Fibonacci numbers},
+  howpublished = {The {O}n-{L}ine {E}ncyclopedia of {I}nteger {S}equences},
+  year         = {1964},
+  month        = jan,
+  day          = {01},
+  date         = {1964-01-01},
+  url          = {https://oeis.org/A000045}
+}
+```
+
+## B-files: read, plot and write
+
+A b-file holds many more terms than the sequence's entry. `BFile` downloads
+and parses it, with integers of any size:
+
+```python
+from oeis_tools import BFile
+
+bfile = BFile("A000045")
+bfile.get_bfile_data()      # list[int], or None if it cannot be fetched
+bfile.get_bfile_indices()   # the first column, n
+```
+
+and plots it as a line, joined points or a scatter, on its own axes or on
+yours:
+
+```python
+import matplotlib.pyplot as plt
+from oeis_tools import BFile
+
+bfile = BFile("A000045")
+fig, ax = plt.subplots()
+bfile.plot_data(80, ax=ax, show=False, plot_style="scatter", color="black")
+bfile.plot_data(80, ax=ax, show=False, plot_style="joined", color="orange")
+plt.show()
+```
+
+![The first 80 Fibonacci numbers (A000045), scatter and joined](fibonacci-scatter-vs-joined.png){fig-alt="Scatter and joined plot of the first 80 Fibonacci numbers, made with oeis-tools" width="80%"}
+
+And for a sequence you computed yourself, `create_bfile` writes the standard
+`n a(n)` format, ready to submit:
+
+```python
+from oeis_tools.bfile import create_bfile
+
+create_bfile("A213676", [1, 2, 3, 5, 8, 13], offset=1)  # writes b213676.txt
+```
+
+---
+
+## Errors
+
+An invalid A-number raises `ValueError`; HTTP errors from the OEIS reach the
+caller; a b-file that cannot be fetched or parsed gives `None`; and plotting
+without data, or without matplotlib, raises `ValueError` or `ImportError`.
+
+## License
+
+`oeis-tools` is distributed under the
+[MIT License](https://github.com/oeistools/oeis-tools/blob/main/LICENSE).
+
+## Links
+
+- [GitHub - oeis-tools](https://github.com/oeistools/oeis-tools)
+- [oeis-tools on PyPI](https://pypi.org/project/oeis-tools/)
+- [Documentation](https://oeistools.github.io/oeis-tools/)
+- [The R package oeis.tools](../08-oeis-tools-R/index.qmd)
+- [The OEIS](https://oeis.org)
