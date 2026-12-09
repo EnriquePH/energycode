@@ -3,6 +3,7 @@ title: Stock Market Confidence Indexes
 description: R Package `marketconf`
 author: 'Enrique Pérez Herrero'
 date: '2023-08-02'
+date-modified: '2026-12-09'
 image: 'USVI-plot.png'
 categories: 
  - R
@@ -12,6 +13,11 @@ editor: source
 lang: en
 draft: false
 ---
+
+[![R-CMD-check](https://github.com/EnriquePH/marketconf/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/EnriquePH/marketconf/actions/workflows/R-CMD-check.yaml)
+[![lint](https://github.com/EnriquePH/marketconf/actions/workflows/lint.yaml/badge.svg)](https://github.com/EnriquePH/marketconf/actions/workflows/lint.yaml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/EnriquePH/marketconf/blob/main/LICENSE.md)
+[![Documentation](https://img.shields.io/badge/docs-pkgdown-blue)](https://enriqueph.github.io/marketconf/)
 
 # Package marketconf: Stock Market Confidence Indexes
 
@@ -23,17 +29,27 @@ web page.
 This package is designed for stock market prediction and risk valuation,
 and it is compatible with other packages like:
 
-[`quantmod`](https://cran.r-project.org/web/packages/quantmod/index.html),
-[`TTR`](https://cran.r-project.org/web/packages/TTR/index.html) or
-[`tidyquant`](https://cran.r-project.org/web/packages/tidyquant/index.html)
+[`quantmod`](https://CRAN.R-project.org/package=quantmod),
+[`TTR`](https://CRAN.R-project.org/package=TTR) or
+[`tidyquant`](https://CRAN.R-project.org/package=tidyquant).
 
 ## Package installation
 
+Version **1.0.2** is ready for CRAN. Until it is published there, install it
+from GitHub:
+
 ```{r}
 #| eval: false
-library(devtools)
-devtools::install_github("EnriquePH/marketconf")
+# install.packages("remotes")
+remotes::install_github("EnriquePH/marketconf")
 ```
+
+## What is new in 1.0.2
+
+- `get_index()` fails gracefully: if the data cannot be downloaded it shows an
+  informative message and returns `NULL` invisibly.
+- `get_index()` returns end-of-month `Date` values, sorted by date.
+- `check_index_symbol()` checks that `symbol` is a single character string.
 
 ## Examples
 
@@ -51,7 +67,7 @@ kable(US_confidence_indices()[c(1, 3, 4)])
 
 ### Plotting
 
-This is a basic example that plots the **U.S. Valuation Confidence Index**:
+This is a basic example that plots the **U.S. Valuation Confidence Index** (monthly data since 1989):
 
 ```{r}
 #| label: example
@@ -67,8 +83,8 @@ ggplot(index_df, aes(x = Date, y = USVI.Value, color = Investor)) +
 
 ## License
 
-The `markerconf` package is licensed under the [MIT License
-(MIT)](https://github.com/EnriquePH/marketconf/blob/master/LICENSE), but the
+The `marketconf` package is licensed under the [MIT License
+(MIT)](https://github.com/EnriquePH/marketconf/blob/main/LICENSE.md), but the
 **Stock Market Confidence Indexes** are produced and copyrighted by the
 **International Center of Finance at the Yale School of Management**.
 Please refer to the [TERMS OF
@@ -77,4 +93,5 @@ on [Yale University](https://som.yale.edu/)'s web page for further information.
 
 ## Links
 
-* [Github marketconf R package](https://github.com/EnriquePH/marketconf)
+- [GitHub - EnriquePH/marketconf](https://github.com/EnriquePH/marketconf)
+- [Documentation (pkgdown)](https://enriqueph.github.io/marketconf/)

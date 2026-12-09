@@ -358,6 +358,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       </div>
     </div>
     
+      <div>
+      <div class="quarto-title-meta-heading">Modified</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date-modified">December 9, 2026</p>
+      </div>
+    </div>
       
     </div>
     
@@ -373,13 +379,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#package-marketconf-stock-market-confidence-indexes" id="toc-package-marketconf-stock-market-confidence-indexes" class="nav-link active" data-scroll-target="#package-marketconf-stock-market-confidence-indexes"><span class="header-section-number">1</span> Package marketconf: Stock Market Confidence Indexes</a>
   <ul class="collapse">
   <li><a href="#package-installation" id="toc-package-installation" class="nav-link" data-scroll-target="#package-installation"><span class="header-section-number">1.1</span> Package installation</a></li>
-  <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples"><span class="header-section-number">1.2</span> Examples</a>
+  <li><a href="#what-is-new-in-1.0.2" id="toc-what-is-new-in-1.0.2" class="nav-link" data-scroll-target="#what-is-new-in-1.0.2"><span class="header-section-number">1.2</span> What is new in 1.0.2</a></li>
+  <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples"><span class="header-section-number">1.3</span> Examples</a>
   <ul class="collapse">
-  <li><a href="#listing-confidence-indices" id="toc-listing-confidence-indices" class="nav-link" data-scroll-target="#listing-confidence-indices"><span class="header-section-number">1.2.1</span> Listing confidence indices</a></li>
-  <li><a href="#plotting" id="toc-plotting" class="nav-link" data-scroll-target="#plotting"><span class="header-section-number">1.2.2</span> Plotting</a></li>
+  <li><a href="#listing-confidence-indices" id="toc-listing-confidence-indices" class="nav-link" data-scroll-target="#listing-confidence-indices"><span class="header-section-number">1.3.1</span> Listing confidence indices</a></li>
+  <li><a href="#plotting" id="toc-plotting" class="nav-link" data-scroll-target="#plotting"><span class="header-section-number">1.3.2</span> Plotting</a></li>
   </ul></li>
-  <li><a href="#license" id="toc-license" class="nav-link" data-scroll-target="#license"><span class="header-section-number">1.3</span> License</a></li>
-  <li><a href="#links" id="toc-links" class="nav-link" data-scroll-target="#links"><span class="header-section-number">1.4</span> Links</a></li>
+  <li><a href="#license" id="toc-license" class="nav-link" data-scroll-target="#license"><span class="header-section-number">1.4</span> License</a></li>
+  <li><a href="#links" id="toc-links" class="nav-link" data-scroll-target="#links"><span class="header-section-number">1.5</span> Links</a></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/EnriquePH/energycode/edit/main/projects/02-marketconf-package/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/EnriquePH/energycode/blob/main/projects/02-marketconf-package/index.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/EnriquePH/energycode/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
@@ -392,25 +399,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 
+<p><a href="https://github.com/EnriquePH/marketconf/actions/workflows/R-CMD-check.yaml"><img src="https://github.com/EnriquePH/marketconf/actions/workflows/R-CMD-check.yaml/badge.svg" class="img-fluid" alt="R-CMD-check"></a> <a href="https://github.com/EnriquePH/marketconf/actions/workflows/lint.yaml"><img src="https://github.com/EnriquePH/marketconf/actions/workflows/lint.yaml/badge.svg" class="img-fluid" alt="lint"></a> <a href="https://github.com/EnriquePH/marketconf/blob/main/LICENSE.md"><img src="https://img.shields.io/badge/license-MIT-blue.svg" class="img-fluid" alt="License: MIT"></a> <a href="https://enriqueph.github.io/marketconf/"><img src="https://img.shields.io/badge/docs-pkgdown-blue.png" class="img-fluid" alt="Documentation"></a></p>
 <section id="package-marketconf-stock-market-confidence-indexes" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Package marketconf: Stock Market Confidence Indexes</h1>
 <p>The R package <code>marketconf</code> reads data on <strong>U. S. Stock Market Confidence Indexes</strong> from the <a href="https://som.yale.edu/faculty-research/our-centers-initiatives/international-center-finance/data/stock-market-confidence">Yale School of Management’s International Center for Finance</a> web page.</p>
 <p>This package is designed for stock market prediction and risk valuation, and it is compatible with other packages like:</p>
-<p><a href="https://cran.r-project.org/web/packages/quantmod/index.html"><code>quantmod</code></a>, <a href="https://cran.r-project.org/web/packages/TTR/index.html"><code>TTR</code></a> or <a href="https://cran.r-project.org/web/packages/tidyquant/index.html"><code>tidyquant</code></a></p>
+<p><a href="https://CRAN.R-project.org/package=quantmod"><code>quantmod</code></a>, <a href="https://CRAN.R-project.org/package=TTR"><code>TTR</code></a> or <a href="https://CRAN.R-project.org/package=tidyquant"><code>tidyquant</code></a>.</p>
 <section id="package-installation" class="level2" data-number="1.1">
 <h2 data-number="1.1" data-anchor-id="package-installation"><span class="header-section-number">1.1</span> Package installation</h2>
+<p>Version <strong>1.0.2</strong> is ready for CRAN. Until it is published there, install it from GitHub:</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(devtools)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"EnriquePH/marketconf"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("remotes")</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"EnriquePH/marketconf"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
-<section id="examples" class="level2" data-number="1.2">
-<h2 data-number="1.2" data-anchor-id="examples"><span class="header-section-number">1.2</span> Examples</h2>
-<section id="listing-confidence-indices" class="level3" data-number="1.2.1">
-<h3 data-number="1.2.1" data-anchor-id="listing-confidence-indices"><span class="header-section-number">1.2.1</span> Listing confidence indices</h3>
+<section id="what-is-new-in-1.0.2" class="level2" data-number="1.2">
+<h2 data-number="1.2" data-anchor-id="what-is-new-in-1.0.2"><span class="header-section-number">1.2</span> What is new in 1.0.2</h2>
+<ul>
+<li><code>get_index()</code> fails gracefully: if the data cannot be downloaded it shows an informative message and returns <code>NULL</code> invisibly.</li>
+<li><code>get_index()</code> returns end-of-month <code>Date</code> values, sorted by date.</li>
+<li><code>check_index_symbol()</code> checks that <code>symbol</code> is a single character string.</li>
+</ul>
+</section>
+<section id="examples" class="level2" data-number="1.3">
+<h2 data-number="1.3" data-anchor-id="examples"><span class="header-section-number">1.3</span> Examples</h2>
+<section id="listing-confidence-indices" class="level3" data-number="1.3.1">
+<h3 data-number="1.3.1" data-anchor-id="listing-confidence-indices"><span class="header-section-number">1.3.1</span> Listing confidence indices</h3>
 <p>The four U.S. stock market confidence indices are derived monthly from survey data on investors’ behavior. These indices are:</p>
 <div class="cell">
 <details open="" class="code-fold">
@@ -452,16 +469,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="even">
 <td style="text-align: left;">USCI</td>
 <td style="text-align: left;">U.S. Crash Confidence Index</td>
-<td style="text-align: left;">The percent of the population who attach little probability to a stock market crash in the next-six months.</td>
+<td style="text-align: left;">The percent of the population who attach little probability to a stock market crash in the next six months.</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
 </section>
-<section id="plotting" class="level3" data-number="1.2.2">
-<h3 data-number="1.2.2" data-anchor-id="plotting"><span class="header-section-number">1.2.2</span> Plotting</h3>
-<p>This is a basic example that plots the <strong>U.S. Valuation Confidence Index</strong>:</p>
+<section id="plotting" class="level3" data-number="1.3.2">
+<h3 data-number="1.3.2" data-anchor-id="plotting"><span class="header-section-number">1.3.2</span> Plotting</h3>
+<p>This is a basic example that plots the <strong>U.S. Valuation Confidence Index</strong> (monthly data since 1989):</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -484,14 +501,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section>
 </section>
-<section id="license" class="level2" data-number="1.3">
-<h2 data-number="1.3" data-anchor-id="license"><span class="header-section-number">1.3</span> License</h2>
-<p>The <code>markerconf</code> package is licensed under the <a href="https://github.com/EnriquePH/marketconf/blob/master/LICENSE">MIT License (MIT)</a>, but the <strong>Stock Market Confidence Indexes</strong> are produced and copyrighted by the <strong>International Center of Finance at the Yale School of Management</strong>. Please refer to the <a href="https://som.yale.edu/centers/international-center-for-finance/data/stock-market-confidence-indices/united-states">TERMS OF USE</a> on <a href="https://som.yale.edu/">Yale University</a>’s web page for further information.</p>
+<section id="license" class="level2" data-number="1.4">
+<h2 data-number="1.4" data-anchor-id="license"><span class="header-section-number">1.4</span> License</h2>
+<p>The <code>marketconf</code> package is licensed under the <a href="https://github.com/EnriquePH/marketconf/blob/main/LICENSE.md">MIT License (MIT)</a>, but the <strong>Stock Market Confidence Indexes</strong> are produced and copyrighted by the <strong>International Center of Finance at the Yale School of Management</strong>. Please refer to the <a href="https://som.yale.edu/centers/international-center-for-finance/data/stock-market-confidence-indices/united-states">TERMS OF USE</a> on <a href="https://som.yale.edu/">Yale University</a>’s web page for further information.</p>
 </section>
-<section id="links" class="level2" data-number="1.4">
-<h2 data-number="1.4" data-anchor-id="links"><span class="header-section-number">1.4</span> Links</h2>
+<section id="links" class="level2" data-number="1.5">
+<h2 data-number="1.5" data-anchor-id="links"><span class="header-section-number">1.5</span> Links</h2>
 <ul>
-<li><a href="https://github.com/EnriquePH/marketconf">Github marketconf R package</a></li>
+<li><a href="https://github.com/EnriquePH/marketconf">GitHub - EnriquePH/marketconf</a></li>
+<li><a href="https://enriqueph.github.io/marketconf/">Documentation (pkgdown)</a></li>
 </ul>
 
 
@@ -1013,81 +1031,98 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> R Package `marketconf`</span></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> 'Enrique Pérez Herrero'</span></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> '2023-08-02'</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="an">image:</span><span class="co"> 'USVI-plot.png'</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="an">categories:</span><span class="co"> </span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co"> - R</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co"> - Package</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co"> - Stock market</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="an">editor:</span><span class="co"> source</span></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="an">lang:</span><span class="co"> en</span></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="an">draft:</span><span class="co"> false</span></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="fu"># Package marketconf: Stock Market Confidence Indexes</span></span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>The R package <span class="in">`marketconf`</span> reads data on **U. S. Stock Market Confidence</span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>Indexes** from the [Yale School of Management's International Center for</span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>Finance](https://som.yale.edu/faculty-research/our-centers-initiatives/international-center-finance/data/stock-market-confidence)</span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>web page.</span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>This package is designed for stock market prediction and risk valuation,</span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>and it is compatible with other packages like:</span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">`quantmod`</span><span class="co">](https://cran.r-project.org/web/packages/quantmod/index.html)</span>,</span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">`TTR`</span><span class="co">](https://cran.r-project.org/web/packages/TTR/index.html)</span> or</span>
-<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">`tidyquant`</span><span class="co">](https://cran.r-project.org/web/packages/tidyquant/index.html)</span></span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a><span class="fu">## Package installation</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="an">date-modified:</span><span class="co"> '2026-12-09'</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="an">image:</span><span class="co"> 'USVI-plot.png'</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="an">categories:</span><span class="co"> </span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co"> - R</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co"> - Package</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="co"> - Stock market</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="an">editor:</span><span class="co"> source</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="an">lang:</span><span class="co"> en</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="an">draft:</span><span class="co"> false</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="al">![R-CMD-check](https://github.com/EnriquePH/marketconf/actions/workflows/R-CMD-check.yaml/badge.svg)</span><span class="co">](https://github.com/EnriquePH/marketconf/actions/workflows/R-CMD-check.yaml)</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="al">![lint](https://github.com/EnriquePH/marketconf/actions/workflows/lint.yaml/badge.svg)</span><span class="co">](https://github.com/EnriquePH/marketconf/actions/workflows/lint.yaml)</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="al">![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)</span><span class="co">](https://github.com/EnriquePH/marketconf/blob/main/LICENSE.md)</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="al">![Documentation](https://img.shields.io/badge/docs-pkgdown-blue)</span><span class="co">](https://enriqueph.github.io/marketconf/)</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="fu"># Package marketconf: Stock Market Confidence Indexes</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>The R package <span class="in">`marketconf`</span> reads data on **U. S. Stock Market Confidence</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>Indexes** from the [Yale School of Management's International Center for</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>Finance](https://som.yale.edu/faculty-research/our-centers-initiatives/international-center-finance/data/stock-market-confidence)</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>web page.</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>This package is designed for stock market prediction and risk valuation,</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>and it is compatible with other packages like:</span>
 <span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(devtools)</span>
-<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"EnriquePH/marketconf"</span>)</span>
-<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a><span class="fu">## Examples</span></span>
-<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a><span class="fu">### Listing confidence indices</span></span>
-<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>The four U.S. stock market confidence indices are derived monthly from</span>
-<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>survey data on investors' behavior. These indices are:</span>
-<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: list indices</span></span>
-<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(marketconf)</span>
-<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
-<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(<span class="fu">US_confidence_indices</span>()[<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">4</span>)])</span>
-<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">`quantmod`</span><span class="co">](https://CRAN.R-project.org/package=quantmod)</span>,</span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">`TTR`</span><span class="co">](https://CRAN.R-project.org/package=TTR)</span> or</span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">`tidyquant`</span><span class="co">](https://CRAN.R-project.org/package=tidyquant)</span>.</span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a><span class="fu">## Package installation</span></span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>Version **1.0.2** is ready for CRAN. Until it is published there, install it</span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>from GitHub:</span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("remotes")</span></span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"EnriquePH/marketconf"</span>)</span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a><span class="fu">## What is new in 1.0.2</span></span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`get_index()`</span> fails gracefully: if the data cannot be downloaded it shows an</span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>  informative message and returns <span class="in">`NULL`</span> invisibly.</span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`get_index()`</span> returns end-of-month <span class="in">`Date`</span> values, sorted by date.</span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`check_index_symbol()`</span> checks that <span class="in">`symbol`</span> is a single character string.</span>
 <span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a><span class="fu">### Plotting</span></span>
+<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a><span class="fu">## Examples</span></span>
 <span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a>This is a basic example that plots the **U.S. Valuation Confidence Index**:</span>
+<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a><span class="fu">### Listing confidence indices</span></span>
 <span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: example</span></span>
-<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a>index_symbol <span class="ot">&lt;-</span> <span class="st">"USVI"</span></span>
-<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a>index_df <span class="ot">&lt;-</span> <span class="fu">get_index</span>(index_symbol)</span>
-<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(index_df, <span class="fu">aes</span>(<span class="at">x =</span> Date, <span class="at">y =</span> USVI.Value, <span class="at">color =</span> Investor)) <span class="sc">+</span></span>
-<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggtitle</span>(<span class="fu">get_index_description</span>(index_symbol))</span>
-<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a>The four U.S. stock market confidence indices are derived monthly from</span>
+<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a>survey data on investors' behavior. These indices are:</span>
+<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: list indices</span></span>
+<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(marketconf)</span>
+<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
+<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(<span class="fu">US_confidence_indices</span>()[<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">4</span>)])</span>
+<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a><span class="fu">### Plotting</span></span>
 <span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a><span class="fu">## License</span></span>
+<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a>This is a basic example that plots the **U.S. Valuation Confidence Index** (monthly data since 1989):</span>
 <span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a>The <span class="in">`markerconf`</span> package is licensed under the [MIT License</span>
-<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a>(MIT)](https://github.com/EnriquePH/marketconf/blob/master/LICENSE), but the</span>
-<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a>**Stock Market Confidence Indexes** are produced and copyrighted by the</span>
-<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a>**International Center of Finance at the Yale School of Management**.</span>
-<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a>Please refer to the [TERMS OF</span>
-<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a>USE](https://som.yale.edu/centers/international-center-for-finance/data/stock-market-confidence-indices/united-states)</span>
-<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a>on <span class="co">[</span><span class="ot">Yale University</span><span class="co">](https://som.yale.edu/)</span>'s web page for further information.</span>
-<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a><span class="fu">## Links</span></span>
-<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span><span class="co">[</span><span class="ot">Github marketconf R package</span><span class="co">](https://github.com/EnriquePH/marketconf)</span></span>
+<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: example</span></span>
+<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a>index_symbol <span class="ot">&lt;-</span> <span class="st">"USVI"</span></span>
+<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a>index_df <span class="ot">&lt;-</span> <span class="fu">get_index</span>(index_symbol)</span>
+<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(index_df, <span class="fu">aes</span>(<span class="at">x =</span> Date, <span class="at">y =</span> USVI.Value, <span class="at">color =</span> Investor)) <span class="sc">+</span></span>
+<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggtitle</span>(<span class="fu">get_index_description</span>(index_symbol))</span>
+<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a><span class="fu">## License</span></span>
+<span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a>The <span class="in">`marketconf`</span> package is licensed under the [MIT License</span>
+<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a>(MIT)](https://github.com/EnriquePH/marketconf/blob/main/LICENSE.md), but the</span>
+<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a>**Stock Market Confidence Indexes** are produced and copyrighted by the</span>
+<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a>**International Center of Finance at the Yale School of Management**.</span>
+<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a>Please refer to the [TERMS OF</span>
+<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a>USE](https://som.yale.edu/centers/international-center-for-finance/data/stock-market-confidence-indices/united-states)</span>
+<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a>on <span class="co">[</span><span class="ot">Yale University</span><span class="co">](https://som.yale.edu/)</span>'s web page for further information.</span>
+<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a><span class="fu">## Links</span></span>
+<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">GitHub - EnriquePH/marketconf</span><span class="co">](https://github.com/EnriquePH/marketconf)</span></span>
+<span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Documentation (pkgdown)</span><span class="co">](https://enriqueph.github.io/marketconf/)</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

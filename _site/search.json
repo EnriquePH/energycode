@@ -255,29 +255,29 @@
     "objectID": "projects/02-marketconf-package/index.html#package-installation",
     "href": "projects/02-marketconf-package/index.html#package-installation",
     "title": "Stock Market Confidence Indexes",
-    "section": "",
-    "text": "Code\nlibrary(devtools)\ndevtools::install_github(\"EnriquePH/marketconf\")"
+    "section": "1.1 Package installation",
+    "text": "1.1 Package installation\nVersion 1.0.2 is ready for CRAN. Until it is published there, install it from GitHub:\n\n\nCode\n# install.packages(\"remotes\")\nremotes::install_github(\"EnriquePH/marketconf\")"
   },
   {
     "objectID": "projects/02-marketconf-package/index.html#examples",
     "href": "projects/02-marketconf-package/index.html#examples",
     "title": "Stock Market Confidence Indexes",
-    "section": "",
-    "text": "The four U.S. stock market confidence indices are derived monthly from survey data on investors’ behavior. These indices are:\n\n\nCode\nlibrary(marketconf)\nlibrary(knitr)\nkable(US_confidence_indices()[c(1, 3, 4)])\n\n\n\n\n\n\n\n\n\n\nSymbol\nDescription\nInfo\n\n\n\n\nUS1YI\nU.S. One Year Confidence Index\nThe percent of the population expecting an increase in the Dow in the coming year.\n\n\nUSVI\nU.S. Valuation Confidence Index\nThe percent of the population who think that the market is not too high.\n\n\nUSBODI\nU.S. Buy-On-Dips Confidence Index\nThe percent of the population expecting a rebound the next day should the market ever drop 3% in one day.\n\n\nUSCI\nU.S. Crash Confidence Index\nThe percent of the population who attach little probability to a stock market crash in the next-six months.\n\n\n\n\n\n\n\n\nThis is a basic example that plots the U.S. Valuation Confidence Index:\n\n\nCode\nlibrary(ggplot2)\n\nindex_symbol &lt;- \"USVI\"\nindex_df &lt;- get_index(index_symbol)\n\nggplot(index_df, aes(x = Date, y = USVI.Value, color = Investor)) +\n  geom_line() +\n  ggtitle(get_index_description(index_symbol))"
+    "section": "1.3 Examples",
+    "text": "1.3 Examples\n\n1.3.1 Listing confidence indices\nThe four U.S. stock market confidence indices are derived monthly from survey data on investors’ behavior. These indices are:\n\n\nCode\nlibrary(marketconf)\nlibrary(knitr)\nkable(US_confidence_indices()[c(1, 3, 4)])\n\n\n\n\n\n\n\n\n\n\nSymbol\nDescription\nInfo\n\n\n\n\nUS1YI\nU.S. One Year Confidence Index\nThe percent of the population expecting an increase in the Dow in the coming year.\n\n\nUSVI\nU.S. Valuation Confidence Index\nThe percent of the population who think that the market is not too high.\n\n\nUSBODI\nU.S. Buy-On-Dips Confidence Index\nThe percent of the population expecting a rebound the next day should the market ever drop 3% in one day.\n\n\nUSCI\nU.S. Crash Confidence Index\nThe percent of the population who attach little probability to a stock market crash in the next six months.\n\n\n\n\n\n\n\n1.3.2 Plotting\nThis is a basic example that plots the U.S. Valuation Confidence Index (monthly data since 1989):\n\n\nCode\nlibrary(ggplot2)\n\nindex_symbol &lt;- \"USVI\"\nindex_df &lt;- get_index(index_symbol)\n\nggplot(index_df, aes(x = Date, y = USVI.Value, color = Investor)) +\n  geom_line() +\n  ggtitle(get_index_description(index_symbol))"
   },
   {
     "objectID": "projects/02-marketconf-package/index.html#license",
     "href": "projects/02-marketconf-package/index.html#license",
     "title": "Stock Market Confidence Indexes",
-    "section": "",
-    "text": "The markerconf package is licensed under the MIT License (MIT), but the Stock Market Confidence Indexes are produced and copyrighted by the International Center of Finance at the Yale School of Management. Please refer to the TERMS OF USE on Yale University’s web page for further information."
+    "section": "1.4 License",
+    "text": "1.4 License\nThe marketconf package is licensed under the MIT License (MIT), but the Stock Market Confidence Indexes are produced and copyrighted by the International Center of Finance at the Yale School of Management. Please refer to the TERMS OF USE on Yale University’s web page for further information."
   },
   {
     "objectID": "projects/02-marketconf-package/index.html#links",
     "href": "projects/02-marketconf-package/index.html#links",
     "title": "Stock Market Confidence Indexes",
-    "section": "",
-    "text": "Github marketconf R package"
+    "section": "1.5 Links",
+    "text": "1.5 Links\n\nGitHub - EnriquePH/marketconf\nDocumentation (pkgdown)"
   },
   {
     "objectID": "projects/09-mac-address/index.html#introduction",
@@ -908,5 +908,12 @@
     "title": "Package OEIS-Mathematica",
     "section": "5 In the development version",
     "text": "5 In the development version\nThe repository’s main branch already has what the next release will bring:\n\nOEISCode[id] fetches the Mathematica program the OEIS lists for a sequence and defines it in the session under the name id, as if it had been copied from the OEIS page and pasted into the notebook. OEIS names the sequence function a; that name is changed to id before anything runs. Unlike the rest of the package, this runs community-submitted code, so the code is printed before it runs, and Define -&gt; False only returns it as a string.\nOEISbFile writes the b-file next to the notebook when it is called from a notebook, instead of in the kernel’s working directory.\nMathics3. OEIS.m loads in Mathics3, the free Wolfram Language implementation (pip install Mathics3), with no Wolfram license. Only the functions that do not use the network work there (OEISValidateIDQ, OEISURL, OEISServerURL): Mathics3 cannot fetch live URLs, so the rest fail cleanly with $Failed."
+  },
+  {
+    "objectID": "projects/02-marketconf-package/index.html#what-is-new-in-1.0.2",
+    "href": "projects/02-marketconf-package/index.html#what-is-new-in-1.0.2",
+    "title": "Stock Market Confidence Indexes",
+    "section": "1.2 What is new in 1.0.2",
+    "text": "1.2 What is new in 1.0.2\n\nget_index() fails gracefully: if the data cannot be downloaded it shows an informative message and returns NULL invisibly.\nget_index() returns end-of-month Date values, sorted by date.\ncheck_index_symbol() checks that symbol is a single character string."
   }
 ]
