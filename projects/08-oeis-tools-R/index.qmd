@@ -3,6 +3,7 @@ title: R Package oeis.tools on CRAN
 description: Work with OEIS integer sequences from R, now on CRAN
 author: 'Enrique Pérez Herrero'
 date: '2026-10-13'
+date-modified: '2026-12-09'
 image: 'dedekind-psi-A001615.png'
 image-alt: "Scatter plot of the Dedekind psi function (OEIS A001615) for n up to 1000, made with oeis.tools"
 categories:
@@ -16,16 +17,17 @@ draft: false
 engine: markdown
 ---
 
-[![CRAN status](https://www.r-pkg.org/badges/version/oeis.tools)](https://CRAN.R-project.org/package=oeis.tools)
+[![CRAN](https://www.r-pkg.org/badges/version/oeis.tools)](https://CRAN.R-project.org/package=oeis.tools)
+[![R-CMD-check](https://github.com/oeistools/oeis-tools-R/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/oeistools/oeis-tools-R/actions/workflows/R-CMD-check.yaml)
 [![R ≥ 4.1.0](https://img.shields.io/badge/R-%E2%89%A5%204.1.0-276dc3)](https://www.r-project.org/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/oeistools/oeis-tools-R/blob/main/LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/oeistools/oeis-tools-R/blob/main/LICENSE.md)
 
 ## Introduction
 
 `oeis.tools` is an R package to query the
 [On-Line Encyclopedia of Integer Sequences](https://oeis.org) (OEIS) from R
 code. It is the R counterpart of the Python
-[`oeis-tools`](https://github.com/oeistools/oeis-tools) project, and version **0.3.1** is
+[`oeis-tools`](../01-oeis-tools-py/index.qmd) package, and version **0.3.1** is
 now available on **CRAN**, so it no longer has to be installed from GitHub.
 
 👉 https://CRAN.R-project.org/package=oeis.tools
@@ -107,6 +109,33 @@ same set of small prime factors.
 
 ---
 
+## Writing a b-file
+
+For a sequence you computed yourself, `create_bfile()` writes the standard
+`n a(n)` format. Since 0.3.1 it never writes to the working directory on its
+own: `output_path` (a directory or a file) must be given.
+
+```r
+create_bfile("A213676", c(1, 2, 3, 5, 8, 13), offset = 1,
+             output_path = tempdir())
+```
+
+## When the OEIS cannot be reached
+
+The OEIS may refuse requests from some cloud and CI hosts.
+`oeis_available()` (new in 0.3.1) says whether it answers, so a script or a
+vignette can skip the network parts; network and HTTP failures raise an
+error that names the URL, and `Sequence()` says clearly when an entry does
+not exist.
+
+```r
+if (oeis_available()) {
+  fib <- Sequence("A000045")
+}
+```
+
+---
+
 ## Arbitrary precision
 
 Terms are stored as `gmp::bigz` integers, so sequences whose values grow
@@ -133,11 +162,15 @@ a $\operatorname{sign}(a_n)\log_{10}|a_n|$ scale automatically.
 | `get_xref_ids()` | A-numbers cross-referenced by a sequence |
 | `get_bibtex()` | BibTeX citation of a sequence |
 | `plot_data()` | Plot the terms of a b-file with `ggplot2` |
+| `create_bfile()` | Write a b-file of your own terms |
+| `get_graph_image()` | The OEIS graph of a sequence, shown inline in Jupyter |
+| `oeis_available()` | Whether the OEIS web service can be reached |
+| `check_id()`, `oeis_url()` | Check an A-number and build its URLs |
 
 ## License
 
 The package is distributed under the [MIT
-License](https://github.com/oeistools/oeis-tools-R/blob/main/LICENSE). OEIS
+License](https://github.com/oeistools/oeis-tools-R/blob/main/LICENSE.md). OEIS
 content is available under the
 [OEIS End-User License Agreement](https://oeis.org/LICENSE)
 (CC BY-SA 4.0).
@@ -147,4 +180,5 @@ content is available under the
 - [CRAN - oeis.tools](https://CRAN.R-project.org/package=oeis.tools)
 - [GitHub - oeistools/oeis-tools-R](https://github.com/oeistools/oeis-tools-R)
 - [GitHub - oeistools/oeis-tools (Python)](https://github.com/oeistools/oeis-tools)
+- [The Python package oeis-tools](../01-oeis-tools-py/index.qmd)
 - [The On-Line Encyclopedia of Integer Sequences](https://oeis.org)
