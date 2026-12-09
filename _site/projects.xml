@@ -1698,49 +1698,60 @@ Needs["OEIS`"]</code></pre>
 <li><code>OEISGraph</code></li>
 <li><code>OEISRandom</code></li>
 <li><code>OEISSequence</code></li>
+<li><code>OEISCode</code> (development version, see below)</li>
 </ul>
 <p>See the <a href="https://enriqueph.github.io/OEIS-Mathematica/functions.html">Function Index</a> for full signatures, options and links to each reference page.</p>
 <hr>
 </section>
 </section>
-<section id="documentation-and-tutorial" class="level2" data-number="5">
-<h2 data-number="5" data-anchor-id="documentation-and-tutorial"><span class="header-section-number">5</span> Documentation and tutorial</h2>
-<p>A full walkthrough with real, verified output is available at <a href="https://enriqueph.github.io/OEIS-Mathematica/">EnriquePH.github.io/OEIS-Mathematica</a> and as a <a href="https://enriqueph.github.io/OEIS-Mathematica/functions.html">Function Index</a>. The runnable, plain-script source for that tutorial is <a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/master/test/OEISTutorial.wl">test/OEISTutorial.wl</a>.</p>
+<section id="in-the-development-version" class="level2" data-number="5">
+<h2 data-number="5" data-anchor-id="in-the-development-version"><span class="header-section-number">5</span> In the development version</h2>
+<p>The repository’s <code>main</code> branch already has what the next release will bring:</p>
+<ul>
+<li><strong><code>OEISCode[id]</code></strong> fetches the Mathematica program the OEIS lists for a sequence and defines it in the session under the name <code>id</code>, as if it had been copied from the OEIS page and pasted into the notebook. OEIS names the sequence function <code>a</code>; that name is changed to <code>id</code> before anything runs. Unlike the rest of the package, this runs community-submitted code, so the code is printed before it runs, and <code>Define -&gt; False</code> only returns it as a string.</li>
+<li><strong><code>OEISbFile</code></strong> writes the b-file next to the notebook when it is called from a notebook, instead of in the kernel’s working directory.</li>
+<li><strong>Mathics3.</strong> <code>OEIS.m</code> loads in <a href="https://mathics.org">Mathics3</a>, the free Wolfram Language implementation (<code>pip install Mathics3</code>), with no Wolfram license. Only the functions that do not use the network work there (<code>OEISValidateIDQ</code>, <code>OEISURL</code>, <code>OEISServerURL</code>): Mathics3 cannot fetch live URLs, so the rest fail cleanly with <code>$Failed</code>.</li>
+</ul>
+<hr>
+</section>
+<section id="documentation-and-tutorial" class="level2" data-number="6">
+<h2 data-number="6" data-anchor-id="documentation-and-tutorial"><span class="header-section-number">6</span> Documentation and tutorial</h2>
+<p>A full walkthrough with real, verified output is available at <a href="https://enriqueph.github.io/OEIS-Mathematica/">EnriquePH.github.io/OEIS-Mathematica</a> and as a <a href="https://enriqueph.github.io/OEIS-Mathematica/functions.html">Function Index</a>. The runnable, plain-script source for that tutorial is <a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/main/test/OEISTutorial.wl">test/OEISTutorial.wl</a>.</p>
 <p>There is also a real Wolfram Notebook version, with the same live-executed output, plus a guide page and one reference page per function:</p>
 <ul>
-<li><a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/master/Documentation/English/Tutorials/OEIS.nb">Documentation/English/Tutorials/OEIS.nb</a></li>
-<li><a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/master/Documentation/English/Guides/OEIS.nb">Documentation/English/Guides/OEIS.nb</a></li>
-<li><a href="https://github.com/EnriquePH/OEIS-Mathematica/tree/master/Documentation/English/ReferencePages/Symbols">Documentation/English/ReferencePages/Symbols/</a></li>
+<li><a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/main/Documentation/English/Tutorials/OEIS.nb">Documentation/English/Tutorials/OEIS.nb</a></li>
+<li><a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/main/Documentation/English/Guides/OEIS.nb">Documentation/English/Guides/OEIS.nb</a></li>
+<li><a href="https://github.com/EnriquePH/OEIS-Mathematica/tree/main/Documentation/English/ReferencePages/Symbols">Documentation/English/ReferencePages/Symbols/</a></li>
 </ul>
 <p>The original package page, with its own usage examples, is on the OEIS wiki: <a href="https://oeis.org/wiki/User:Enrique_P%C3%A9rez_Herrero/OEIS_Package">User:Enrique Pérez Herrero/OEIS Package</a>.</p>
 <hr>
 </section>
-<section id="testing" class="level2" data-number="6">
-<h2 data-number="6" data-anchor-id="testing"><span class="header-section-number">6</span> Testing</h2>
+<section id="testing" class="level2" data-number="7">
+<h2 data-number="7" data-anchor-id="testing"><span class="header-section-number">7</span> Testing</h2>
 <pre><code>wolframscript -file Tests/RunTests.wls            # everything, incl. live OEIS API calls
 wolframscript -file Tests/RunTests.wls --offline   # ID validation / URL building only</code></pre>
-<p>CI (<a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/master/.github/workflows/mathics-offline.yml">.github/workflows/mathics-offline.yml</a>) runs the ID-validation/URL-building subset on every push and pull request using <a href="https://mathics.org">Mathics3</a>, a free, open-source Wolfram Language implementation, so it needs no Wolfram Engine license. It runs <a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/master/Tests/OfflineTests.mathics.wls">Tests/OfflineTests.mathics.wls</a>, a hand-ported mirror of <a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/master/Tests/OfflineTests.wlt">Tests/OfflineTests.wlt</a> (Mathics3 doesn’t implement <code>VerificationTest</code>/<code>TestReport</code> or the live JSON API path, so the real <code>.wlt</code> suite and anything network-dependent still needs a licensed <code>wolframscript</code>, e.g.&nbsp;locally or in your own CI with <code>WOLFRAMSCRIPT_ENTITLEMENTID</code> configured).</p>
+<p>CI (<a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/main/.github/workflows/mathics-offline.yml">.github/workflows/mathics-offline.yml</a>) runs the ID-validation/URL-building subset on every push and pull request using <a href="https://mathics.org">Mathics3</a>, a free, open-source Wolfram Language implementation, so it needs no Wolfram Engine license. It runs <a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/main/Tests/OfflineTests.mathics.wls">Tests/OfflineTests.mathics.wls</a>, a hand-ported mirror of <a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/main/Tests/OfflineTests.wlt">Tests/OfflineTests.wlt</a> (Mathics3 doesn’t implement <code>VerificationTest</code>/<code>TestReport</code> or the live JSON API path, so the real <code>.wlt</code> suite and anything network-dependent still needs a licensed <code>wolframscript</code>, e.g.&nbsp;locally or in your own CI with <code>WOLFRAMSCRIPT_ENTITLEMENTID</code> configured).</p>
 <hr>
 </section>
-<section id="license" class="level2" data-number="7">
-<h2 data-number="7" data-anchor-id="license"><span class="header-section-number">7</span> License</h2>
-<p>The package is distributed under the <a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/master/LICENSE">GNU General Public License v3.0</a>.</p>
+<section id="license" class="level2" data-number="8">
+<h2 data-number="8" data-anchor-id="license"><span class="header-section-number">8</span> License</h2>
+<p>The package is distributed under the <a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/main/LICENSE">GNU General Public License v3.0</a>.</p>
 </section>
-<section id="how-to-cite" class="level2" data-number="8">
-<h2 data-number="8" data-anchor-id="how-to-cite"><span class="header-section-number">8</span> How to cite</h2>
-<p>If you use this package in a project or publication, please cite it using the metadata in <a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/master/CITATION.cff">CITATION.cff</a>, which includes the archived Zenodo DOI: <a href="https://doi.org/10.5281/zenodo.21539225">10.5281/zenodo.21539225</a>.</p>
+<section id="how-to-cite" class="level2" data-number="9">
+<h2 data-number="9" data-anchor-id="how-to-cite"><span class="header-section-number">9</span> How to cite</h2>
+<p>If you use this package in a project or publication, please cite it using the metadata in <a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/main/CITATION.cff">CITATION.cff</a>, which includes the archived Zenodo DOI: <a href="https://doi.org/10.5281/zenodo.21539225">10.5281/zenodo.21539225</a>.</p>
 </section>
-<section id="links" class="level2" data-number="9">
-<h2 data-number="9" data-anchor-id="links"><span class="header-section-number">9</span> Links</h2>
+<section id="links" class="level2" data-number="10">
+<h2 data-number="10" data-anchor-id="links"><span class="header-section-number">10</span> Links</h2>
 <ul>
 <li><a href="https://github.com/EnriquePH/OEIS-Mathematica">GitHub - OEIS-Mathematica</a></li>
 <li><a href="https://enriqueph.github.io/OEIS-Mathematica/">Documentation and tutorial</a></li>
 <li><a href="https://enriqueph.github.io/OEIS-Mathematica/functions.html">Function Index</a></li>
 <li><a href="https://oeis.org/wiki/User:Enrique_P%C3%A9rez_Herrero/OEIS_Package">OEIS wiki page for this package</a></li>
-<li><a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/master/CHANGELOG.md">CHANGELOG</a></li>
-<li><a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/master/CONTRIBUTING.md">CONTRIBUTING</a></li>
-<li><a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/master/CODE_OF_CONDUCT.md">Code of Conduct</a></li>
-<li><a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/master/CITATION.cff">CITATION.cff</a></li>
+<li><a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/main/CHANGELOG.md">CHANGELOG</a></li>
+<li><a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/main/CONTRIBUTING.md">CONTRIBUTING</a></li>
+<li><a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a></li>
+<li><a href="https://github.com/EnriquePH/OEIS-Mathematica/blob/main/CITATION.cff">CITATION.cff</a></li>
 <li><a href="https://doi.org/10.5281/zenodo.21539225">DOI on Zenodo</a></li>
 </ul>
 

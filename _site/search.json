@@ -508,42 +508,42 @@
     "href": "projects/05-OEIS-Mathematica/index.html#quick-start",
     "title": "Package OEIS-Mathematica",
     "section": "4 Quick start",
-    "text": "4 Quick start\nLoad the package in a Wolfram notebook with:\n&lt;&lt;OEIS`\nExample:\nOEISImport[\"A000045\", \"Description\"]\n\n4.1 Main functions\n\nOEISTotalNumberOfSequences\nOEISValidateIDQ\nOEISImport\nOEISURL\nOEISFunction\nOEISExport\nOEISbFile\nOEISData\nOEISSearch\nOEISRelated\nOEISCitation\nOEISGraph\nOEISRandom\nOEISSequence\n\nSee the Function Index for full signatures, options and links to each reference page."
+    "text": "4 Quick start\nLoad the package in a Wolfram notebook with:\n&lt;&lt;OEIS`\nExample:\nOEISImport[\"A000045\", \"Description\"]\n\n4.1 Main functions\n\nOEISTotalNumberOfSequences\nOEISValidateIDQ\nOEISImport\nOEISURL\nOEISFunction\nOEISExport\nOEISbFile\nOEISData\nOEISSearch\nOEISRelated\nOEISCitation\nOEISGraph\nOEISRandom\nOEISSequence\nOEISCode (development version, see below)\n\nSee the Function Index for full signatures, options and links to each reference page."
   },
   {
     "objectID": "projects/05-OEIS-Mathematica/index.html#documentation-and-tutorial",
     "href": "projects/05-OEIS-Mathematica/index.html#documentation-and-tutorial",
     "title": "Package OEIS-Mathematica",
-    "section": "5 Documentation and tutorial",
-    "text": "5 Documentation and tutorial\nA full walkthrough with real, verified output is available at EnriquePH.github.io/OEIS-Mathematica and as a Function Index. The runnable, plain-script source for that tutorial is test/OEISTutorial.wl.\nThere is also a real Wolfram Notebook version, with the same live-executed output, plus a guide page and one reference page per function:\n\nDocumentation/English/Tutorials/OEIS.nb\nDocumentation/English/Guides/OEIS.nb\nDocumentation/English/ReferencePages/Symbols/\n\nThe original package page, with its own usage examples, is on the OEIS wiki: User:Enrique Pérez Herrero/OEIS Package."
+    "section": "6 Documentation and tutorial",
+    "text": "6 Documentation and tutorial\nA full walkthrough with real, verified output is available at EnriquePH.github.io/OEIS-Mathematica and as a Function Index. The runnable, plain-script source for that tutorial is test/OEISTutorial.wl.\nThere is also a real Wolfram Notebook version, with the same live-executed output, plus a guide page and one reference page per function:\n\nDocumentation/English/Tutorials/OEIS.nb\nDocumentation/English/Guides/OEIS.nb\nDocumentation/English/ReferencePages/Symbols/\n\nThe original package page, with its own usage examples, is on the OEIS wiki: User:Enrique Pérez Herrero/OEIS Package."
   },
   {
     "objectID": "projects/05-OEIS-Mathematica/index.html#testing",
     "href": "projects/05-OEIS-Mathematica/index.html#testing",
     "title": "Package OEIS-Mathematica",
-    "section": "6 Testing",
-    "text": "6 Testing\nwolframscript -file Tests/RunTests.wls            # everything, incl. live OEIS API calls\nwolframscript -file Tests/RunTests.wls --offline   # ID validation / URL building only\nCI (.github/workflows/mathics-offline.yml) runs the ID-validation/URL-building subset on every push and pull request using Mathics3, a free, open-source Wolfram Language implementation, so it needs no Wolfram Engine license. It runs Tests/OfflineTests.mathics.wls, a hand-ported mirror of Tests/OfflineTests.wlt (Mathics3 doesn’t implement VerificationTest/TestReport or the live JSON API path, so the real .wlt suite and anything network-dependent still needs a licensed wolframscript, e.g. locally or in your own CI with WOLFRAMSCRIPT_ENTITLEMENTID configured)."
+    "section": "7 Testing",
+    "text": "7 Testing\nwolframscript -file Tests/RunTests.wls            # everything, incl. live OEIS API calls\nwolframscript -file Tests/RunTests.wls --offline   # ID validation / URL building only\nCI (.github/workflows/mathics-offline.yml) runs the ID-validation/URL-building subset on every push and pull request using Mathics3, a free, open-source Wolfram Language implementation, so it needs no Wolfram Engine license. It runs Tests/OfflineTests.mathics.wls, a hand-ported mirror of Tests/OfflineTests.wlt (Mathics3 doesn’t implement VerificationTest/TestReport or the live JSON API path, so the real .wlt suite and anything network-dependent still needs a licensed wolframscript, e.g. locally or in your own CI with WOLFRAMSCRIPT_ENTITLEMENTID configured)."
   },
   {
     "objectID": "projects/05-OEIS-Mathematica/index.html#license",
     "href": "projects/05-OEIS-Mathematica/index.html#license",
     "title": "Package OEIS-Mathematica",
-    "section": "7 License",
-    "text": "7 License\nThe package is distributed under the GNU General Public License v3.0."
+    "section": "8 License",
+    "text": "8 License\nThe package is distributed under the GNU General Public License v3.0."
   },
   {
     "objectID": "projects/05-OEIS-Mathematica/index.html#how-to-cite",
     "href": "projects/05-OEIS-Mathematica/index.html#how-to-cite",
     "title": "Package OEIS-Mathematica",
-    "section": "8 How to cite",
-    "text": "8 How to cite\nIf you use this package in a project or publication, please cite it using the metadata in CITATION.cff, which includes the archived Zenodo DOI: 10.5281/zenodo.21539225."
+    "section": "9 How to cite",
+    "text": "9 How to cite\nIf you use this package in a project or publication, please cite it using the metadata in CITATION.cff, which includes the archived Zenodo DOI: 10.5281/zenodo.21539225."
   },
   {
     "objectID": "projects/05-OEIS-Mathematica/index.html#links",
     "href": "projects/05-OEIS-Mathematica/index.html#links",
     "title": "Package OEIS-Mathematica",
-    "section": "9 Links",
-    "text": "9 Links\n\nGitHub - OEIS-Mathematica\nDocumentation and tutorial\nFunction Index\nOEIS wiki page for this package\nCHANGELOG\nCONTRIBUTING\nCode of Conduct\nCITATION.cff\nDOI on Zenodo"
+    "section": "10 Links",
+    "text": "10 Links\n\nGitHub - OEIS-Mathematica\nDocumentation and tutorial\nFunction Index\nOEIS wiki page for this package\nCHANGELOG\nCONTRIBUTING\nCode of Conduct\nCITATION.cff\nDOI on Zenodo"
   },
   {
     "objectID": "projects/04-explocal/index.html#descripción",
@@ -901,5 +901,12 @@
     "title": "R Package oeis.tools on CRAN",
     "section": "5 When the OEIS cannot be reached",
     "text": "5 When the OEIS cannot be reached\nThe OEIS may refuse requests from some cloud and CI hosts. oeis_available() (new in 0.3.1) says whether it answers, so a script or a vignette can skip the network parts; network and HTTP failures raise an error that names the URL, and Sequence() says clearly when an entry does not exist.\nif (oeis_available()) {\n  fib &lt;- Sequence(\"A000045\")\n}"
+  },
+  {
+    "objectID": "projects/05-OEIS-Mathematica/index.html#in-the-development-version",
+    "href": "projects/05-OEIS-Mathematica/index.html#in-the-development-version",
+    "title": "Package OEIS-Mathematica",
+    "section": "5 In the development version",
+    "text": "5 In the development version\nThe repository’s main branch already has what the next release will bring:\n\nOEISCode[id] fetches the Mathematica program the OEIS lists for a sequence and defines it in the session under the name id, as if it had been copied from the OEIS page and pasted into the notebook. OEIS names the sequence function a; that name is changed to id before anything runs. Unlike the rest of the package, this runs community-submitted code, so the code is printed before it runs, and Define -&gt; False only returns it as a string.\nOEISbFile writes the b-file next to the notebook when it is called from a notebook, instead of in the kernel’s working directory.\nMathics3. OEIS.m loads in Mathics3, the free Wolfram Language implementation (pip install Mathics3), with no Wolfram license. Only the functions that do not use the network work there (OEISValidateIDQ, OEISURL, OEISServerURL): Mathics3 cannot fetch live URLs, so the rest fail cleanly with $Failed."
   }
 ]
