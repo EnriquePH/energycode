@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Projects – ENERGYCODE</title>
+<title>changelog – ENERGYCODE</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -34,8 +34,6 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href=".//assets/img/logo/favicon.ico" rel="icon">
-<script src="site_libs/quarto-listing/list.min.js"></script>
-<script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -47,7 +45,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-4714c03a8c91ca6ae13ead1b3f668f56.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-9d4e5bda7741eca424cf224bcf33352c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-dark-f2559d651d1eaf44348e7398c8ccbb40.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="site_libs/bootstrap/bootstrap-4714c03a8c91ca6ae13ead1b3f668f56.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -76,71 +74,13 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<script>
-
-  window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-listing .list');
-    if (!listingTargetEl) {
-      // No listing discovered, do not attach.
-      return; 
-    }
-
-    const options = {
-      valueNames: ['listing-title','listing-image','listing-date','listing-categories','listing-description',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
-      
-      searchColumns: ["listing-title","listing-author","listing-date","listing-image","listing-description","listing-categories"],
-    };
-
-    window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-listing'] = new List('listing-listing', options);
-
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  });
-
-  window.addEventListener('hashchange',() => {
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  })
-  </script>
 <!-- Visit statistics with Umami (no cookies, no personal data; honours Do Not Track). Served from this site's
      /stats/ path, which Netlify forwards to the Umami server (_redirects). -->
 <script defer="" src="./stats/script.js" data-website-id="1a666005-3522-4aa1-920d-01e3e31e2566" data-host-url="https://www.energycode.org/stats" data-domains="www.energycode.org" data-do-not-track="true"></script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 <link rel="stylesheet" href="styles.css">
-<link rel="alternate" type="application/rss+xml" title="ENERGYCODE" href="projects.xml" data-external="1"></head>
+</head>
 
 <body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
@@ -326,7 +266,7 @@ window.Quarto = {
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link active" href="./projects.html" aria-current="page"> 
+    <a class="nav-link" href="./projects.html"> 
 <span class="menu-text">Projects</span></a>
   </li>  
   <li class="nav-item">
@@ -350,347 +290,45 @@ window.Quarto = {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(10)</span></div><div class="category" data-category="Qw==">C <span class="quarto-category-count">(1)</span></div><div class="category" data-category="QyUyQiUyQg==">C++ <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RGFzaA==">Dash <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RURB">EDA <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RXhwbG9zaXZvcw==">Explosivos <span class="quarto-category-count">(1)</span></div><div class="category" data-category="SGFyZHdhcmU=">Hardware <span class="quarto-category-count">(1)</span></div><div class="category" data-category="S2FnZ2xl">Kaggle <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TGludXg=">Linux <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TWF0aGVtYXRpY3M=">Mathematics <span class="quarto-category-count">(4)</span></div><div class="category" data-category="TW9vbg==">Moon <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TmV0d29ya2luZw==">Networking <span class="quarto-category-count">(1)</span></div><div class="category" data-category="T0VJUw==">OEIS <span class="quarto-category-count">(2)</span></div><div class="category" data-category="UGFja2FnZQ==">Package <span class="quarto-category-count">(5)</span></div><div class="category" data-category="UEFSSSUyRkdQ">PARI/GP <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UGxvdGx5">Plotly <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UHl0aG9u">Python <span class="quarto-category-count">(3)</span></div><div class="category" data-category="UXVhcnRv">Quarto <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Ug==">R <span class="quarto-category-count">(4)</span></div><div class="category" data-category="U3RvY2slMjBtYXJrZXQ=">Stock market <span class="quarto-category-count">(1)</span></div><div class="category" data-category="V29sZnJhbSUyMExhbmd1YWdl">Wolfram Language <span class="quarto-category-count">(1)</span></div></div></div>
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#changelog" id="toc-changelog" class="nav-link active" data-scroll-target="#changelog"><span class="header-section-number">1</span> Changelog</a>
+  <ul class="collapse">
+  <li><a href="#unreleased" id="toc-unreleased" class="nav-link" data-scroll-target="#unreleased"><span class="header-section-number">1.1</span> [Unreleased]</a>
+  <ul class="collapse">
+  <li><a href="#changed" id="toc-changed" class="nav-link" data-scroll-target="#changed"><span class="header-section-number">1.1.1</span> Changed</a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/EnriquePH/energycode/edit/main/CHANGELOG.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/EnriquePH/energycode/blob/main/CHANGELOG.md" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/EnriquePH/energycode/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
-
-
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Projects</h1>
-</div>
-
-
-
-<div class="quarto-title-meta">
-
-    
-  
-    
-  </div>
-  
-
-
-</header>
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
 
 
 
 
 
+<section id="changelog" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Changelog</h1>
+<p>All notable changes to the energycode blog are listed here. The format follows <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>. The blog has no version numbers: each entry is what changed on the site.</p>
+<section id="unreleased" class="level2" data-number="1.1">
+<h2 data-number="1.1" data-anchor-id="unreleased"><span class="header-section-number">1.1</span> [Unreleased]</h2>
+<section id="changed" class="level3" data-number="1.1.1">
+<h3 data-number="1.1.1" data-anchor-id="changed"><span class="header-section-number">1.1.1</span> Changed</h3>
+<ul>
+<li>The README shows three badges (publish workflow, licence, website).</li>
+<li>The working notes <code>_IDEAS.md</code> and <code>_TODO.md</code> are no longer in git.</li>
+</ul>
 
-<div class="quarto-listing quarto-listing-container-grid" id="listing-listing">
-<div class="list grid quarto-listing-cols-3">
-<div class="g-col-1" data-index="0" data-categories="UHl0aG9uJTJDUGFja2FnZSUyQ01hdGhlbWF0aWNzJTJDT0VJUw==" data-listing-date-sort="1796770800000" data-listing-file-modified-sort="1796852122356" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="555">
-<a href="./projects/01-oeis-tools-py/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./projects/01-oeis-tools-py/fibonacci-scatter-vs-joined.png" class="thumbnail-image card-img" style="height: 200px;" alt="Scatter and joined plot of the first 80 Fibonacci numbers (OEIS A000045), made with oeis-tools">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Python package oeis-tools
-</h5>
-<div class="listing-categories">
 
-<div class="listing-category" onclick="window.quartoListingCategory('UHl0aG9u'); return false;">Python</div>
+</section>
+</section>
+</section>
 
-<div class="listing-category" onclick="window.quartoListingCategory('UGFja2FnZQ=='); return false;">Package</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('TWF0aGVtYXRpY3M='); return false;">Mathematics</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('T0VJUw=='); return false;">OEIS</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>Work with OEIS integer sequences from Python</p>
-</div>
-<div class="card-attribution card-text-small end">
-<div class="listing-date">
-December 9, 2026
-</div>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="1" data-categories="TGludXglMkNIYXJkd2FyZSUyQ0M=" data-listing-date-sort="1795215600000" data-listing-file-modified-sort="1796851527706" data-listing-date-modified-sort="1796770800000" data-listing-reading-time-sort="8" data-listing-word-count-sort="1549">
-<a href="./projects/10-it8612-hwmon/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./projects/10-it8612-hwmon/it8612-hwmon-logo.jpg" class="thumbnail-image card-img" style="height: 200px;" alt="it8612-hwmon logo: a fan on a chip inside a hexagon, with the words IT8612 and hwmon">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-it8612-hwmon, a Linux driver for the ITE IT8612E
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('TGludXg='); return false;">Linux</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('SGFyZHdhcmU='); return false;">Hardware</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('Qw=='); return false;">C</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>Read fan speeds and the real CPU temperature on boards with the ITE IT8612E Super I/O</p>
-</div>
-<div class="card-attribution card-text-small end">
-<div class="listing-date">
-November 21, 2026
-</div>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="2" data-categories="UiUyQ1BhY2thZ2UlMkNOZXR3b3JraW5n" data-listing-date-sort="1792969200000" data-listing-file-modified-sort="1796852122356" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="569">
-<a href="./projects/09-mac-address/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./projects/09-mac-address/mac-address-logo.png" class="thumbnail-image card-img" style="height: 200px;" alt="MAC.address logo: a circuit hexagon next to the documentation address 00:00:5E:00:53:2A split into vendor (OUI) and device parts">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-R Package MAC.address on CRAN
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('UGFja2FnZQ=='); return false;">Package</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('TmV0d29ya2luZw=='); return false;">Networking</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>Find, validate and identify device MAC addresses from R</p>
-</div>
-<div class="card-attribution card-text-small end">
-<div class="listing-date">
-October 26, 2026
-</div>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="3" data-categories="UiUyQ1BhY2thZ2UlMkNNYXRoZW1hdGljcyUyQ09FSVM=" data-listing-date-sort="1791842400000" data-listing-file-modified-sort="1796852122356" data-listing-date-modified-sort="1796770800000" data-listing-reading-time-sort="4" data-listing-word-count-sort="729">
-<a href="./projects/08-oeis-tools-R/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./projects/08-oeis-tools-R/dedekind-psi-A001615.png" class="thumbnail-image card-img" style="height: 200px;" alt="Scatter plot of the Dedekind psi function (OEIS A001615) for n up to 1000, made with oeis.tools">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-R Package oeis.tools on CRAN
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('UGFja2FnZQ=='); return false;">Package</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('TWF0aGVtYXRpY3M='); return false;">Mathematics</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('T0VJUw=='); return false;">OEIS</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>Work with OEIS integer sequences from R, now on CRAN</p>
-</div>
-<div class="card-attribution card-text-small end">
-<div class="listing-date">
-October 13, 2026
-</div>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="4" data-categories="UHl0aG9uJTJDRGFzaCUyQ1Bsb3RseSUyQ01vb24=" data-listing-date-sort="1790632800000" data-listing-file-modified-sort="1796852122355" data-listing-date-modified-sort="1796770800000" data-listing-reading-time-sort="4" data-listing-word-count-sort="737">
-<a href="./projects/07-lunar-orbiter-atlas/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./projects/07-lunar-orbiter-atlas/lunar-orbiter-atlas-logo.png" class="thumbnail-image card-img" style="height: 200px;" alt="LUNAR-ORBITER-ATLAS logo: a spacecraft orbiting a half-lit Moon">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-LUNAR-ORBITER-ATLAS
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('UHl0aG9u'); return false;">Python</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('RGFzaA=='); return false;">Dash</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('UGxvdGx5'); return false;">Plotly</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('TW9vbg=='); return false;">Moon</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>An interactive 3D atlas of NASA’s Lunar Orbiter photographs (1966–1967)</p>
-</div>
-<div class="card-attribution card-text-small end">
-<div class="listing-date">
-September 29, 2026
-</div>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="5" data-categories="TWF0aGVtYXRpY3MlMkNQQVJJJTJGR1AlMkNRdWFydG8=" data-listing-date-sort="1790114400000" data-listing-file-modified-sort="1796852122355" data-listing-date-modified-sort="1796770800000" data-listing-reading-time-sort="4" data-listing-word-count-sort="644">
-<a href="./projects/06-pari-gp-engine/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./projects/06-pari-gp-engine/pari-gp-engine-logo.png" class="thumbnail-image card-img" style="height: 200px;" alt="PARI-GP-ENGINE logo: a Quarto engine for PARI/GP">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-PARI-GP-ENGINE
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('TWF0aGVtYXRpY3M='); return false;">Mathematics</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('UEFSSSUyRkdQ'); return false;">PARI/GP</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('UXVhcnRv'); return false;">Quarto</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>A Quarto engine extension to run PARI/GP code in documents</p>
-</div>
-<div class="card-attribution card-text-small end">
-<div class="listing-date">
-September 23, 2026
-</div>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="6" data-categories="TWF0aGVtYXRpY3MlMkNXb2xmcmFtJTIwTGFuZ3VhZ2UlMkNQYWNrYWdl" data-listing-date-sort="1784844000000" data-listing-file-modified-sort="1796852122355" data-listing-date-modified-sort="1796770800000" data-listing-reading-time-sort="3" data-listing-word-count-sort="599">
-<a href="./projects/05-OEIS-Mathematica/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./projects/05-OEIS-Mathematica/oeis-mathematica-logo.png" class="thumbnail-image card-img" style="height: 200px;" alt="Phyllotaxis plot of OEIS sequence A001615, plotted live with OEIS.m">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Package OEIS-Mathematica
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('TWF0aGVtYXRpY3M='); return false;">Mathematics</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('V29sZnJhbSUyMExhbmd1YWdl'); return false;">Wolfram Language</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('UGFja2FnZQ=='); return false;">Package</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>A Wolfram Language package for using OEIS data in Mathematica</p>
-</div>
-<div class="card-attribution card-text-small end">
-<div class="listing-date">
-July 24, 2026
-</div>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="7" data-categories="QyUyQiUyQiUyQ1B5dGhvbiUyQ1F1YXJ0byUyQ0V4cGxvc2l2b3M=" data-listing-date-sort="1783720800000" data-listing-file-modified-sort="1796852213027" data-listing-date-modified-sort="1796770800000" data-listing-reading-time-sort="3" data-listing-word-count-sort="486">
-<a href="./projects/04-explocal/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./projects/04-explocal/explocal-logo.png" class="thumbnail-image card-img" style="height: 200px;" alt="Logo de Explocal">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Explocal
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('QyUyQiUyQg=='); return false;">C++</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('UHl0aG9u'); return false;">Python</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('UXVhcnRv'); return false;">Quarto</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('RXhwbG9zaXZvcw=='); return false;">Explosivos</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>Cálculo de las características teóricas de mezclas explosivas (UNE 31-002)</p>
-</div>
-<div class="card-attribution card-text-small end">
-<div class="listing-date">
-July 11, 2026
-</div>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="8" data-categories="UiUyQ0thZ2dsZSUyQ0VEQQ==" data-listing-date-sort="1691013600000" data-listing-file-modified-sort="1793042116176" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="198">
-<a href="./projects/03-holocene-volcanic-eruptions/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./projects/03-holocene-volcanic-eruptions/dominant_rock_type.png" class="thumbnail-image card-img" style="height: 200px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Volcanic Eruptions in the Holocene Period
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('S2FnZ2xl'); return false;">Kaggle</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('RURB'); return false;">EDA</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>kaggle Data Exploration notebook</p>
-</div>
-<div class="card-attribution card-text-small end">
-<div class="listing-date">
-August 3, 2023
-</div>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="9" data-categories="UiUyQ1BhY2thZ2UlMkNTdG9jayUyMG1hcmtldA==" data-listing-date-sort="1690927200000" data-listing-file-modified-sort="1793042116176" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="149">
-<a href="./projects/02-marketconf-package/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./projects/02-marketconf-package/USVI-plot.png" class="thumbnail-image card-img" style="height: 200px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Stock Market Confidence Indexes
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('UGFja2FnZQ=='); return false;">Package</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('U3RvY2slMjBtYXJrZXQ='); return false;">Stock market</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>R Package <code>marketconf</code></p>
-</div>
-<div class="card-attribution card-text-small end">
-<div class="listing-date">
-August 2, 2023
-</div>
-</div>
-</div>
-</div></a>
-</div>
-</div>
-<div class="listing-no-matching d-none">No matching items</div>
-</div></main> <!-- /main -->
+</main> <!-- /main -->
 <!-- partials/_footer.html -->
 <footer class="quarto-footer">
   <div class="quarto-footer-left">
@@ -1152,4 +790,4 @@ August 2, 2023
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions"><ul><li><a href="https://github.com/EnriquePH/energycode/edit/main/projects.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/EnriquePH/energycode/blob/main/projects.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/EnriquePH/energycode/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/EnriquePH/energycode/edit/main/CHANGELOG.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/EnriquePH/energycode/blob/main/CHANGELOG.md" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/EnriquePH/energycode/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
