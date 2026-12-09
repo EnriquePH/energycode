@@ -7,7 +7,9 @@
   padding: 0.5rem;
 }
 
-/* Dark mode: very dark grey menu band instead of the Darkly blue */
-body.quarto-dark .navbar {
+/* Dark mode: very dark grey menu band and title banner (projects)
+   instead of the Darkly blue */
+body.quarto-dark .navbar,
+body.quarto-dark .quarto-title-banner {
   background-color: #161616 !important;
 }
