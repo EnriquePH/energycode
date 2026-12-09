@@ -8,5 +8,13 @@ has no version numbers: each entry is what changed on the site.
 
 ### Changed
 
+- Project pages brought up to date (PARI-GP-ENGINE, IT8612, EXPLOCAL,
+  oeis-tools for Python and R, OEIS-Mathematica, Lunar Orbiter Atlas,
+  MAC.address, marketconf, Holocene volcanic eruptions); oeis-tools for
+  Python is published.
+- No emoji in the texts: links as links, statuses in words.
+- Dark mode: very dark grey menu band and project title banner
+  (`styles.css`) instead of the Darkly blue.
+
 - The README shows three badges (publish workflow, licence, website).
 - The working notes `_IDEAS.md` and `_TODO.md` are no longer in git.
