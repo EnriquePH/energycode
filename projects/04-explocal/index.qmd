@@ -3,6 +3,7 @@ title: "Explocal"
 description: "Cálculo de las características teóricas de mezclas explosivas (UNE 31-002)"
 author: 'Enrique Pérez Herrero'
 date: '2026-07-11'
+date-modified: '2026-12-09'
 image: 'explocal-logo.png'
 image-alt: "Logo de Explocal"
 categories:
@@ -15,15 +16,11 @@ lang: es
 draft: false
 ---
 
-[![Deploy site](https://github.com/EnriquePH/EXPLOCAL/actions/workflows/publish-site.yml/badge.svg)](https://github.com/EnriquePH/EXPLOCAL/actions/workflows/publish-site.yml)
-[![Check site](https://github.com/EnriquePH/EXPLOCAL/actions/workflows/check-site.yml/badge.svg)](https://github.com/EnriquePH/EXPLOCAL/actions/workflows/check-site.yml)
-[![Website](https://img.shields.io/badge/docs-site-blue)](https://enriqueph.github.io/EXPLOCAL/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/EnriquePH/EXPLOCAL/blob/master/LICENSE)
-[![Made with Quarto](https://img.shields.io/badge/made%20with-Quarto-3a86ff)](https://quarto.org)
-[![Since 1996](https://img.shields.io/badge/since-1996-orange)](https://github.com/EnriquePH/EXPLOCAL/blob/master/CONTRIBUTING.md)
-[![Cite this repository](https://img.shields.io/badge/cite-CITATION.cff-informational)](https://github.com/EnriquePH/EXPLOCAL/blob/master/CITATION.cff)
-[![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](https://github.com/EnriquePH/EXPLOCAL/blob/master/CODE_OF_CONDUCT.md)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21306995.svg)](https://doi.org/10.5281/zenodo.21306995)
+[![Check site](https://github.com/EnriquePH/EXPLOCAL/actions/workflows/check-site.yml/badge.svg)](https://github.com/EnriquePH/EXPLOCAL/actions/workflows/check-site.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/EnriquePH/EXPLOCAL/blob/main/LICENSE)
+[![Website](https://img.shields.io/badge/docs-site-blue)](https://enriqueph.github.io/EXPLOCAL/)
+[![Mentioned in Awesome Mining](https://awesome.re/mentioned-badge.svg)](https://github.com/XploraHub/awesome-mining)
 
 ![Logo de Explocal](explocal-logo.png){fig-align="center" width="300"}
 
@@ -76,11 +73,30 @@ publicado en GitHub Pages.
 - ✅ Memoria completa reconstruida, corregida y publicada como libro web
   (HTML), y disponible en PDF/DOCX/LaTeX.
 - ✅ Código y datos originales de 1996 preservados íntegros en `code/`.
-- 🚧 Reimplementación en Python del motor de cálculo: en desarrollo.
+- 🚧 Reimplementación en Python del motor de cálculo: en desarrollo, aún
+  fuera del repositorio público.
+
+## Reconocimiento
+
+En noviembre de 2026, Explocal entró en
+[Awesome Mining](https://github.com/XploraHub/awesome-mining#drill-and-blast),
+una lista seleccionada de software libre para minas en explotación, en el
+apartado *Drill and blast*: «Calculates the theoretical properties of
+commercial explosives, such as detonation velocity, energy and gas volume,
+from their composition». Las calculadoras de explosivos de código abierto
+son difíciles de encontrar.
+
+## Cómo contribuir
+
+¿Una errata en la memoria, un enlace roto o un error en el código
+reproducido? Se puede abrir un
+[issue](https://github.com/EnriquePH/EXPLOCAL/issues); las instrucciones
+para compilar el libro y las convenciones del proyecto están en
+[CONTRIBUTING.md](https://github.com/EnriquePH/EXPLOCAL/blob/main/CONTRIBUTING.md).
 
 ## Licencia
 
-[MIT](https://github.com/EnriquePH/EXPLOCAL/blob/master/LICENSE)
+[MIT](https://github.com/EnriquePH/EXPLOCAL/blob/main/LICENSE)
 © 1996 Enrique Pérez Herrero.
 
 ## Cómo citar
@@ -98,3 +114,4 @@ DOI: 10.5281/zenodo.21306995
 - [GitHub - Explocal](https://github.com/EnriquePH/EXPLOCAL)
 - [Libro / memoria del proyecto](https://enriqueph.github.io/EXPLOCAL/)
 - [DOI en Zenodo](https://doi.org/10.5281/zenodo.21306995)
+- [Awesome Mining, *Drill and blast*](https://github.com/XploraHub/awesome-mining#drill-and-blast)

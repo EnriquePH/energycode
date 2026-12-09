@@ -1421,7 +1421,7 @@ wolframscript -file Tests/RunTests.wls --offline   # ID validation / URL buildin
 
 
 
-<p><a href="https://github.com/EnriquePH/EXPLOCAL/actions/workflows/publish-site.yml"><img src="https://github.com/EnriquePH/EXPLOCAL/actions/workflows/publish-site.yml/badge.svg" class="img-fluid" alt="Deploy site"></a> <a href="https://github.com/EnriquePH/EXPLOCAL/actions/workflows/check-site.yml"><img src="https://github.com/EnriquePH/EXPLOCAL/actions/workflows/check-site.yml/badge.svg" class="img-fluid" alt="Check site"></a> <a href="https://enriqueph.github.io/EXPLOCAL/"><img src="https://img.shields.io/badge/docs-site-blue.png" class="img-fluid" alt="Website"></a> <a href="https://github.com/EnriquePH/EXPLOCAL/blob/master/LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" class="img-fluid" alt="License: MIT"></a> <a href="https://quarto.org"><img src="https://img.shields.io/badge/made%20with-Quarto-3a86ff.png" class="img-fluid" alt="Made with Quarto"></a> <a href="https://github.com/EnriquePH/EXPLOCAL/blob/master/CONTRIBUTING.md"><img src="https://img.shields.io/badge/since-1996-orange.png" class="img-fluid" alt="Since 1996"></a> <a href="https://github.com/EnriquePH/EXPLOCAL/blob/master/CITATION.cff"><img src="https://img.shields.io/badge/cite-CITATION.cff-informational" class="img-fluid" alt="Cite this repository"></a> <a href="https://github.com/EnriquePH/EXPLOCAL/blob/master/CODE_OF_CONDUCT.md"><img src="https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg" class="img-fluid" alt="Contributor Covenant"></a> <a href="https://doi.org/10.5281/zenodo.21306995"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.21306995.svg" class="img-fluid" alt="DOI"></a></p>
+<p><a href="https://doi.org/10.5281/zenodo.21306995"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.21306995.svg" class="img-fluid" alt="DOI"></a> <a href="https://github.com/EnriquePH/EXPLOCAL/actions/workflows/check-site.yml"><img src="https://github.com/EnriquePH/EXPLOCAL/actions/workflows/check-site.yml/badge.svg" class="img-fluid" alt="Check site"></a> <a href="https://github.com/EnriquePH/EXPLOCAL/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.png" class="img-fluid" alt="License: MIT"></a> <a href="https://enriqueph.github.io/EXPLOCAL/"><img src="https://img.shields.io/badge/docs-site-blue.png" class="img-fluid" alt="Website"></a> <a href="https://github.com/XploraHub/awesome-mining"><img src="https://awesome.re/mentioned-badge.svg" class="img-fluid" alt="Mentioned in Awesome Mining"></a></p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="https://www.energycode.org/projects/04-explocal/explocal-logo.png" class="img-fluid figure-img" width="300"></p>
@@ -1455,27 +1455,36 @@ wolframscript -file Tests/RunTests.wls --offline   # ID validation / URL buildin
 <ul>
 <li>✅ Memoria completa reconstruida, corregida y publicada como libro web (HTML), y disponible en PDF/DOCX/LaTeX.</li>
 <li>✅ Código y datos originales de 1996 preservados íntegros en <code>code/</code>.</li>
-<li>🚧 Reimplementación en Python del motor de cálculo: en desarrollo.</li>
+<li>🚧 Reimplementación en Python del motor de cálculo: en desarrollo, aún fuera del repositorio público.</li>
 </ul>
 </section>
-<section id="licencia" class="level2" data-number="5">
-<h2 data-number="5" data-anchor-id="licencia"><span class="header-section-number">5</span> Licencia</h2>
-<p><a href="https://github.com/EnriquePH/EXPLOCAL/blob/master/LICENSE">MIT</a> © 1996 Enrique Pérez Herrero.</p>
+<section id="reconocimiento" class="level2" data-number="5">
+<h2 data-number="5" data-anchor-id="reconocimiento"><span class="header-section-number">5</span> Reconocimiento</h2>
+<p>En noviembre de 2026, Explocal entró en <a href="https://github.com/XploraHub/awesome-mining#drill-and-blast">Awesome Mining</a>, una lista seleccionada de software libre para minas en explotación, en el apartado <em>Drill and blast</em>: «Calculates the theoretical properties of commercial explosives, such as detonation velocity, energy and gas volume, from their composition». Las calculadoras de explosivos de código abierto son difíciles de encontrar.</p>
 </section>
-<section id="cómo-citar" class="level2" data-number="6">
-<h2 data-number="6" data-anchor-id="cómo-citar"><span class="header-section-number">6</span> Cómo citar</h2>
+<section id="cómo-contribuir" class="level2" data-number="6">
+<h2 data-number="6" data-anchor-id="cómo-contribuir"><span class="header-section-number">6</span> Cómo contribuir</h2>
+<p>¿Una errata en la memoria, un enlace roto o un error en el código reproducido? Se puede abrir un <a href="https://github.com/EnriquePH/EXPLOCAL/issues">issue</a>; las instrucciones para compilar el libro y las convenciones del proyecto están en <a href="https://github.com/EnriquePH/EXPLOCAL/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>
+</section>
+<section id="licencia" class="level2" data-number="7">
+<h2 data-number="7" data-anchor-id="licencia"><span class="header-section-number">7</span> Licencia</h2>
+<p><a href="https://github.com/EnriquePH/EXPLOCAL/blob/main/LICENSE">MIT</a> © 1996 Enrique Pérez Herrero.</p>
+</section>
+<section id="cómo-citar" class="level2" data-number="8">
+<h2 data-number="8" data-anchor-id="cómo-citar"><span class="header-section-number">8</span> Cómo citar</h2>
 <pre><code>Pérez Herrero, Enrique (1996). Proyecto de una aplicación informática
 para el cálculo de las principales características teóricas de los
 explosivos (Explocal). Proyecto Fin de Carrera, E.T.S.I. de Minas de
 Madrid. https://enriqueph.github.io/EXPLOCAL/
 DOI: 10.5281/zenodo.21306995</code></pre>
 </section>
-<section id="enlaces" class="level2" data-number="7">
-<h2 data-number="7" data-anchor-id="enlaces"><span class="header-section-number">7</span> Enlaces</h2>
+<section id="enlaces" class="level2" data-number="9">
+<h2 data-number="9" data-anchor-id="enlaces"><span class="header-section-number">9</span> Enlaces</h2>
 <ul>
 <li><a href="https://github.com/EnriquePH/EXPLOCAL">GitHub - Explocal</a></li>
 <li><a href="https://enriqueph.github.io/EXPLOCAL/">Libro / memoria del proyecto</a></li>
 <li><a href="https://doi.org/10.5281/zenodo.21306995">DOI en Zenodo</a></li>
+<li><a href="https://github.com/XploraHub/awesome-mining#drill-and-blast">Awesome Mining, <em>Drill and blast</em></a></li>
 </ul>
 
 
