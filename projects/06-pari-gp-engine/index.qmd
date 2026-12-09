@@ -3,6 +3,7 @@ title: PARI-GP-ENGINE
 description: A Quarto engine extension to run PARI/GP code in documents
 author: 'Enrique Pérez Herrero'
 date: '2026-09-23'
+date-modified: '2026-12-09'
 image: 'pari-gp-engine-logo.png'
 image-alt: "PARI-GP-ENGINE logo: a Quarto engine for PARI/GP"
 categories:
@@ -15,9 +16,9 @@ draft: false
 engine: markdown
 ---
 
+[![Version](https://img.shields.io/github/v/release/oeistools/PARI-GP-ENGINE?label=version)](https://github.com/oeistools/PARI-GP-ENGINE/releases/latest)
 [![CI](https://github.com/oeistools/PARI-GP-ENGINE/actions/workflows/test.yml/badge.svg)](https://github.com/oeistools/PARI-GP-ENGINE/actions/workflows/test.yml)
 [![Quarto](https://img.shields.io/badge/quarto-%E2%89%A5%201.9-2596be)](https://quarto.org)
-[![PARI/GP](https://img.shields.io/badge/PARI%2FGP-%E2%89%A5%202.13-8b0000)](https://pari.math.u-bordeaux.fr/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/oeistools/PARI-GP-ENGINE/blob/main/LICENSE)
 
 ![](pari-gp-engine-logo.png){fig-alt="PARI-GP-ENGINE logo" width="220" fig-align="left"}
@@ -52,6 +53,17 @@ The repository provides two parts that fit together but can be used apart:
   and cross-references.
 - **Errors that behave.** A PARI/GP error stops the render and tells you which
   cell failed, unless you asked for the error to be part of the document.
+  A cell's output keeps its kinds apart, in order: what gp printed, its
+  warnings and its errors.
+- **LaTeX output** (since 0.3.0). `#| output: latex` shows a cell's last
+  result as a formula, and `tex(x)` shows any value as one, in a cell or
+  inline in the prose, ready for MathJax and for PDF.
+- **Export** (since 0.3.0). `#| export: file.json` or `file.csv` writes the
+  value of a cell's last statement to a file next to the document, without
+  losing precision: large integers, reals and polynomials stay in gp's
+  notation.
+- **A catalog for editors** (since 0.3.0): every built-in function with its
+  signature and gp's short help, in JSON, and a TextMate grammar.
 
 ---
 
@@ -65,8 +77,13 @@ Requirements:
 
 - **Quarto ≥ 1.9**, since engine extensions do not exist in earlier versions.
 - **PARI/GP ≥ 2.13**, with the `gp` executable on your `PATH`. CI tests
-  2.13.3, 2.15.5 and 2.17.3.
-- Linux and macOS are tested in CI; Windows is implemented but not tested.
+  2.13.3, 2.15.5, 2.17.3 and 2.19.1, the current stable release.
+- Linux, macOS and Windows, all tested in CI (Windows since 0.3.0).
+
+Or clone the repository and run the installer, which checks the
+prerequisites first: `./install.sh` on Linux and macOS, `install.cmd` on
+Windows (it works under the default PowerShell policy, without changing
+it); `--check` (`-Check` on Windows) only reports.
 
 ---
 
@@ -128,6 +145,18 @@ K.fu
 ```
 [Mod(x - 1, x^3 - 2)]
 ```
+
+With `#| output: latex`, the tenth harmonic number comes out as a formula
+(gp's `strtex()` gives `\frac{7381}{2520}`):
+
+````markdown
+```{gp}
+#| output: latex
+sum(n = 1, 10, 1/n)
+```
+````
+
+$$\frac{7381}{2520}$$
 
 ---
 

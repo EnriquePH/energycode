@@ -1092,7 +1092,7 @@ https://github.com/EnriquePH/LUNAR-ORBITER-ATLAS</code></pre>
 
 
 
-<p><a href="https://github.com/oeistools/PARI-GP-ENGINE/actions/workflows/test.yml"><img src="https://github.com/oeistools/PARI-GP-ENGINE/actions/workflows/test.yml/badge.svg" class="img-fluid" alt="CI"></a> <a href="https://quarto.org"><img src="https://img.shields.io/badge/quarto-%E2%89%A5%201.9-2596be" class="img-fluid" alt="Quarto"></a> <a href="https://pari.math.u-bordeaux.fr/"><img src="https://img.shields.io/badge/PARI%2FGP-%E2%89%A5%202.13-8b0000" class="img-fluid" alt="PARI/GP"></a> <a href="https://github.com/oeistools/PARI-GP-ENGINE/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.png" class="img-fluid" alt="License: MIT"></a></p>
+<p><a href="https://github.com/oeistools/PARI-GP-ENGINE/releases/latest"><img src="https://img.shields.io/github/v/release/oeistools/PARI-GP-ENGINE?label=version.png" class="img-fluid" alt="Version"></a> <a href="https://github.com/oeistools/PARI-GP-ENGINE/actions/workflows/test.yml"><img src="https://github.com/oeistools/PARI-GP-ENGINE/actions/workflows/test.yml/badge.svg" class="img-fluid" alt="CI"></a> <a href="https://quarto.org"><img src="https://img.shields.io/badge/quarto-%E2%89%A5%201.9-2596be" class="img-fluid" alt="Quarto"></a> <a href="https://github.com/oeistools/PARI-GP-ENGINE/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.png" class="img-fluid" alt="License: MIT"></a></p>
 <div class="quarto-figure quarto-figure-left">
 <figure class="figure">
 <p><img src="https://www.energycode.org/projects/06-pari-gp-engine/pari-gp-engine-logo.png" class="img-fluid quarto-figure quarto-figure-left figure-img" alt="PARI-GP-ENGINE logo" width="220"></p>
@@ -1129,7 +1129,10 @@ https://github.com/EnriquePH/LUNAR-ORBITER-ATLAS</code></pre>
 <li><strong>Execution.</strong> <code>{gp}</code> cells run in one <code>gp</code> session per document, so state carries from cell to cell, exactly as it would at the <code>gp</code> prompt.</li>
 <li><strong>Highlighting.</strong> The full function set of PARI/GP 2.17 is recognized out of the box.</li>
 <li><strong>Figures.</strong> Plots exported as SVG become real Quarto figures, with captions and cross-references.</li>
-<li><strong>Errors that behave.</strong> A PARI/GP error stops the render and tells you which cell failed, unless you asked for the error to be part of the document.</li>
+<li><strong>Errors that behave.</strong> A PARI/GP error stops the render and tells you which cell failed, unless you asked for the error to be part of the document. A cell’s output keeps its kinds apart, in order: what gp printed, its warnings and its errors.</li>
+<li><strong>LaTeX output</strong> (since 0.3.0). <code>#| output: latex</code> shows a cell’s last result as a formula, and <code>tex(x)</code> shows any value as one, in a cell or inline in the prose, ready for MathJax and for PDF.</li>
+<li><strong>Export</strong> (since 0.3.0). <code>#| export: file.json</code> or <code>file.csv</code> writes the value of a cell’s last statement to a file next to the document, without losing precision: large integers, reals and polynomials stay in gp’s notation.</li>
+<li><strong>A catalog for editors</strong> (since 0.3.0): every built-in function with its signature and gp’s short help, in JSON, and a TextMate grammar.</li>
 </ul>
 <hr>
 </section>
@@ -1141,9 +1144,10 @@ font-style: inherit;">quarto</span> add oeistools/PARI-GP-ENGINE</span></code></
 <p>Requirements:</p>
 <ul>
 <li><strong>Quarto ≥ 1.9</strong>, since engine extensions do not exist in earlier versions.</li>
-<li><strong>PARI/GP ≥ 2.13</strong>, with the <code>gp</code> executable on your <code>PATH</code>. CI tests 2.13.3, 2.15.5 and 2.17.3.</li>
-<li>Linux and macOS are tested in CI; Windows is implemented but not tested.</li>
+<li><strong>PARI/GP ≥ 2.13</strong>, with the <code>gp</code> executable on your <code>PATH</code>. CI tests 2.13.3, 2.15.5, 2.17.3 and 2.19.1, the current stable release.</li>
+<li>Linux, macOS and Windows, all tested in CI (Windows since 0.3.0).</li>
 </ul>
+<p>Or clone the repository and run the installer, which checks the prerequisites first: <code>./install.sh</code> on Linux and macOS, <code>install.cmd</code> on Windows (it works under the default PowerShell policy, without changing it); <code>--check</code> (<code>-Check</code> on Windows) only reports.</p>
 <hr>
 </section>
 <section id="usage" class="level2" data-number="4">
@@ -1204,6 +1208,20 @@ factor(p - 1)</code></pre>
 <p>And because the session persists, its fundamental units are still one cell away:</p>
 <pre class="gp"><code>K.fu</code></pre>
 <pre><code>[Mod(x - 1, x^3 - 2)]</code></pre>
+<p>With <code>#| output: latex</code>, the tenth harmonic number comes out as a formula (gp’s <code>strtex()</code> gives <code>\frac{7381}{2520}</code>):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" style="background: #f1f3f5;"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb9-1"><span class="in" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">```{gp}</span></span>
+<span id="cb9-2"><span class="in" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#| output: latex</span></span>
+<span id="cb9-3"><span class="in" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">sum(n = 1, 10, 1/n)</span></span>
+<span id="cb9-4"><span class="in" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">```</span></span></code></pre></div></div>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cfrac%7B7381%7D%7B2520%7D"></p>
 <hr>
 </section>
 <section id="license" class="level2" data-number="6">

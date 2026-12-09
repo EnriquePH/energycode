@@ -207,14 +207,14 @@
     "href": "projects/06-pari-gp-engine/index.html#features",
     "title": "PARI-GP-ENGINE",
     "section": "2 Features",
-    "text": "2 Features\n\nExecution. {gp} cells run in one gp session per document, so state carries from cell to cell, exactly as it would at the gp prompt.\nHighlighting. The full function set of PARI/GP 2.17 is recognized out of the box.\nFigures. Plots exported as SVG become real Quarto figures, with captions and cross-references.\nErrors that behave. A PARI/GP error stops the render and tells you which cell failed, unless you asked for the error to be part of the document."
+    "text": "2 Features\n\nExecution. {gp} cells run in one gp session per document, so state carries from cell to cell, exactly as it would at the gp prompt.\nHighlighting. The full function set of PARI/GP 2.17 is recognized out of the box.\nFigures. Plots exported as SVG become real Quarto figures, with captions and cross-references.\nErrors that behave. A PARI/GP error stops the render and tells you which cell failed, unless you asked for the error to be part of the document. A cell’s output keeps its kinds apart, in order: what gp printed, its warnings and its errors.\nLaTeX output (since 0.3.0). #| output: latex shows a cell’s last result as a formula, and tex(x) shows any value as one, in a cell or inline in the prose, ready for MathJax and for PDF.\nExport (since 0.3.0). #| export: file.json or file.csv writes the value of a cell’s last statement to a file next to the document, without losing precision: large integers, reals and polynomials stay in gp’s notation.\nA catalog for editors (since 0.3.0): every built-in function with its signature and gp’s short help, in JSON, and a TextMate grammar."
   },
   {
     "objectID": "projects/06-pari-gp-engine/index.html#installation",
     "href": "projects/06-pari-gp-engine/index.html#installation",
     "title": "PARI-GP-ENGINE",
     "section": "3 Installation",
-    "text": "3 Installation\nquarto add oeistools/PARI-GP-ENGINE\nRequirements:\n\nQuarto ≥ 1.9, since engine extensions do not exist in earlier versions.\nPARI/GP ≥ 2.13, with the gp executable on your PATH. CI tests 2.13.3, 2.15.5 and 2.17.3.\nLinux and macOS are tested in CI; Windows is implemented but not tested."
+    "text": "3 Installation\nquarto add oeistools/PARI-GP-ENGINE\nRequirements:\n\nQuarto ≥ 1.9, since engine extensions do not exist in earlier versions.\nPARI/GP ≥ 2.13, with the gp executable on your PATH. CI tests 2.13.3, 2.15.5, 2.17.3 and 2.19.1, the current stable release.\nLinux, macOS and Windows, all tested in CI (Windows since 0.3.0).\n\nOr clone the repository and run the installer, which checks the prerequisites first: ./install.sh on Linux and macOS, install.cmd on Windows (it works under the default PowerShell policy, without changing it); --check (-Check on Windows) only reports."
   },
   {
     "objectID": "projects/06-pari-gp-engine/index.html#usage",
@@ -228,7 +228,7 @@
     "href": "projects/06-pari-gp-engine/index.html#a-taste",
     "title": "PARI-GP-ENGINE",
     "section": "5 A taste",
-    "text": "5 A taste\nFactoring \\(p - 1\\) for the first prime after \\(10^{40}\\):\np = nextprime(10^40)\nfactor(p - 1)\n10000000000000000000000000000000000000121\n[                      2 3]\n[                      5 1]\n[                     11 1]\n[                     17 1]\n[                  12973 1]\n[             1821309023 1]\n[56581485446137975519811 1]\nThe class number and regulator of \\(\\mathbb{Q}(\\sqrt[3]{2})\\):\nK = bnfinit(x^3 - 2, 1);\n[K.no, K.reg]\n[1, 1.3473773483293841009181878914456530463]\nAnd because the session persists, its fundamental units are still one cell away:\nK.fu\n[Mod(x - 1, x^3 - 2)]"
+    "text": "5 A taste\nFactoring \\(p - 1\\) for the first prime after \\(10^{40}\\):\np = nextprime(10^40)\nfactor(p - 1)\n10000000000000000000000000000000000000121\n[                      2 3]\n[                      5 1]\n[                     11 1]\n[                     17 1]\n[                  12973 1]\n[             1821309023 1]\n[56581485446137975519811 1]\nThe class number and regulator of \\(\\mathbb{Q}(\\sqrt[3]{2})\\):\nK = bnfinit(x^3 - 2, 1);\n[K.no, K.reg]\n[1, 1.3473773483293841009181878914456530463]\nAnd because the session persists, its fundamental units are still one cell away:\nK.fu\n[Mod(x - 1, x^3 - 2)]\nWith #| output: latex, the tenth harmonic number comes out as a formula (gp’s strtex() gives \\frac{7381}{2520}):\n```{gp}\n#| output: latex\nsum(n = 1, 10, 1/n)\n```\n\\[\\frac{7381}{2520}\\]"
   },
   {
     "objectID": "projects/06-pari-gp-engine/index.html#license",
