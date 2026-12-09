@@ -3,6 +3,7 @@ title: R Package MAC.address on CRAN
 description: Find, validate and identify device MAC addresses from R
 author: 'Enrique Pérez Herrero'
 date: '2026-10-26'
+date-modified: '2026-12-09'
 image: 'mac-address-logo.png'
 image-alt: "MAC.address logo: a circuit hexagon next to the documentation address 00:00:5E:00:53:2A split into vendor (OUI) and device parts"
 categories:
@@ -15,11 +16,11 @@ draft: false
 engine: markdown
 ---
 
-[![CRAN status](https://www.r-pkg.org/badges/version/MAC.address)](https://CRAN.R-project.org/package=MAC.address)
+[![CRAN](https://www.r-pkg.org/badges/version/MAC.address)](https://CRAN.R-project.org/package=MAC.address)
 [![R-CMD-check](https://github.com/EnriquePH/mac-address/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/EnriquePH/mac-address/actions/workflows/R-CMD-check.yaml)
-[![R ≥ 4.0.0](https://img.shields.io/badge/R-%E2%89%A5%204.0.0-276dc3)](https://www.r-project.org/)
-[![Dependencies: base R only](https://img.shields.io/badge/dependencies-base%20R%20only-brightgreen)](https://github.com/EnriquePH/mac-address/blob/main/DESCRIPTION)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/EnriquePH/mac-address/blob/main/LICENSE.md)
+[![R](https://img.shields.io/badge/R-%E2%89%A5%204.0.0-blue)](https://cran.r-project.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/EnriquePH/mac-address/blob/main/LICENSE.md)
+[![Documentation](https://img.shields.io/badge/docs-pkgdown-blue)](https://enriqueph.github.io/mac-address/)
 
 ![](mac-address-logo.png){fig-alt="MAC.address logo" width="480" fig-align="left"}
 

@@ -6,3 +6,8 @@
   object-fit: contain;
   padding: 0.5rem;
 }
+
+/* Dark mode: very dark grey menu band instead of the Darkly blue */
+body.quarto-dark .navbar {
+  background-color: #161616 !important;
+}
