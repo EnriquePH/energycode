@@ -36,7 +36,7 @@ your own device and of your local network, extract them from text, validate
 and normalize them, and find out who made the device. Version **0.1.0** is now
 available on **CRAN**, and it depends only on base R.
 
-👉 https://CRAN.R-project.org/package=MAC.address
+<https://CRAN.R-project.org/package=MAC.address>
 
 ---
 

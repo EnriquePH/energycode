@@ -32,7 +32,7 @@ brings it to [Quarto](https://quarto.org), so PARI/GP code can live in a
 Quarto document, run when the document is rendered, and show its results with
 proper syntax highlighting:
 
-👉 https://github.com/oeistools/PARI-GP-ENGINE
+<https://github.com/oeistools/PARI-GP-ENGINE>
 
 The repository provides two parts that fit together but can be used apart:
 

@@ -29,7 +29,7 @@ of the most valuable mathematical resources on the web. `OEIS.m` is a
 multipurpose Wolfram Language package that brings OEIS data directly into
 Mathematica:
 
-👉 https://github.com/EnriquePH/OEIS-Mathematica
+<https://github.com/EnriquePH/OEIS-Mathematica>
 
 This is version 3.1.0 of the package, a streamlined rewrite that queries the
 official OEIS JSON API instead of scraping HTML pages. It works on Wolfram

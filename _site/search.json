@@ -109,7 +109,7 @@
     "href": "projects/07-lunar-orbiter-atlas/index.html#introduction",
     "title": "LUNAR-ORBITER-ATLAS",
     "section": "1 Introduction",
-    "text": "1 Introduction\nBetween 1966 and 1967, NASA sent five Lunar Orbiter spacecraft to map the Moon and pick safe landing sites for Apollo. Their cameras returned hundreds of frames that are still some of the most beautiful pictures of the lunar surface. The Lunar and Planetary Institute (LPI) keeps them online, frame by frame, with the metadata of every shot.\nLUNAR-ORBITER-ATLAS is a local web app, written in Python with Dash and Plotly, that puts those photographs back where they were taken: on an interactive 3D Moon.\n👉 https://github.com/EnriquePH/LUNAR-ORBITER-ATLAS\n\n\n\nLunar Orbiter 4 mosaic: high-altitude frames covering the near side of the Moon"
+    "text": "1 Introduction\nBetween 1966 and 1967, NASA sent five Lunar Orbiter spacecraft to map the Moon and pick safe landing sites for Apollo. Their cameras returned hundreds of frames that are still some of the most beautiful pictures of the lunar surface. The Lunar and Planetary Institute (LPI) keeps them online, frame by frame, with the metadata of every shot.\nLUNAR-ORBITER-ATLAS is a local web app, written in Python with Dash and Plotly, that puts those photographs back where they were taken: on an interactive 3D Moon.\nhttps://github.com/EnriquePH/LUNAR-ORBITER-ATLAS\n\n\n\nLunar Orbiter 4 mosaic: high-altitude frames covering the near side of the Moon"
   },
   {
     "objectID": "projects/07-lunar-orbiter-atlas/index.html#features",
@@ -130,7 +130,7 @@
     "href": "projects/07-lunar-orbiter-atlas/index.html#installation",
     "title": "LUNAR-ORBITER-ATLAS",
     "section": "4 Installation",
-    "text": "4 Installation\nRequires Python ≥ 3.10, on Linux or macOS.\ngit clone https://github.com/EnriquePH/LUNAR-ORBITER-ATLAS.git\ncd LUNAR-ORBITER-ATLAS\nmake install   # create .venv and install the app\nmake download  # optional: fetch all 890 photos now (MISSIONS=\"1 4\" to limit)\nmake run       # start the app\nThen open http://127.0.0.1:8050/. Without make:\npython3 -m venv .venv\n.venv/bin/python -m pip install -e .\n.venv/bin/lunar-orbiter\nThe first time a mission is shown, the app downloads the LPI page and thumbnail of each frame (about 200 per mission) and caches them in data/lpi/, politely: three workers and at most four requests per second. Later runs work from disk."
+    "text": "4 Installation\nRequires Python ≥ 3.10, on Linux or macOS.\ngit clone https://github.com/EnriquePH/LUNAR-ORBITER-ATLAS.git\ncd LUNAR-ORBITER-ATLAS\nmake install   # create .venv and install the app\nmake download  # optional: fetch all 890 photos now (MISSIONS=\"1 4\" to limit)\nmake run       # start the app\nThen open http://127.0.0.1:8202/ (the port is fixed and can be changed in config.json). Without make:\npython3 -m venv .venv\n.venv/bin/python -m pip install -e .\n.venv/bin/lunar-orbiter\nThe first time a mission is shown, the app downloads the LPI page and thumbnail of each frame (about 200 per mission) and caches them in data/lpi/, politely: three workers and at most four requests per second. Later runs work from disk."
   },
   {
     "objectID": "projects/07-lunar-orbiter-atlas/index.html#exported-files",
@@ -200,7 +200,7 @@
     "href": "projects/06-pari-gp-engine/index.html#introduction",
     "title": "PARI-GP-ENGINE",
     "section": "1 Introduction",
-    "text": "1 Introduction\nPARI/GP is a computer algebra system designed for fast computations in number theory: factorizations, algebraic number theory, elliptic curves, modular forms and more. PARI-GP-ENGINE brings it to Quarto, so PARI/GP code can live in a Quarto document, run when the document is rendered, and show its results with proper syntax highlighting:\n👉 https://github.com/oeistools/PARI-GP-ENGINE\nThe repository provides two parts that fit together but can be used apart:\n\n\n\nPart\nWhat it is\n\n\n\n\nEngine\nA Quarto engine extension that executes {gp} cells with the gp interpreter and puts the results in the rendered document.\n\n\nHighlighting\nA KDE/Skylighting syntax definition covering the PARI/GP 2.17 function set, applied automatically, with nothing to configure."
+    "text": "1 Introduction\nPARI/GP is a computer algebra system designed for fast computations in number theory: factorizations, algebraic number theory, elliptic curves, modular forms and more. PARI-GP-ENGINE brings it to Quarto, so PARI/GP code can live in a Quarto document, run when the document is rendered, and show its results with proper syntax highlighting:\nhttps://github.com/oeistools/PARI-GP-ENGINE\nThe repository provides two parts that fit together but can be used apart:\n\n\n\nPart\nWhat it is\n\n\n\n\nEngine\nA Quarto engine extension that executes {gp} cells with the gp interpreter and puts the results in the rendered document.\n\n\nHighlighting\nA KDE/Skylighting syntax definition covering the PARI/GP 2.17 function set, applied automatically, with nothing to configure."
   },
   {
     "objectID": "projects/06-pari-gp-engine/index.html#features",
@@ -284,7 +284,7 @@
     "href": "projects/09-mac-address/index.html#introduction",
     "title": "R Package MAC.address on CRAN",
     "section": "1 Introduction",
-    "text": "1 Introduction\nA MAC (Media Access Control) address is the 48-bit hardware identifier of a network interface, usually written as six hexadecimal bytes such as 00:00:5E:00:53:2A. The first bytes identify the manufacturer: they are a block assigned by the IEEE Registration Authority.\nMAC.address is an R package to work with these addresses: list the ones of your own device and of your local network, extract them from text, validate and normalize them, and find out who made the device. Version 0.1.0 is now available on CRAN, and it depends only on base R.\n👉 https://CRAN.R-project.org/package=MAC.address"
+    "text": "1 Introduction\nA MAC (Media Access Control) address is the 48-bit hardware identifier of a network interface, usually written as six hexadecimal bytes such as 00:00:5E:00:53:2A. The first bytes identify the manufacturer: they are a block assigned by the IEEE Registration Authority.\nMAC.address is an R package to work with these addresses: list the ones of your own device and of your local network, extract them from text, validate and normalize them, and find out who made the device. Version 0.1.0 is now available on CRAN, and it depends only on base R.\nhttps://CRAN.R-project.org/package=MAC.address"
   },
   {
     "objectID": "projects/09-mac-address/index.html#installation",
@@ -438,7 +438,7 @@
     "href": "projects/08-oeis-tools-R/index.html#introduction",
     "title": "R Package oeis.tools on CRAN",
     "section": "1 Introduction",
-    "text": "1 Introduction\noeis.tools is an R package to query the On-Line Encyclopedia of Integer Sequences (OEIS) from R code. It is the R counterpart of the Python oeis-tools package, and version 0.3.1 is now available on CRAN, so it no longer has to be installed from GitHub.\n👉 https://CRAN.R-project.org/package=oeis.tools"
+    "text": "1 Introduction\noeis.tools is an R package to query the On-Line Encyclopedia of Integer Sequences (OEIS) from R code. It is the R counterpart of the Python oeis-tools package, and version 0.3.1 is now available on CRAN, so it no longer has to be installed from GitHub.\nhttps://CRAN.R-project.org/package=oeis.tools"
   },
   {
     "objectID": "projects/08-oeis-tools-R/index.html#installation",
@@ -487,7 +487,7 @@
     "href": "projects/05-OEIS-Mathematica/index.html#introduction",
     "title": "Package OEIS-Mathematica",
     "section": "1 Introduction",
-    "text": "1 Introduction\nThe Online Encyclopedia of Integer Sequences (OEIS) is one of the most valuable mathematical resources on the web. OEIS.m is a multipurpose Wolfram Language package that brings OEIS data directly into Mathematica:\n👉 https://github.com/EnriquePH/OEIS-Mathematica\nThis is version 3.1.0 of the package, a streamlined rewrite that queries the official OEIS JSON API instead of scraping HTML pages. It works on Wolfram Language 11, 13 and 14, keeps the public functions of the earlier package, and is now distributed as an installable Wolfram Language paclet."
+    "text": "1 Introduction\nThe Online Encyclopedia of Integer Sequences (OEIS) is one of the most valuable mathematical resources on the web. OEIS.m is a multipurpose Wolfram Language package that brings OEIS data directly into Mathematica:\nhttps://github.com/EnriquePH/OEIS-Mathematica\nThis is version 3.1.0 of the package, a streamlined rewrite that queries the official OEIS JSON API instead of scraping HTML pages. It works on Wolfram Language 11, 13 and 14, keeps the public functions of the earlier package, and is now distributed as an installable Wolfram Language paclet."
   },
   {
     "objectID": "projects/05-OEIS-Mathematica/index.html#features",
@@ -837,7 +837,7 @@
     "href": "projects/01-oeis-tools-py/index.html#introduction",
     "title": "Python package oeis-tools",
     "section": "1 Introduction",
-    "text": "1 Introduction\noeis-tools is a small Python toolkit for the On-Line Encyclopedia of Integer Sequences (OEIS): it fetches a sequence’s metadata, reads and plots its b-file, writes b-files of your own and gives a ready-made BibTeX citation. It is the Python counterpart of the R package oeis.tools, and version 0.2.1 is on PyPI.\n👉 https://github.com/oeistools/oeis-tools"
+    "text": "1 Introduction\noeis-tools is a small Python toolkit for the On-Line Encyclopedia of Integer Sequences (OEIS): it fetches a sequence’s metadata, reads and plots its b-file, writes b-files of your own and gives a ready-made BibTeX citation. It is the Python counterpart of the R package oeis.tools, and version 0.2.1 is on PyPI.\nhttps://github.com/oeistools/oeis-tools"
   },
   {
     "objectID": "projects/01-oeis-tools-py/index.html#installation",

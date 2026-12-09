@@ -31,7 +31,7 @@ your own and gives a ready-made BibTeX citation. It is the Python counterpart
 of the R package [`oeis.tools`](../08-oeis-tools-R/index.qmd), and version
 **0.2.1** is on PyPI.
 
-👉 https://github.com/oeistools/oeis-tools
+<https://github.com/oeistools/oeis-tools>
 
 ---
 

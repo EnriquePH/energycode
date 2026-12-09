@@ -30,7 +30,7 @@ code. It is the R counterpart of the Python
 [`oeis-tools`](../01-oeis-tools-py/index.qmd) package, and version **0.3.1** is
 now available on **CRAN**, so it no longer has to be installed from GitHub.
 
-👉 https://CRAN.R-project.org/package=oeis.tools
+<https://CRAN.R-project.org/package=oeis.tools>
 
 ---
 
