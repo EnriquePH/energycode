@@ -3,7 +3,7 @@ title: it8612-hwmon, a Linux driver for the ITE IT8612E
 description: Read fan speeds and the real CPU temperature on boards with the ITE IT8612E Super I/O
 author: 'Enrique Pérez Herrero'
 date: '2026-11-21'
-date-modified: '2026-12-09'
+date-modified: '2026-12-11'
 image: 'it8612-hwmon-logo.jpg'
 image-alt: "it8612-hwmon logo: a fan on a chip inside a hexagon, with the words IT8612 and hwmon"
 categories:
@@ -154,7 +154,9 @@ Verification results:
 - `checkpatch.pl --strict`: no errors, warnings or checks.
 - Kernel build with `W=1`: no compiler warnings.
 - Continuous integration (GitHub Actions, since 0.2.0) runs both on every
-  push, on Ubuntu and against the Debian 13 kernel headers.
+  push, on Ubuntu and against the Debian 13 kernel headers; `checkpatch.pl`
+  comes from a fixed kernel tag (`v6.12`), so a change upstream cannot turn
+  it red.
 - Native device identification using ID `0x8612`.
 - Standard Linux hwmon interface integration.
 
@@ -216,9 +218,10 @@ example the `options it87 force_id=…` line in `/etc/modprobe.d/`).
 
 ### Upgrade and uninstall
 
-`make dkms-install` installs the new version first and removes the others
-only once it has installed, so a failed build leaves the working one in
-place:
+`make dkms-install` first builds a scratch copy of the driver and stops,
+leaving DKMS untouched, if that build fails. It then installs the new version
+and removes the others only once it has installed, so a failed build always
+leaves the working one in place, also when reinstalling the same version:
 
 ```bash
 git pull

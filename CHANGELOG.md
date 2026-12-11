@@ -8,6 +8,8 @@ has no version numbers: each entry is what changed on the site.
 
 ### Changed
 
+- it8612-hwmon page: `dkms-install` builds a scratch copy first, and CI
+  takes `checkpatch.pl` from a fixed kernel tag.
 - Project pages brought up to date (PARI-GP-ENGINE, IT8612, EXPLOCAL,
   oeis-tools for Python and R, OEIS-Mathematica, Lunar Orbiter Atlas,
   MAC.address, marketconf, Holocene volcanic eruptions); oeis-tools for

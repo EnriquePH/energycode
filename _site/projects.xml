@@ -435,7 +435,7 @@ temp3:         +1.0°C</code></pre>
 <ul>
 <li><code>checkpatch.pl --strict</code>: no errors, warnings or checks.</li>
 <li>Kernel build with <code>W=1</code>: no compiler warnings.</li>
-<li>Continuous integration (GitHub Actions, since 0.2.0) runs both on every push, on Ubuntu and against the Debian 13 kernel headers.</li>
+<li>Continuous integration (GitHub Actions, since 0.2.0) runs both on every push, on Ubuntu and against the Debian 13 kernel headers; <code>checkpatch.pl</code> comes from a fixed kernel tag (<code>v6.12</code>), so a change upstream cannot turn it red.</li>
 <li>Native device identification using ID <code>0x8612</code>.</li>
 <li>Standard Linux hwmon interface integration.</li>
 </ul>
@@ -530,7 +530,7 @@ font-style: inherit;">sudo</span> tee /etc/modules-load.d/it8612.conf</span></co
 </section>
 <section id="upgrade-and-uninstall" class="level3" data-number="5.4">
 <h3 data-number="5.4" data-anchor-id="upgrade-and-uninstall"><span class="header-section-number">5.4</span> Upgrade and uninstall</h3>
-<p><code>make dkms-install</code> installs the new version first and removes the others only once it has installed, so a failed build leaves the working one in place:</p>
+<p><code>make dkms-install</code> first builds a scratch copy of the driver and stops, leaving DKMS untouched, if that build fails. It then installs the new version and removes the others only once it has installed, so a failed build always leaves the working one in place, also when reinstalling the same version:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">git</span> pull</span>
