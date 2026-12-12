@@ -6,6 +6,11 @@ has no version numbers: each entry is what changed on the site.
 
 ## [Unreleased]
 
+### Changed
+
+- OEIS-Mathematica page: links to its new home in the oeistools
+  organization.
+
 ### Added
 
 - ER2 project page: Python with mathematics built in, with installation,

@@ -3,7 +3,7 @@ title: Package OEIS-Mathematica
 description: A Wolfram Language package for using OEIS data in Mathematica
 author: 'Enrique Pérez Herrero'
 date: '2026-07-24'
-date-modified: '2026-12-09'
+date-modified: '2026-12-12'
 image: 'oeis-mathematica-logo.png'
 image-alt: "Phyllotaxis plot of OEIS sequence A001615, plotted live with OEIS.m"
 categories:
@@ -19,7 +19,7 @@ draft: false
 ![Wolfram Language](https://img.shields.io/badge/Wolfram-Language%2011%2F13%2F14-ff6b6b.svg)
 ![Package](https://img.shields.io/badge/Package-OEIS.m-success.svg)
 ![Paclet](https://img.shields.io/badge/Paclet-3.1.0-9c27b0.svg)
-[![Mathics offline tests](https://github.com/EnriquePH/OEIS-Mathematica/actions/workflows/mathics-offline.yml/badge.svg)](https://github.com/EnriquePH/OEIS-Mathematica/actions/workflows/mathics-offline.yml)
+[![Mathics offline tests](https://github.com/oeistools/OEIS-Mathematica/actions/workflows/mathics-offline.yml/badge.svg)](https://github.com/oeistools/OEIS-Mathematica/actions/workflows/mathics-offline.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21539225.svg)](https://doi.org/10.5281/zenodo.21539225)
 
 ## Introduction
@@ -29,7 +29,7 @@ of the most valuable mathematical resources on the web. `OEIS.m` is a
 multipurpose Wolfram Language package that brings OEIS data directly into
 Mathematica:
 
-<https://github.com/EnriquePH/OEIS-Mathematica>
+<https://github.com/oeistools/OEIS-Mathematica>
 
 This is version 3.1.0 of the package, a streamlined rewrite that queries the
 official OEIS JSON API instead of scraping HTML pages. It works on Wolfram
@@ -58,7 +58,7 @@ is now distributed as an installable Wolfram Language **paclet**.
 As a paclet (recommended, WL 12.1+):
 
 ```wl
-PacletInstall["https://github.com/EnriquePH/OEIS-Mathematica/releases/latest/download/OEIS-3.1.0.paclet"]
+PacletInstall["https://github.com/oeistools/OEIS-Mathematica/releases/latest/download/OEIS-3.1.0.paclet"]
 Needs["OEIS`"]
 ```
 
@@ -110,7 +110,7 @@ OEISImport["A000045", "Description"]
 - `OEISCode` (development version, see below)
 
 See the [Function
-Index](https://enriqueph.github.io/OEIS-Mathematica/functions.html) for full
+Index](https://oeistools.github.io/OEIS-Mathematica/functions.html) for full
 signatures, options and links to each reference page.
 
 ---
@@ -139,17 +139,17 @@ The repository's `main` branch already has what the next release will bring:
 ## Documentation and tutorial
 
 A full walkthrough with real, verified output is available at
-[EnriquePH.github.io/OEIS-Mathematica](https://enriqueph.github.io/OEIS-Mathematica/)
-and as a [Function Index](https://enriqueph.github.io/OEIS-Mathematica/functions.html).
+[oeistools.github.io/OEIS-Mathematica](https://oeistools.github.io/OEIS-Mathematica/)
+and as a [Function Index](https://oeistools.github.io/OEIS-Mathematica/functions.html).
 The runnable, plain-script source for that tutorial is
-[test/OEISTutorial.wl](https://github.com/EnriquePH/OEIS-Mathematica/blob/main/test/OEISTutorial.wl).
+[test/OEISTutorial.wl](https://github.com/oeistools/OEIS-Mathematica/blob/main/test/OEISTutorial.wl).
 
 There is also a real Wolfram Notebook version, with the same live-executed
 output, plus a guide page and one reference page per function:
 
-- [Documentation/English/Tutorials/OEIS.nb](https://github.com/EnriquePH/OEIS-Mathematica/blob/main/Documentation/English/Tutorials/OEIS.nb)
-- [Documentation/English/Guides/OEIS.nb](https://github.com/EnriquePH/OEIS-Mathematica/blob/main/Documentation/English/Guides/OEIS.nb)
-- [Documentation/English/ReferencePages/Symbols/](https://github.com/EnriquePH/OEIS-Mathematica/tree/main/Documentation/English/ReferencePages/Symbols)
+- [Documentation/English/Tutorials/OEIS.nb](https://github.com/oeistools/OEIS-Mathematica/blob/main/Documentation/English/Tutorials/OEIS.nb)
+- [Documentation/English/Guides/OEIS.nb](https://github.com/oeistools/OEIS-Mathematica/blob/main/Documentation/English/Guides/OEIS.nb)
+- [Documentation/English/ReferencePages/Symbols/](https://github.com/oeistools/OEIS-Mathematica/tree/main/Documentation/English/ReferencePages/Symbols)
 
 The original package page, with its own usage examples, is on the OEIS wiki:
 [User:Enrique Pérez Herrero/OEIS Package](https://oeis.org/wiki/User:Enrique_P%C3%A9rez_Herrero/OEIS_Package).
@@ -164,13 +164,13 @@ wolframscript -file Tests/RunTests.wls --offline   # ID validation / URL buildin
 ```
 
 CI
-([.github/workflows/mathics-offline.yml](https://github.com/EnriquePH/OEIS-Mathematica/blob/main/.github/workflows/mathics-offline.yml))
+([.github/workflows/mathics-offline.yml](https://github.com/oeistools/OEIS-Mathematica/blob/main/.github/workflows/mathics-offline.yml))
 runs the ID-validation/URL-building subset on every push and pull request
 using [Mathics3](https://mathics.org), a free, open-source Wolfram Language
 implementation, so it needs no Wolfram Engine license. It runs
-[Tests/OfflineTests.mathics.wls](https://github.com/EnriquePH/OEIS-Mathematica/blob/main/Tests/OfflineTests.mathics.wls),
+[Tests/OfflineTests.mathics.wls](https://github.com/oeistools/OEIS-Mathematica/blob/main/Tests/OfflineTests.mathics.wls),
 a hand-ported mirror of
-[Tests/OfflineTests.wlt](https://github.com/EnriquePH/OEIS-Mathematica/blob/main/Tests/OfflineTests.wlt)
+[Tests/OfflineTests.wlt](https://github.com/oeistools/OEIS-Mathematica/blob/main/Tests/OfflineTests.wlt)
 (Mathics3 doesn't implement `VerificationTest`/`TestReport` or the live JSON
 API path, so the real `.wlt` suite and anything network-dependent still needs
 a licensed `wolframscript`, e.g. locally or in your own CI with
@@ -181,24 +181,24 @@ a licensed `wolframscript`, e.g. locally or in your own CI with
 ## License
 
 The package is distributed under the [GNU General Public License
-v3.0](https://github.com/EnriquePH/OEIS-Mathematica/blob/main/LICENSE).
+v3.0](https://github.com/oeistools/OEIS-Mathematica/blob/main/LICENSE).
 
 ## How to cite
 
 If you use this package in a project or publication, please cite it using the
 metadata in
-[CITATION.cff](https://github.com/EnriquePH/OEIS-Mathematica/blob/main/CITATION.cff),
+[CITATION.cff](https://github.com/oeistools/OEIS-Mathematica/blob/main/CITATION.cff),
 which includes the archived Zenodo DOI:
 [10.5281/zenodo.21539225](https://doi.org/10.5281/zenodo.21539225).
 
 ## Links
 
-- [GitHub - OEIS-Mathematica](https://github.com/EnriquePH/OEIS-Mathematica)
-- [Documentation and tutorial](https://enriqueph.github.io/OEIS-Mathematica/)
-- [Function Index](https://enriqueph.github.io/OEIS-Mathematica/functions.html)
+- [GitHub - OEIS-Mathematica](https://github.com/oeistools/OEIS-Mathematica)
+- [Documentation and tutorial](https://oeistools.github.io/OEIS-Mathematica/)
+- [Function Index](https://oeistools.github.io/OEIS-Mathematica/functions.html)
 - [OEIS wiki page for this package](https://oeis.org/wiki/User:Enrique_P%C3%A9rez_Herrero/OEIS_Package)
-- [CHANGELOG](https://github.com/EnriquePH/OEIS-Mathematica/blob/main/CHANGELOG.md)
-- [CONTRIBUTING](https://github.com/EnriquePH/OEIS-Mathematica/blob/main/CONTRIBUTING.md)
-- [Code of Conduct](https://github.com/EnriquePH/OEIS-Mathematica/blob/main/CODE_OF_CONDUCT.md)
-- [CITATION.cff](https://github.com/EnriquePH/OEIS-Mathematica/blob/main/CITATION.cff)
+- [CHANGELOG](https://github.com/oeistools/OEIS-Mathematica/blob/main/CHANGELOG.md)
+- [CONTRIBUTING](https://github.com/oeistools/OEIS-Mathematica/blob/main/CONTRIBUTING.md)
+- [Code of Conduct](https://github.com/oeistools/OEIS-Mathematica/blob/main/CODE_OF_CONDUCT.md)
+- [CITATION.cff](https://github.com/oeistools/OEIS-Mathematica/blob/main/CITATION.cff)
 - [DOI on Zenodo](https://doi.org/10.5281/zenodo.21539225)
