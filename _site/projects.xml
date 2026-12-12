@@ -10,7 +10,357 @@
 <atom:link href="https://www.energycode.org/projects.xml" rel="self" type="application/rss+xml"/>
 <description>Personal blog focused on Data Science, Applied Mathematics, Engineering, and Programming with R and Python</description>
 <generator>quarto-1.9.38</generator>
-<lastBuildDate>Tue, 08 Dec 2026 23:00:00 GMT</lastBuildDate>
+<lastBuildDate>Fri, 11 Dec 2026 23:00:00 GMT</lastBuildDate>
+<item>
+  <title>ER2, Python with mathematics built in</title>
+  <dc:creator>Enrique Pérez Herrero</dc:creator>
+  <link>https://www.energycode.org/projects/11-er2/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p><a href="https://pypi.org/project/er2/"><img src="https://img.shields.io/pypi/v/er2?label=PyPI.png" class="img-fluid" alt="PyPI"></a> <a href="https://github.com/oeistools/ER2/actions/workflows/ci.yml"><img src="https://github.com/oeistools/ER2/actions/workflows/ci.yml/badge.svg" class="img-fluid" alt="CI"></a> <a href="https://pypi.org/project/er2/"><img src="https://img.shields.io/pypi/pyversions/er2.png" class="img-fluid" alt="Python"></a> <a href="https://github.com/oeistools/ER2/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.png" class="img-fluid" alt="License: MIT"></a></p>
+<div class="quarto-figure quarto-figure-left">
+<figure class="figure">
+<p><img src="https://www.energycode.org/projects/11-er2/er2-logo.png" class="img-fluid quarto-figure quarto-figure-left figure-img" alt="ER2 logo" width="260"></p>
+</figure>
+</div>
+<section id="introduction" class="level2" data-number="1">
+<h2 data-number="1" data-anchor-id="introduction"><span class="header-section-number">1</span> Introduction</h2>
+<p><strong>ER2</strong> is Python with mathematics built in: <code>x^2</code> is a power, <code>1/3</code> is exactly one third, and <code>sym x</code> declares a symbol, with no imports and no <code>Rational(1, 3)</code>. Number theory and most of the symbolic algebra run on <a href="https://pari.math.u-bordeaux.fr/">PARI/GP</a>, one of the fastest systems for the job; <a href="https://www.sympy.org/">SymPy</a> covers the rest of calculus.</p>
+<p><a href="https://github.com/oeistools/ER2" class="uri">https://github.com/oeistools/ER2</a></p>
+<p>The name comes from the Hungarian mathematician <strong>Paul Erdős</strong>: in Spanish, “Erdős” sounds like “ER-dos”, ER two.</p>
+<hr>
+</section>
+<section id="features" class="level2" data-number="2">
+<h2 data-number="2" data-anchor-id="features"><span class="header-section-number">2</span> Features</h2>
+<ul>
+<li><strong>Mathematics as mathematics.</strong> Powers with <code>^</code>, exact rationals by default, symbols declared with <code>sym</code>.</li>
+<li><strong>Two engines, one language.</strong> Each call goes to the fastest engine that can answer it, and they all give the same answer. PARI keeps polynomials, rational functions and <code>sin</code>, <code>cos</code>, <code>exp</code>… of linear arguments in canonical form, so <code>sin(x)^2 + cos(x)^2</code> is <code>1</code> as soon as it is written.</li>
+<li><strong>No SymPy needed</strong> (since 0.10). <code>pip install er2</code> brings PARI alone, and <code>solve</code>, <code>integrate</code>, <code>limit</code>, <code>series</code> and <code>simplify</code> of rational functions already work.</li>
+<li><strong>Still Python.</strong> All Python syntax works, <code>.py</code> modules and libraries (NumPy, pandas, Matplotlib…) import as usual and are never modified; only <code>.er2</code> sources are translated.</li>
+<li><strong>Notebooks and Quarto.</strong> A Jupyter kernel, a <code>%load_ext er2</code> magic for any Python kernel, and LaTeX output for every expression.</li>
+</ul>
+<hr>
+</section>
+<section id="installation" class="level2" data-number="3">
+<h2 data-number="3" data-anchor-id="installation"><span class="header-section-number">3</span> Installation</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><span class="ex" style="color: null;
+background-color: null;
+font-style: inherit;">pip</span> install er2                 <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># or: uv tool install er2</span></span>
+<span id="cb1-2"><span class="ex" style="color: null;
+background-color: null;
+font-style: inherit;">pip</span> install <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"er2[sympy]"</span>        <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># SymPy: simplify, general integrals, pi, log…</span></span>
+<span id="cb1-3"><span class="ex" style="color: null;
+background-color: null;
+font-style: inherit;">pip</span> install <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"er2[flint]"</span>        <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># FLINT: faster factor, gcd, det, rank, charpoly</span></span>
+<span id="cb1-4"><span class="ex" style="color: null;
+background-color: null;
+font-style: inherit;">pip</span> install <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"er2[jupyter]"</span>      <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># the Jupyter kernel</span></span>
+<span id="cb1-5"><span class="ex" style="color: null;
+background-color: null;
+font-style: inherit;">pip</span> install <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"er2[oeis]"</span>         <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># access to the OEIS</span></span></code></pre></div></div>
+<p>Requirements:</p>
+<ul>
+<li><strong>Python ≥ 3.13.</strong> PARI 2.19 comes inside the cypari2 wheel, so there is nothing else to install.</li>
+<li><strong>Linux and macOS</strong> (Apple Silicon and Intel), both tested in CI. Windows is not supported yet, because cypari2 has no Windows build; WSL works.</li>
+</ul>
+<hr>
+</section>
+<section id="a-taste" class="level2" data-number="4">
+<h2 data-number="4" data-anchor-id="a-taste"><span class="header-section-number">4</span> A taste</h2>
+<p>Save this as <code>hello.er2</code> and run <code>er2 hello.er2</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">print</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Hello from ER2"</span>)</span>
+<span id="cb2-2"><span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">print</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">6</span>)      <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># ^ is power; division is exact</span></span>
+<span id="cb2-3">sym x</span>
+<span id="cb2-4"><span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">print</span>(expand((x <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>))    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># symbolic algebra</span></span>
+<span id="cb2-5"><span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">print</span>(isprime(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">127</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>))   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># number theory, by PARI</span></span></code></pre></div></div>
+<pre><code>Hello from ER2
+1024 1/2
+x^3 + 3*x^2 + 3*x + 1
+True</code></pre>
+<p>Calculus without SymPy installed:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1">sym x</span>
+<span id="cb4-2"></span>
+<span id="cb4-3">integrate(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span>(x<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span>x <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>), x)     <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># atan(x/2 + 1/2)/2</span></span>
+<span id="cb4-4">solve(x<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span>x <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, x)             <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># [1 - sqrt(2), 1 + sqrt(2)]</span></span>
+<span id="cb4-5">series(exp(x)<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> x), x, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span>)     <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># 1 + 2*x + 5*x^2/2 + 8*x^3/3 + O(x^4)</span></span>
+<span id="cb4-6">sin(x)<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> cos(x)<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>                 <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># 1</span></span>
+<span id="cb4-7">phi(<span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">range</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">11</span>))                   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># [1, 1, 2, 2, 4, 2, 6, 4, 6, 4]</span></span></code></pre></div></div>
+<p>And the exponents of the Mersenne primes below 130, in a Quarto document with <code>jupyter: er2</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><span class="in" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">```{python}</span></span>
+<span id="cb5-2">[p <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span> p <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">range</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">130</span>) <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span> isprime(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span>p <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)]</span>
+<span id="cb5-3"><span class="in" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">```</span></span></code></pre></div></div>
+<pre><code>[2, 3, 5, 7, 13, 17, 19, 31, 61, 89, 107, 127]</code></pre>
+<hr>
+</section>
+<section id="differences-from-python" class="level2" data-number="5">
+<h2 data-number="5" data-anchor-id="differences-from-python"><span class="header-section-number">5</span> Differences from Python</h2>
+<p>Inside <code>.er2</code> files there are only a few deliberate differences:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Construct</th>
+<th>Python</th>
+<th>ER2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>a ^ b</code></td>
+<td>XOR</td>
+<td>power</td>
+</tr>
+<tr class="even">
+<td><code>a ^^ b</code></td>
+<td>syntax error</td>
+<td>XOR</td>
+</tr>
+<tr class="odd">
+<td><code>1/3</code></td>
+<td><code>0.333…</code></td>
+<td>exact rational <code>1/3</code></td>
+</tr>
+<tr class="even">
+<td><code>sym x, y</code></td>
+<td>syntax error</td>
+<td>declares symbols <code>x</code>, <code>y</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>er2 --show-python file.er2</code> shows the Python that ER2 generates, and <code>er2 --trace-backend file.er2</code> shows which engine computed each call.</p>
+<hr>
+</section>
+<section id="ecosystem" class="level2" data-number="6">
+<h2 data-number="6" data-anchor-id="ecosystem"><span class="header-section-number">6</span> Ecosystem</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Repository</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://github.com/oeistools/ER2">ER2</a></td>
+<td>The language, its engines and the <code>er2</code> kernel</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/oeistools/ER2-ENGINE">ER2-ENGINE</a></td>
+<td>Quarto engine: <code>{er2}</code> cells with <code>engine: er2</code></td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/oeistools/ER2-VSCODE">ER2-VSCODE</a></td>
+<td>VS Code highlighting of <code>.er2</code> files</td>
+</tr>
+<tr class="even">
+<td><a href="../../projects/06-pari-gp-engine/index.html">PARI-GP-ENGINE</a></td>
+<td>The same Quarto engine for PARI/GP code</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="status" class="level2" data-number="7">
+<h2 data-number="7" data-anchor-id="status"><span class="header-section-number">7</span> Status</h2>
+<p>Version 0.11.0, early development, on PyPI since 2026-12-08. The <a href="https://github.com/oeistools/ER2/blob/main/docs/LANGUAGE.md">language specification</a> says what is stable before 1.0, and the <a href="https://github.com/oeistools/ER2/blob/main/docs/COMPARISON.md">comparison</a> with Python, SymPy, SageMath and PARI/GP says where ER2 stops.</p>
+</section>
+<section id="license" class="level2" data-number="8">
+<h2 data-number="8" data-anchor-id="license"><span class="header-section-number">8</span> License</h2>
+<p>ER2 is distributed under the <a href="https://github.com/oeistools/ER2/blob/main/LICENSE">MIT License</a>. If you use it in your work, please cite it (<a href="https://github.com/oeistools/ER2/blob/main/CITATION.cff">CITATION.cff</a>) and the systems it builds on, PARI/GP and SymPy.</p>
+</section>
+<section id="links" class="level2" data-number="9">
+<h2 data-number="9" data-anchor-id="links"><span class="header-section-number">9</span> Links</h2>
+<ul>
+<li><a href="https://github.com/oeistools/ER2">GitHub - ER2</a></li>
+<li><a href="https://pypi.org/project/er2/">PyPI - er2</a></li>
+<li><a href="https://oeistools.github.io/ER2/">Documentation</a></li>
+<li><a href="https://pari.math.u-bordeaux.fr/">PARI/GP home page</a></li>
+</ul>
+
+
+<!-- -->
+
+</section>
+
+ ]]></description>
+  <category>Mathematics</category>
+  <category>Python</category>
+  <category>PARI/GP</category>
+  <guid>https://www.energycode.org/projects/11-er2/</guid>
+  <pubDate>Fri, 11 Dec 2026 23:00:00 GMT</pubDate>
+  <media:content url="https://www.energycode.org/projects/11-er2/er2-logo.png" medium="image" type="image/png" height="75" width="144"/>
+</item>
 <item>
   <title>Python package oeis-tools</title>
   <dc:creator>Enrique Pérez Herrero</dc:creator>

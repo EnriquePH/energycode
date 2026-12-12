@@ -4,7 +4,7 @@
     "href": "projects.html",
     "title": "Projects",
     "section": "",
-    "text": "Python package oeis-tools\n\n\n\nPython\n\nPackage\n\nMathematics\n\nOEIS\n\n\n\nWork with OEIS integer sequences from Python\n\n\n\nDecember 9, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nit8612-hwmon, a Linux driver for the ITE IT8612E\n\n\n\nLinux\n\nHardware\n\nC\n\n\n\nRead fan speeds and the real CPU temperature on boards with the ITE IT8612E Super I/O\n\n\n\nNovember 21, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nR Package MAC.address on CRAN\n\n\n\nR\n\nPackage\n\nNetworking\n\n\n\nFind, validate and identify device MAC addresses from R\n\n\n\nOctober 26, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nR Package oeis.tools on CRAN\n\n\n\nR\n\nPackage\n\nMathematics\n\nOEIS\n\n\n\nWork with OEIS integer sequences from R, now on CRAN\n\n\n\nOctober 13, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nLUNAR-ORBITER-ATLAS\n\n\n\nPython\n\nDash\n\nPlotly\n\nMoon\n\n\n\nAn interactive 3D atlas of NASA’s Lunar Orbiter photographs (1966–1967)\n\n\n\nSeptember 29, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nPARI-GP-ENGINE\n\n\n\nMathematics\n\nPARI/GP\n\nQuarto\n\n\n\nA Quarto engine extension to run PARI/GP code in documents\n\n\n\nSeptember 23, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nPackage OEIS-Mathematica\n\n\n\nMathematics\n\nWolfram Language\n\nPackage\n\n\n\nA Wolfram Language package for using OEIS data in Mathematica\n\n\n\nJuly 24, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nExplocal\n\n\n\nC++\n\nPython\n\nQuarto\n\nExplosivos\n\n\n\nCálculo de las características teóricas de mezclas explosivas (UNE 31-002)\n\n\n\nJuly 11, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nVolcanic Eruptions in the Holocene Period\n\n\n\nR\n\nKaggle\n\nEDA\n\n\n\nKaggle data exploration notebook\n\n\n\nAugust 3, 2023\n\n\n\n\n\n\n\n\n\n\n\n\n\nStock Market Confidence Indexes\n\n\n\nR\n\nPackage\n\nStock market\n\n\n\nR Package marketconf\n\n\n\nAugust 2, 2023\n\n\n\n\n\n\nNo matching items"
+    "text": "ER2, Python with mathematics built in\n\n\n\nMathematics\n\nPython\n\nPARI/GP\n\n\n\nSymbolic syntax, exact arithmetic and number theory by PARI/GP, in a superset of Python\n\n\n\nDecember 12, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nPython package oeis-tools\n\n\n\nPython\n\nPackage\n\nMathematics\n\nOEIS\n\n\n\nWork with OEIS integer sequences from Python\n\n\n\nDecember 9, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nit8612-hwmon, a Linux driver for the ITE IT8612E\n\n\n\nLinux\n\nHardware\n\nC\n\n\n\nRead fan speeds and the real CPU temperature on boards with the ITE IT8612E Super I/O\n\n\n\nNovember 21, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nR Package MAC.address on CRAN\n\n\n\nR\n\nPackage\n\nNetworking\n\n\n\nFind, validate and identify device MAC addresses from R\n\n\n\nOctober 26, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nR Package oeis.tools on CRAN\n\n\n\nR\n\nPackage\n\nMathematics\n\nOEIS\n\n\n\nWork with OEIS integer sequences from R, now on CRAN\n\n\n\nOctober 13, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nLUNAR-ORBITER-ATLAS\n\n\n\nPython\n\nDash\n\nPlotly\n\nMoon\n\n\n\nAn interactive 3D atlas of NASA’s Lunar Orbiter photographs (1966–1967)\n\n\n\nSeptember 29, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nPARI-GP-ENGINE\n\n\n\nMathematics\n\nPARI/GP\n\nQuarto\n\n\n\nA Quarto engine extension to run PARI/GP code in documents\n\n\n\nSeptember 23, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nPackage OEIS-Mathematica\n\n\n\nMathematics\n\nWolfram Language\n\nPackage\n\n\n\nA Wolfram Language package for using OEIS data in Mathematica\n\n\n\nJuly 24, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nExplocal\n\n\n\nC++\n\nPython\n\nQuarto\n\nExplosivos\n\n\n\nCálculo de las características teóricas de mezclas explosivas (UNE 31-002)\n\n\n\nJuly 11, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nVolcanic Eruptions in the Holocene Period\n\n\n\nR\n\nKaggle\n\nEDA\n\n\n\nKaggle data exploration notebook\n\n\n\nAugust 3, 2023\n\n\n\n\n\n\n\n\n\n\n\n\n\nStock Market Confidence Indexes\n\n\n\nR\n\nPackage\n\nStock market\n\n\n\nR Package marketconf\n\n\n\nAugust 2, 2023\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "posts/02082023-numpy-latex/index.html",
@@ -922,5 +922,68 @@
     "title": "Volcanic Eruptions in the Holocene Period",
     "section": "1.3 Recognition",
     "text": "1.3 Recognition\nThe notebook was selected in Hidden Gems: A Collection of Underrated Notebooks, Volume 61, 2021-07-06:\n\nA well-designed analysis of volcano activity that features a clear structure, clean code, and a set of great interactive visuals."
+  },
+  {
+    "objectID": "projects/11-er2/index.html#introduction",
+    "href": "projects/11-er2/index.html#introduction",
+    "title": "ER2, Python with mathematics built in",
+    "section": "1 Introduction",
+    "text": "1 Introduction\nER2 is Python with mathematics built in: x^2 is a power, 1/3 is exactly one third, and sym x declares a symbol, with no imports and no Rational(1, 3). Number theory and most of the symbolic algebra run on PARI/GP, one of the fastest systems for the job; SymPy covers the rest of calculus.\nhttps://github.com/oeistools/ER2\nThe name comes from the Hungarian mathematician Paul Erdős: in Spanish, “Erdős” sounds like “ER-dos”, ER two."
+  },
+  {
+    "objectID": "projects/11-er2/index.html#features",
+    "href": "projects/11-er2/index.html#features",
+    "title": "ER2, Python with mathematics built in",
+    "section": "2 Features",
+    "text": "2 Features\n\nMathematics as mathematics. Powers with ^, exact rationals by default, symbols declared with sym.\nTwo engines, one language. Each call goes to the fastest engine that can answer it, and they all give the same answer. PARI keeps polynomials, rational functions and sin, cos, exp… of linear arguments in canonical form, so sin(x)^2 + cos(x)^2 is 1 as soon as it is written.\nNo SymPy needed (since 0.10). pip install er2 brings PARI alone, and solve, integrate, limit, series and simplify of rational functions already work.\nStill Python. All Python syntax works, .py modules and libraries (NumPy, pandas, Matplotlib…) import as usual and are never modified; only .er2 sources are translated.\nNotebooks and Quarto. A Jupyter kernel, a %load_ext er2 magic for any Python kernel, and LaTeX output for every expression."
+  },
+  {
+    "objectID": "projects/11-er2/index.html#installation",
+    "href": "projects/11-er2/index.html#installation",
+    "title": "ER2, Python with mathematics built in",
+    "section": "3 Installation",
+    "text": "3 Installation\npip install er2                 # or: uv tool install er2\npip install \"er2[sympy]\"        # SymPy: simplify, general integrals, pi, log…\npip install \"er2[flint]\"        # FLINT: faster factor, gcd, det, rank, charpoly\npip install \"er2[jupyter]\"      # the Jupyter kernel\npip install \"er2[oeis]\"         # access to the OEIS\nRequirements:\n\nPython ≥ 3.13. PARI 2.19 comes inside the cypari2 wheel, so there is nothing else to install.\nLinux and macOS (Apple Silicon and Intel), both tested in CI. Windows is not supported yet, because cypari2 has no Windows build; WSL works."
+  },
+  {
+    "objectID": "projects/11-er2/index.html#a-taste",
+    "href": "projects/11-er2/index.html#a-taste",
+    "title": "ER2, Python with mathematics built in",
+    "section": "4 A taste",
+    "text": "4 A taste\nSave this as hello.er2 and run er2 hello.er2:\nprint(\"Hello from ER2\")\nprint(2^10, 1/3 + 1/6)      # ^ is power; division is exact\nsym x\nprint(expand((x + 1)^3))    # symbolic algebra\nprint(isprime(2^127 - 1))   # number theory, by PARI\nHello from ER2\n1024 1/2\nx^3 + 3*x^2 + 3*x + 1\nTrue\nCalculus without SymPy installed:\nsym x\n\nintegrate(1/(x^2 + 2*x + 5), x)     # atan(x/2 + 1/2)/2\nsolve(x^2 - 2*x - 1, x)             # [1 - sqrt(2), 1 + sqrt(2)]\nseries(exp(x)/(1 - x), x, 0, 4)     # 1 + 2*x + 5*x^2/2 + 8*x^3/3 + O(x^4)\nsin(x)^2 + cos(x)^2                 # 1\nphi(range(1, 11))                   # [1, 1, 2, 2, 4, 2, 6, 4, 6, 4]\nAnd the exponents of the Mersenne primes below 130, in a Quarto document with jupyter: er2:\n```{python}\n[p for p in range(2, 130) if isprime(2^p - 1)]\n```\n[2, 3, 5, 7, 13, 17, 19, 31, 61, 89, 107, 127]"
+  },
+  {
+    "objectID": "projects/11-er2/index.html#differences-from-python",
+    "href": "projects/11-er2/index.html#differences-from-python",
+    "title": "ER2, Python with mathematics built in",
+    "section": "5 Differences from Python",
+    "text": "5 Differences from Python\nInside .er2 files there are only a few deliberate differences:\n\n\n\nConstruct\nPython\nER2\n\n\n\n\na ^ b\nXOR\npower\n\n\na ^^ b\nsyntax error\nXOR\n\n\n1/3\n0.333…\nexact rational 1/3\n\n\nsym x, y\nsyntax error\ndeclares symbols x, y\n\n\n\ner2 --show-python file.er2 shows the Python that ER2 generates, and er2 --trace-backend file.er2 shows which engine computed each call."
+  },
+  {
+    "objectID": "projects/11-er2/index.html#ecosystem",
+    "href": "projects/11-er2/index.html#ecosystem",
+    "title": "ER2, Python with mathematics built in",
+    "section": "6 Ecosystem",
+    "text": "6 Ecosystem\n\n\n\nRepository\nWhat it is\n\n\n\n\nER2\nThe language, its engines and the er2 kernel\n\n\nER2-ENGINE\nQuarto engine: {er2} cells with engine: er2\n\n\nER2-VSCODE\nVS Code highlighting of .er2 files\n\n\nPARI-GP-ENGINE\nThe same Quarto engine for PARI/GP code"
+  },
+  {
+    "objectID": "projects/11-er2/index.html#status",
+    "href": "projects/11-er2/index.html#status",
+    "title": "ER2, Python with mathematics built in",
+    "section": "7 Status",
+    "text": "7 Status\nVersion 0.11.0, early development, on PyPI since 2026-12-08. The language specification says what is stable before 1.0, and the comparison with Python, SymPy, SageMath and PARI/GP says where ER2 stops."
+  },
+  {
+    "objectID": "projects/11-er2/index.html#license",
+    "href": "projects/11-er2/index.html#license",
+    "title": "ER2, Python with mathematics built in",
+    "section": "8 License",
+    "text": "8 License\nER2 is distributed under the MIT License. If you use it in your work, please cite it (CITATION.cff) and the systems it builds on, PARI/GP and SymPy."
+  },
+  {
+    "objectID": "projects/11-er2/index.html#links",
+    "href": "projects/11-er2/index.html#links",
+    "title": "ER2, Python with mathematics built in",
+    "section": "9 Links",
+    "text": "9 Links\n\nGitHub - ER2\nPyPI - er2\nDocumentation\nPARI/GP home page"
   }
 ]

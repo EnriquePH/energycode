@@ -1,0 +1,172 @@
+---
+title: ER2, Python with mathematics built in
+description: Symbolic syntax, exact arithmetic and number theory by PARI/GP, in a superset of Python
+author: 'Enrique Pérez Herrero'
+date: '2026-12-12'
+image: 'er2-logo.png'
+image-alt: "ER2 logo: the letters E and R beside a tile reading caret two"
+categories:
+  - Mathematics
+  - Python
+  - PARI/GP
+editor: source
+lang: en
+draft: false
+engine: markdown
+---
+
+[![PyPI](https://img.shields.io/pypi/v/er2?label=PyPI)](https://pypi.org/project/er2/)
+[![CI](https://github.com/oeistools/ER2/actions/workflows/ci.yml/badge.svg)](https://github.com/oeistools/ER2/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/pypi/pyversions/er2)](https://pypi.org/project/er2/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/oeistools/ER2/blob/main/LICENSE)
+
+![](er2-logo.png){fig-alt="ER2 logo" width="260" fig-align="left"}
+
+## Introduction
+
+**ER2** is Python with mathematics built in: `x^2` is a power, `1/3` is
+exactly one third, and `sym x` declares a symbol, with no imports and no
+`Rational(1, 3)`. Number theory and most of the symbolic algebra run on
+[PARI/GP](https://pari.math.u-bordeaux.fr/), one of the fastest systems for
+the job; [SymPy](https://www.sympy.org/) covers the rest of calculus.
+
+<https://github.com/oeistools/ER2>
+
+The name comes from the Hungarian mathematician **Paul Erdős**: in Spanish,
+"Erdős" sounds like "ER-dos", ER two.
+
+---
+
+## Features
+
+- **Mathematics as mathematics.** Powers with `^`, exact rationals by
+  default, symbols declared with `sym`.
+- **Two engines, one language.** Each call goes to the fastest engine that
+  can answer it, and they all give the same answer. PARI keeps polynomials,
+  rational functions and `sin`, `cos`, `exp`… of linear arguments in
+  canonical form, so `sin(x)^2 + cos(x)^2` is `1` as soon as it is written.
+- **No SymPy needed** (since 0.10). `pip install er2` brings PARI alone, and
+  `solve`, `integrate`, `limit`, `series` and `simplify` of rational
+  functions already work.
+- **Still Python.** All Python syntax works, `.py` modules and libraries
+  (NumPy, pandas, Matplotlib…) import as usual and are never modified; only
+  `.er2` sources are translated.
+- **Notebooks and Quarto.** A Jupyter kernel, a `%load_ext er2` magic for
+  any Python kernel, and LaTeX output for every expression.
+
+---
+
+## Installation
+
+```bash
+pip install er2                 # or: uv tool install er2
+pip install "er2[sympy]"        # SymPy: simplify, general integrals, pi, log…
+pip install "er2[flint]"        # FLINT: faster factor, gcd, det, rank, charpoly
+pip install "er2[jupyter]"      # the Jupyter kernel
+pip install "er2[oeis]"         # access to the OEIS
+```
+
+Requirements:
+
+- **Python ≥ 3.13.** PARI 2.19 comes inside the cypari2 wheel, so there is
+  nothing else to install.
+- **Linux and macOS** (Apple Silicon and Intel), both tested in CI. Windows
+  is not supported yet, because cypari2 has no Windows build; WSL works.
+
+---
+
+## A taste
+
+Save this as `hello.er2` and run `er2 hello.er2`:
+
+```python
+print("Hello from ER2")
+print(2^10, 1/3 + 1/6)      # ^ is power; division is exact
+sym x
+print(expand((x + 1)^3))    # symbolic algebra
+print(isprime(2^127 - 1))   # number theory, by PARI
+```
+
+```
+Hello from ER2
+1024 1/2
+x^3 + 3*x^2 + 3*x + 1
+True
+```
+
+Calculus without SymPy installed:
+
+```python
+sym x
+
+integrate(1/(x^2 + 2*x + 5), x)     # atan(x/2 + 1/2)/2
+solve(x^2 - 2*x - 1, x)             # [1 - sqrt(2), 1 + sqrt(2)]
+series(exp(x)/(1 - x), x, 0, 4)     # 1 + 2*x + 5*x^2/2 + 8*x^3/3 + O(x^4)
+sin(x)^2 + cos(x)^2                 # 1
+phi(range(1, 11))                   # [1, 1, 2, 2, 4, 2, 6, 4, 6, 4]
+```
+
+And the exponents of the Mersenne primes below 130, in a Quarto document
+with `jupyter: er2`:
+
+````markdown
+```{python}
+[p for p in range(2, 130) if isprime(2^p - 1)]
+```
+````
+
+```
+[2, 3, 5, 7, 13, 17, 19, 31, 61, 89, 107, 127]
+```
+
+---
+
+## Differences from Python
+
+Inside `.er2` files there are only a few deliberate differences:
+
+| Construct  | Python       | ER2                       |
+|------------|--------------|---------------------------|
+| `a ^ b`    | XOR          | power                     |
+| `a ^^ b`   | syntax error | XOR                       |
+| `1/3`      | `0.333…`     | exact rational `1/3`      |
+| `sym x, y` | syntax error | declares symbols `x`, `y` |
+
+`er2 --show-python file.er2` shows the Python that ER2 generates, and
+`er2 --trace-backend file.er2` shows which engine computed each call.
+
+---
+
+## Ecosystem
+
+| Repository | What it is |
+| --- | --- |
+| [ER2](https://github.com/oeistools/ER2) | The language, its engines and the `er2` kernel |
+| [ER2-ENGINE](https://github.com/oeistools/ER2-ENGINE) | Quarto engine: `{er2}` cells with `engine: er2` |
+| [ER2-VSCODE](https://github.com/oeistools/ER2-VSCODE) | VS Code highlighting of `.er2` files |
+| [PARI-GP-ENGINE](../06-pari-gp-engine/index.qmd) | The same Quarto engine for PARI/GP code |
+
+---
+
+## Status
+
+Version 0.11.0, early development, on PyPI since 2026-12-08. The
+[language specification](https://github.com/oeistools/ER2/blob/main/docs/LANGUAGE.md)
+says what is stable before 1.0, and the
+[comparison](https://github.com/oeistools/ER2/blob/main/docs/COMPARISON.md)
+with Python, SymPy, SageMath and PARI/GP says where ER2 stops.
+
+## License
+
+ER2 is distributed under the
+[MIT License](https://github.com/oeistools/ER2/blob/main/LICENSE). If you use
+it in your work, please cite it
+([CITATION.cff](https://github.com/oeistools/ER2/blob/main/CITATION.cff)) and
+the systems it builds on, PARI/GP and SymPy.
+
+## Links
+
+- [GitHub - ER2](https://github.com/oeistools/ER2)
+- [PyPI - er2](https://pypi.org/project/er2/)
+- [Documentation](https://oeistools.github.io/ER2/)
+- [PARI/GP home page](https://pari.math.u-bordeaux.fr/)

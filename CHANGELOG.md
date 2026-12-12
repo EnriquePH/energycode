@@ -6,6 +6,11 @@ has no version numbers: each entry is what changed on the site.
 
 ## [Unreleased]
 
+### Added
+
+- ER2 project page: Python with mathematics built in, with installation,
+  examples and the ER2 ecosystem.
+
 ### Changed
 
 - it8612-hwmon page: `dkms-install` builds a scratch copy first, and CI

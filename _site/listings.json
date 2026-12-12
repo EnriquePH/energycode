@@ -2,6 +2,7 @@
   {
     "listing": "/projects.html",
     "items": [
+      "/projects/11-er2/index.html",
       "/projects/01-oeis-tools-py/index.html",
       "/projects/10-it8612-hwmon/index.html",
       "/projects/09-mac-address/index.html",
