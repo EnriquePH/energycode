@@ -13,6 +13,8 @@ has no version numbers: each entry is what changed on the site.
 
 ### Added
 
+- Project page for rpari, PARI/GP from R (`projects/12-rpari`).
+
 - ER2 project page: Python with mathematics built in, with installation,
   examples and the ER2 ecosystem.
 

@@ -4,7 +4,7 @@
     "href": "projects.html",
     "title": "Projects",
     "section": "",
-    "text": "ER2, Python with mathematics built in\n\n\n\nMathematics\n\nPython\n\nPARI/GP\n\n\n\nSymbolic syntax, exact arithmetic and number theory by PARI/GP, in a superset of Python\n\n\n\nDecember 12, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nPython package oeis-tools\n\n\n\nPython\n\nPackage\n\nMathematics\n\nOEIS\n\n\n\nWork with OEIS integer sequences from Python\n\n\n\nDecember 9, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nit8612-hwmon, a Linux driver for the ITE IT8612E\n\n\n\nLinux\n\nHardware\n\nC\n\n\n\nRead fan speeds and the real CPU temperature on boards with the ITE IT8612E Super I/O\n\n\n\nNovember 21, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nR Package MAC.address on CRAN\n\n\n\nR\n\nPackage\n\nNetworking\n\n\n\nFind, validate and identify device MAC addresses from R\n\n\n\nOctober 26, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nR Package oeis.tools on CRAN\n\n\n\nR\n\nPackage\n\nMathematics\n\nOEIS\n\n\n\nWork with OEIS integer sequences from R, now on CRAN\n\n\n\nOctober 13, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nLUNAR-ORBITER-ATLAS\n\n\n\nPython\n\nDash\n\nPlotly\n\nMoon\n\n\n\nAn interactive 3D atlas of NASA’s Lunar Orbiter photographs (1966–1967)\n\n\n\nSeptember 29, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nPARI-GP-ENGINE\n\n\n\nMathematics\n\nPARI/GP\n\nQuarto\n\n\n\nA Quarto engine extension to run PARI/GP code in documents\n\n\n\nSeptember 23, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nPackage OEIS-Mathematica\n\n\n\nMathematics\n\nWolfram Language\n\nPackage\n\n\n\nA Wolfram Language package for using OEIS data in Mathematica\n\n\n\nJuly 24, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nExplocal\n\n\n\nC++\n\nPython\n\nQuarto\n\nExplosivos\n\n\n\nCálculo de las características teóricas de mezclas explosivas (UNE 31-002)\n\n\n\nJuly 11, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nVolcanic Eruptions in the Holocene Period\n\n\n\nR\n\nKaggle\n\nEDA\n\n\n\nKaggle data exploration notebook\n\n\n\nAugust 3, 2023\n\n\n\n\n\n\n\n\n\n\n\n\n\nStock Market Confidence Indexes\n\n\n\nR\n\nPackage\n\nStock market\n\n\n\nR Package marketconf\n\n\n\nAugust 2, 2023\n\n\n\n\n\n\nNo matching items"
+    "text": "rpari, PARI/GP from R\n\n\n\nR\n\nPackage\n\nMathematics\n\nPARI/GP\n\n\n\nFactor big integers, prove primality and work with number fields and elliptic curves from R, with PARI/GP\n\n\n\nDecember 13, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nER2, Python with mathematics built in\n\n\n\nMathematics\n\nPython\n\nPARI/GP\n\n\n\nSymbolic syntax, exact arithmetic and number theory by PARI/GP, in a superset of Python\n\n\n\nDecember 12, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nPython package oeis-tools\n\n\n\nPython\n\nPackage\n\nMathematics\n\nOEIS\n\n\n\nWork with OEIS integer sequences from Python\n\n\n\nDecember 9, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nit8612-hwmon, a Linux driver for the ITE IT8612E\n\n\n\nLinux\n\nHardware\n\nC\n\n\n\nRead fan speeds and the real CPU temperature on boards with the ITE IT8612E Super I/O\n\n\n\nNovember 21, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nR Package MAC.address on CRAN\n\n\n\nR\n\nPackage\n\nNetworking\n\n\n\nFind, validate and identify device MAC addresses from R\n\n\n\nOctober 26, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nR Package oeis.tools on CRAN\n\n\n\nR\n\nPackage\n\nMathematics\n\nOEIS\n\n\n\nWork with OEIS integer sequences from R, now on CRAN\n\n\n\nOctober 13, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nLUNAR-ORBITER-ATLAS\n\n\n\nPython\n\nDash\n\nPlotly\n\nMoon\n\n\n\nAn interactive 3D atlas of NASA’s Lunar Orbiter photographs (1966–1967)\n\n\n\nSeptember 29, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nPARI-GP-ENGINE\n\n\n\nMathematics\n\nPARI/GP\n\nQuarto\n\n\n\nA Quarto engine extension to run PARI/GP code in documents\n\n\n\nSeptember 23, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nPackage OEIS-Mathematica\n\n\n\nMathematics\n\nWolfram Language\n\nPackage\n\n\n\nA Wolfram Language package for using OEIS data in Mathematica\n\n\n\nJuly 24, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nExplocal\n\n\n\nC++\n\nPython\n\nQuarto\n\nExplosivos\n\n\n\nCálculo de las características teóricas de mezclas explosivas (UNE 31-002)\n\n\n\nJuly 11, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nVolcanic Eruptions in the Holocene Period\n\n\n\nR\n\nKaggle\n\nEDA\n\n\n\nKaggle data exploration notebook\n\n\n\nAugust 3, 2023\n\n\n\n\n\n\n\n\n\n\n\n\n\nStock Market Confidence Indexes\n\n\n\nR\n\nPackage\n\nStock market\n\n\n\nR Package marketconf\n\n\n\nAugust 2, 2023\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "posts/02082023-numpy-latex/index.html",
@@ -985,5 +985,61 @@
     "title": "ER2, Python with mathematics built in",
     "section": "9 Links",
     "text": "9 Links\n\nGitHub - ER2\nPyPI - er2\nDocumentation\nPARI/GP home page"
+  },
+  {
+    "objectID": "projects/12-rpari/index.html#introduction",
+    "href": "projects/12-rpari/index.html#introduction",
+    "title": "rpari, PARI/GP from R",
+    "section": "1 Introduction",
+    "text": "1 Introduction\nrpari brings PARI/GP, the computer algebra system for number theory, to R. Factor 100-digit integers, prove primality, work with polynomials, Mod values, number fields, elliptic curves and modular forms, and get the results back as R integers, gmp big numbers, vectors and matrices.\nIt follows the design of cypari2, the PARI interface of SageMath: results are references to PARI values, arithmetic on them happens in PARI, and nothing is converted (or rounded) until you ask.\nhttps://github.com/oeistools/RPari"
+  },
+  {
+    "objectID": "projects/12-rpari/index.html#why-rpari",
+    "href": "projects/12-rpari/index.html#why-rpari",
+    "title": "rpari, PARI/GP from R",
+    "section": "2 Why rpari",
+    "text": "2 Why rpari\n\nThe whole of GP from R. All of the ~1,200 GP functions are one P$ away, and the common number theory ones have pari_* wrappers.\nExact by default. Integers of any size, fractions, polynomials and algebraic numbers stay in gp; as_r() returns gmp::bigz and gmp::bigq when R’s doubles would lose digits.\nSafe. gp runs as a separate process: a GP error is an R condition, a runaway computation is interrupted by a timeout, and nothing PARI does can crash R.\nNothing to compile. It needs only the gp program, from your system’s package manager."
+  },
+  {
+    "objectID": "projects/12-rpari/index.html#installation",
+    "href": "projects/12-rpari/index.html#installation",
+    "title": "rpari, PARI/GP from R",
+    "section": "3 Installation",
+    "text": "3 Installation\nInstall PARI/GP 2.15 or later:\n\n\n\nSystem\nCommand\n\n\n\n\nDebian, Ubuntu\nsudo apt install pari-gp\n\n\nFedora\nsudo dnf install pari-gp\n\n\nmacOS\nbrew install pari\n\n\nWindows\ninstaller from the PARI/GP download page\n\n\n\nThen install rpari from GitHub:\n# install.packages(\"pak\")\npak::pak(\"oeistools/RPari\")\nlibrary(rpari)"
+  },
+  {
+    "objectID": "projects/12-rpari/index.html#examples",
+    "href": "projects/12-rpari/index.html#examples",
+    "title": "rpari, PARI/GP from R",
+    "section": "4 Examples",
+    "text": "4 Examples\n\n4.1 Number theory\npari_factor(\"2^128 + 1\")      # GP code: exact beyond R's doubles\n#&gt; [59649589127497217, 1; 5704689200685129054721, 1]\npari_isprime(\"2^127 - 1\")     # proven, not probable\n#&gt; [1] TRUE\npari_polcyclo(30)\n#&gt; x^8 + x^7 - x^5 - x^4 - x^3 + x + 1\n\n\n4.2 Any GP function\nP$name(...) calls any GP function, like pari.name(...) in cypari2:\nP$quadclassunit(-1000003)           # class group of Q(sqrt(-1000003))\n#&gt; [105, [105], [Qfb(71, 23, 3523)], 1]\nE &lt;- P$ellinit(c(0, 0, 1, -1, 0))   # the elliptic curve 37a\nP$ellanalyticrank(E)                # its rank and L'(E, 1)\n#&gt; [1, 0.30599977383405230182048368332167647445]\n\n\n4.3 Back to R\ngp() keeps the result in gp, and as_r() picks the closest R type:\nx &lt;- gp(\"2^200 + 1\")\nx %% 1009\n#&gt; 663\nas_r(gp(\"fibonacci(120)\"))     # gmp::bigz\n#&gt; Big Integer ('bigz') :\n#&gt; [1] 5358359254990966640871840\nas_r(gp(\"bernfrac(20)\"))       # gmp::bigq\n#&gt; Big Rational ('bigq') :\n#&gt; [1] -174611/330\n\n\n4.4 Your own GP functions\ngp_run(\"rad(n) = factorback(factor(n)[, 1])\")\nas_r(gp(\"vector(15, n, rad(n))\"))\n#&gt;  [1]  1  2  3  2  5  6  7  2  3 10 11  6 13 14 15\n\n\n4.5 Errors and timeouts\ntryCatch(gp(\"1/0\"), rpari_error = conditionMessage)\n#&gt; [1] \"PARI/GP error: _/_: impossible inverse in gdiv: 0.\"\ns &lt;- gp_session(timeout = 1)\ntryCatch(gp_run(\"while(1, )\", s), error = conditionMessage)\n#&gt; [1] \"PARI/GP: no answer after 1 s; the command was interrupted\"\ngp(\"6 * 7\", s)                # the session is still alive\n#&gt; 42"
+  },
+  {
+    "objectID": "projects/12-rpari/index.html#how-it-works",
+    "href": "projects/12-rpari/index.html#how-it-works",
+    "title": "rpari, PARI/GP from R",
+    "section": "5 How it works",
+    "text": "5 How it works\nrpari starts gp with processx and keeps it running. Each result is stored in a gp variable and wrapped in an R pari object; when R’s garbage collector drops the object, the variable is freed. Values come back to R as one line of JSON written by a small GP script.\nComputations run at the full speed of PARI’s C library; each call adds a round trip of under a millisecond, so one call that builds a vector in gp beats a thousand small ones."
+  },
+  {
+    "objectID": "projects/12-rpari/index.html#status",
+    "href": "projects/12-rpari/index.html#status",
+    "title": "rpari, PARI/GP from R",
+    "section": "6 Status",
+    "text": "6 Status\nVersion 0.1.0, released on GitHub. The documentation has a getting started guide, articles on conversion, sessions and performance, a guide for cypari2 users and the function reference."
+  },
+  {
+    "objectID": "projects/12-rpari/index.html#license",
+    "href": "projects/12-rpari/index.html#license",
+    "title": "rpari, PARI/GP from R",
+    "section": "7 License",
+    "text": "7 License\nrpari is distributed under the GPL-2.0-or-later license, like PARI/GP."
+  },
+  {
+    "objectID": "projects/12-rpari/index.html#links",
+    "href": "projects/12-rpari/index.html#links",
+    "title": "rpari, PARI/GP from R",
+    "section": "8 Links",
+    "text": "8 Links\n\nGitHub - RPari\nDocumentation\nPARI/GP home page\noeis.tools for R\nER2, Python with mathematics built in"
   }
 ]

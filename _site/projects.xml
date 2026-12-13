@@ -10,7 +10,323 @@
 <atom:link href="https://www.energycode.org/projects.xml" rel="self" type="application/rss+xml"/>
 <description>Personal blog focused on Data Science, Applied Mathematics, Engineering, and Programming with R and Python</description>
 <generator>quarto-1.9.38</generator>
-<lastBuildDate>Fri, 11 Dec 2026 23:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sat, 12 Dec 2026 23:00:00 GMT</lastBuildDate>
+<item>
+  <title>rpari, PARI/GP from R</title>
+  <dc:creator>Enrique Pérez Herrero</dc:creator>
+  <link>https://www.energycode.org/projects/12-rpari/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p><a href="https://github.com/oeistools/RPari/actions/workflows/R-CMD-check.yaml"><img src="https://github.com/oeistools/RPari/actions/workflows/R-CMD-check.yaml/badge.svg" class="img-fluid" alt="R-CMD-check"></a> <a href="https://www.r-project.org/"><img src="https://img.shields.io/badge/R-%E2%89%A5%204.1.0-276dc3" class="img-fluid" alt="R ≥ 4.1.0"></a> <a href="https://github.com/oeistools/RPari/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-GPL--2.0--or--later-blue" class="img-fluid" alt="License: GPL v2+"></a></p>
+<div class="quarto-figure quarto-figure-left">
+<figure class="figure">
+<p><img src="https://www.energycode.org/projects/12-rpari/rpari-logo.png" class="img-fluid quarto-figure quarto-figure-left figure-img" alt="rpari logo" width="200"></p>
+</figure>
+</div>
+<section id="introduction" class="level2" data-number="1">
+<h2 data-number="1" data-anchor-id="introduction"><span class="header-section-number">1</span> Introduction</h2>
+<p><strong>rpari</strong> brings <a href="https://pari.math.u-bordeaux.fr/">PARI/GP</a>, the computer algebra system for number theory, to R. Factor 100-digit integers, prove primality, work with polynomials, <code>Mod</code> values, number fields, elliptic curves and modular forms, and get the results back as R integers, <code>gmp</code> big numbers, vectors and matrices.</p>
+<p>It follows the design of <a href="https://github.com/sagemath/cypari2">cypari2</a>, the PARI interface of SageMath: results are <strong>references to PARI values</strong>, arithmetic on them happens in PARI, and nothing is converted (or rounded) until you ask.</p>
+<p><a href="https://github.com/oeistools/RPari" class="uri">https://github.com/oeistools/RPari</a></p>
+<hr>
+</section>
+<section id="why-rpari" class="level2" data-number="2">
+<h2 data-number="2" data-anchor-id="why-rpari"><span class="header-section-number">2</span> Why rpari</h2>
+<ul>
+<li><strong>The whole of GP from R.</strong> All of the ~1,200 GP functions are one <code>P$</code> away, and the common number theory ones have <code>pari_*</code> wrappers.</li>
+<li><strong>Exact by default.</strong> Integers of any size, fractions, polynomials and algebraic numbers stay in gp; <code>as_r()</code> returns <code>gmp::bigz</code> and <code>gmp::bigq</code> when R’s doubles would lose digits.</li>
+<li><strong>Safe.</strong> gp runs as a separate process: a GP error is an R condition, a runaway computation is interrupted by a timeout, and nothing PARI does can crash R.</li>
+<li><strong>Nothing to compile.</strong> It needs only the <code>gp</code> program, from your system’s package manager.</li>
+</ul>
+<hr>
+</section>
+<section id="installation" class="level2" data-number="3">
+<h2 data-number="3" data-anchor-id="installation"><span class="header-section-number">3</span> Installation</h2>
+<p>Install PARI/GP 2.15 or later:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>System</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Debian, Ubuntu</td>
+<td><code>sudo apt install pari-gp</code></td>
+</tr>
+<tr class="even">
+<td>Fedora</td>
+<td><code>sudo dnf install pari-gp</code></td>
+</tr>
+<tr class="odd">
+<td>macOS</td>
+<td><code>brew install pari</code></td>
+</tr>
+<tr class="even">
+<td>Windows</td>
+<td>installer from the <a href="https://pari.math.u-bordeaux.fr/download.html">PARI/GP download page</a></td>
+</tr>
+</tbody>
+</table>
+<p>Then install rpari from GitHub:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># install.packages("pak")</span></span>
+<span id="cb1-2">pak<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">pak</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"oeistools/RPari"</span>)</span>
+<span id="cb1-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(rpari)</span></code></pre></div></div>
+<hr>
+</section>
+<section id="examples" class="level2" data-number="4">
+<h2 data-number="4" data-anchor-id="examples"><span class="header-section-number">4</span> Examples</h2>
+<section id="number-theory" class="level3" data-number="4.1">
+<h3 data-number="4.1" data-anchor-id="number-theory"><span class="header-section-number">4.1</span> Number theory</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">pari_factor</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"2^128 + 1"</span>)      <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># GP code: exact beyond R's doubles</span></span>
+<span id="cb2-2"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; [59649589127497217, 1; 5704689200685129054721, 1]</span></span>
+<span id="cb2-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">pari_isprime</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"2^127 - 1"</span>)     <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># proven, not probable</span></span>
+<span id="cb2-4"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; [1] TRUE</span></span>
+<span id="cb2-5"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">pari_polcyclo</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">30</span>)</span>
+<span id="cb2-6"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; x^8 + x^7 - x^5 - x^4 - x^3 + x + 1</span></span></code></pre></div></div>
+</section>
+<section id="any-gp-function" class="level3" data-number="4.2">
+<h3 data-number="4.2" data-anchor-id="any-gp-function"><span class="header-section-number">4.2</span> Any GP function</h3>
+<p><code>P$name(...)</code> calls any GP function, like <code>pari.name(...)</code> in cypari2:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1">P<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">quadclassunit</span>(<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1000003</span>)           <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># class group of Q(sqrt(-1000003))</span></span>
+<span id="cb3-2"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; [105, [105], [Qfb(71, 23, 3523)], 1]</span></span>
+<span id="cb3-3">E <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> P<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ellinit</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>))   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># the elliptic curve 37a</span></span>
+<span id="cb3-4">P<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ellanalyticrank</span>(E)                <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># its rank and L'(E, 1)</span></span>
+<span id="cb3-5"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; [1, 0.30599977383405230182048368332167647445]</span></span></code></pre></div></div>
+</section>
+<section id="back-to-r" class="level3" data-number="4.3">
+<h3 data-number="4.3" data-anchor-id="back-to-r"><span class="header-section-number">4.3</span> Back to R</h3>
+<p><code>gp()</code> keeps the result in gp, and <code>as_r()</code> picks the closest R type:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1">x <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">gp</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"2^200 + 1"</span>)</span>
+<span id="cb4-2">x <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">%%</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1009</span></span>
+<span id="cb4-3"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; 663</span></span>
+<span id="cb4-4"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">as_r</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">gp</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"fibonacci(120)"</span>))     <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># gmp::bigz</span></span>
+<span id="cb4-5"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; Big Integer ('bigz') :</span></span>
+<span id="cb4-6"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; [1] 5358359254990966640871840</span></span>
+<span id="cb4-7"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">as_r</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">gp</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"bernfrac(20)"</span>))       <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># gmp::bigq</span></span>
+<span id="cb4-8"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; Big Rational ('bigq') :</span></span>
+<span id="cb4-9"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; [1] -174611/330</span></span></code></pre></div></div>
+</section>
+<section id="your-own-gp-functions" class="level3" data-number="4.4">
+<h3 data-number="4.4" data-anchor-id="your-own-gp-functions"><span class="header-section-number">4.4</span> Your own GP functions</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">gp_run</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"rad(n) = factorback(factor(n)[, 1])"</span>)</span>
+<span id="cb5-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">as_r</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">gp</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"vector(15, n, rad(n))"</span>))</span>
+<span id="cb5-3"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt;  [1]  1  2  3  2  5  6  7  2  3 10 11  6 13 14 15</span></span></code></pre></div></div>
+</section>
+<section id="errors-and-timeouts" class="level3" data-number="4.5">
+<h3 data-number="4.5" data-anchor-id="errors-and-timeouts"><span class="header-section-number">4.5</span> Errors and timeouts</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">tryCatch</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">gp</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"1/0"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">rpari_error =</span> conditionMessage)</span>
+<span id="cb6-2"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; [1] "PARI/GP error: _/_: impossible inverse in gdiv: 0."</span></span>
+<span id="cb6-3">s <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">gp_session</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">timeout =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)</span>
+<span id="cb6-4"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">tryCatch</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">gp_run</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"while(1, )"</span>, s), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">error =</span> conditionMessage)</span>
+<span id="cb6-5"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; [1] "PARI/GP: no answer after 1 s; the command was interrupted"</span></span>
+<span id="cb6-6"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">gp</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"6 * 7"</span>, s)                <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># the session is still alive</span></span>
+<span id="cb6-7"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; 42</span></span></code></pre></div></div>
+<hr>
+</section>
+</section>
+<section id="how-it-works" class="level2" data-number="5">
+<h2 data-number="5" data-anchor-id="how-it-works"><span class="header-section-number">5</span> How it works</h2>
+<p>rpari starts <code>gp</code> with <a href="https://processx.r-lib.org/">processx</a> and keeps it running. Each result is stored in a gp variable and wrapped in an R <code>pari</code> object; when R’s garbage collector drops the object, the variable is freed. Values come back to R as one line of JSON written by a small GP script.</p>
+<p>Computations run at the full speed of PARI’s C library; each call adds a round trip of under a millisecond, so one call that builds a vector in gp beats a thousand small ones.</p>
+<hr>
+</section>
+<section id="status" class="level2" data-number="6">
+<h2 data-number="6" data-anchor-id="status"><span class="header-section-number">6</span> Status</h2>
+<p>Version 0.1.0, released on GitHub. The <a href="https://oeistools.github.io/RPari/">documentation</a> has a getting started guide, articles on conversion, sessions and performance, a guide for cypari2 users and the function reference.</p>
+</section>
+<section id="license" class="level2" data-number="7">
+<h2 data-number="7" data-anchor-id="license"><span class="header-section-number">7</span> License</h2>
+<p>rpari is distributed under the <a href="https://github.com/oeistools/RPari/blob/main/LICENSE">GPL-2.0-or-later</a> license, like PARI/GP.</p>
+</section>
+<section id="links" class="level2" data-number="8">
+<h2 data-number="8" data-anchor-id="links"><span class="header-section-number">8</span> Links</h2>
+<ul>
+<li><a href="https://github.com/oeistools/RPari">GitHub - RPari</a></li>
+<li><a href="https://oeistools.github.io/RPari/">Documentation</a></li>
+<li><a href="https://pari.math.u-bordeaux.fr/">PARI/GP home page</a></li>
+<li><a href="../../projects/08-oeis-tools-R/index.html">oeis.tools for R</a></li>
+<li><a href="../../projects/11-er2/index.html">ER2, Python with mathematics built in</a></li>
+</ul>
+
+
+<!-- -->
+
+</section>
+
+ ]]></description>
+  <category>R</category>
+  <category>Package</category>
+  <category>Mathematics</category>
+  <category>PARI/GP</category>
+  <guid>https://www.energycode.org/projects/12-rpari/</guid>
+  <pubDate>Sat, 12 Dec 2026 23:00:00 GMT</pubDate>
+  <media:content url="https://www.energycode.org/projects/12-rpari/rpari-logo.png" medium="image" type="image/png" height="167" width="144"/>
+</item>
 <item>
   <title>ER2, Python with mathematics built in</title>
   <dc:creator>Enrique Pérez Herrero</dc:creator>

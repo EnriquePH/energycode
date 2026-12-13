@@ -1,0 +1,175 @@
+---
+title: rpari, PARI/GP from R
+subtitle: Exact computational number theory in R, through a persistent gp session
+lang: en
+date: '2026-12-13'
+tags: [r, pari-gp, matemáticas, teoría de números]
+editor: source
+description: Factor big integers, prove primality and work with number fields and elliptic curves from R, with PARI/GP
+author: 'Enrique Pérez Herrero'
+image: 'rpari-logo.png'
+image-alt: "rpari hex logo: the letters pi and R over a network of points, with the word RPari"
+categories:
+  - R
+  - Package
+  - Mathematics
+  - PARI/GP
+draft: false
+engine: markdown
+---
+
+[![R-CMD-check](https://github.com/oeistools/RPari/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/oeistools/RPari/actions/workflows/R-CMD-check.yaml)
+[![R ≥ 4.1.0](https://img.shields.io/badge/R-%E2%89%A5%204.1.0-276dc3)](https://www.r-project.org/)
+[![License: GPL v2+](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)](https://github.com/oeistools/RPari/blob/main/LICENSE)
+
+![](rpari-logo.png){fig-alt="rpari logo" width="200" fig-align="left"}
+
+## Introduction
+
+**rpari** brings [PARI/GP](https://pari.math.u-bordeaux.fr/), the computer
+algebra system for number theory, to R. Factor 100-digit integers, prove
+primality, work with polynomials, `Mod` values, number fields, elliptic curves
+and modular forms, and get the results back as R integers, `gmp` big numbers,
+vectors and matrices.
+
+It follows the design of [cypari2](https://github.com/sagemath/cypari2), the
+PARI interface of SageMath: results are **references to PARI values**,
+arithmetic on them happens in PARI, and nothing is converted (or rounded) until
+you ask.
+
+<https://github.com/oeistools/RPari>
+
+---
+
+## Why rpari
+
+- **The whole of GP from R.** All of the ~1,200 GP functions are one `P$`
+  away, and the common number theory ones have `pari_*` wrappers.
+- **Exact by default.** Integers of any size, fractions, polynomials and
+  algebraic numbers stay in gp; `as_r()` returns `gmp::bigz` and `gmp::bigq`
+  when R's doubles would lose digits.
+- **Safe.** gp runs as a separate process: a GP error is an R condition, a
+  runaway computation is interrupted by a timeout, and nothing PARI does can
+  crash R.
+- **Nothing to compile.** It needs only the `gp` program, from your system's
+  package manager.
+
+---
+
+## Installation
+
+Install PARI/GP 2.15 or later:
+
+| System | Command |
+| --- | --- |
+| Debian, Ubuntu | `sudo apt install pari-gp` |
+| Fedora | `sudo dnf install pari-gp` |
+| macOS | `brew install pari` |
+| Windows | installer from the [PARI/GP download page](https://pari.math.u-bordeaux.fr/download.html) |
+
+Then install rpari from GitHub:
+
+```r
+# install.packages("pak")
+pak::pak("oeistools/RPari")
+library(rpari)
+```
+
+---
+
+## Examples
+
+### Number theory
+
+```r
+pari_factor("2^128 + 1")      # GP code: exact beyond R's doubles
+#> [59649589127497217, 1; 5704689200685129054721, 1]
+pari_isprime("2^127 - 1")     # proven, not probable
+#> [1] TRUE
+pari_polcyclo(30)
+#> x^8 + x^7 - x^5 - x^4 - x^3 + x + 1
+```
+
+### Any GP function
+
+`P$name(...)` calls any GP function, like `pari.name(...)` in cypari2:
+
+```r
+P$quadclassunit(-1000003)           # class group of Q(sqrt(-1000003))
+#> [105, [105], [Qfb(71, 23, 3523)], 1]
+E <- P$ellinit(c(0, 0, 1, -1, 0))   # the elliptic curve 37a
+P$ellanalyticrank(E)                # its rank and L'(E, 1)
+#> [1, 0.30599977383405230182048368332167647445]
+```
+
+### Back to R
+
+`gp()` keeps the result in gp, and `as_r()` picks the closest R type:
+
+```r
+x <- gp("2^200 + 1")
+x %% 1009
+#> 663
+as_r(gp("fibonacci(120)"))     # gmp::bigz
+#> Big Integer ('bigz') :
+#> [1] 5358359254990966640871840
+as_r(gp("bernfrac(20)"))       # gmp::bigq
+#> Big Rational ('bigq') :
+#> [1] -174611/330
+```
+
+### Your own GP functions
+
+```r
+gp_run("rad(n) = factorback(factor(n)[, 1])")
+as_r(gp("vector(15, n, rad(n))"))
+#>  [1]  1  2  3  2  5  6  7  2  3 10 11  6 13 14 15
+```
+
+### Errors and timeouts
+
+```r
+tryCatch(gp("1/0"), rpari_error = conditionMessage)
+#> [1] "PARI/GP error: _/_: impossible inverse in gdiv: 0."
+s <- gp_session(timeout = 1)
+tryCatch(gp_run("while(1, )", s), error = conditionMessage)
+#> [1] "PARI/GP: no answer after 1 s; the command was interrupted"
+gp("6 * 7", s)                # the session is still alive
+#> 42
+```
+
+---
+
+## How it works
+
+rpari starts `gp` with [processx](https://processx.r-lib.org/) and keeps it
+running. Each result is stored in a gp variable and wrapped in an R `pari`
+object; when R's garbage collector drops the object, the variable is freed.
+Values come back to R as one line of JSON written by a small GP script.
+
+Computations run at the full speed of PARI's C library; each call adds a round
+trip of under a millisecond, so one call that builds a vector in gp beats a
+thousand small ones.
+
+---
+
+## Status
+
+Version 0.1.0, released on GitHub. The
+[documentation](https://oeistools.github.io/RPari/) has a getting started
+guide, articles on conversion, sessions and performance, a guide for cypari2
+users and the function reference.
+
+## License
+
+rpari is distributed under the
+[GPL-2.0-or-later](https://github.com/oeistools/RPari/blob/main/LICENSE)
+license, like PARI/GP.
+
+## Links
+
+- [GitHub - RPari](https://github.com/oeistools/RPari)
+- [Documentation](https://oeistools.github.io/RPari/)
+- [PARI/GP home page](https://pari.math.u-bordeaux.fr/)
+- [oeis.tools for R](../08-oeis-tools-R/index.qmd)
+- [ER2, Python with mathematics built in](../11-er2/index.qmd)
