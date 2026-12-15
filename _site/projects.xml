@@ -10,7 +10,149 @@
 <atom:link href="https://www.energycode.org/projects.xml" rel="self" type="application/rss+xml"/>
 <description>Personal blog focused on Data Science, Applied Mathematics, Engineering, and Programming with R and Python</description>
 <generator>quarto-1.9.38</generator>
-<lastBuildDate>Sat, 12 Dec 2026 23:00:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 14 Dec 2026 23:00:00 GMT</lastBuildDate>
+<item>
+  <title>MathOpenTools, open-source computational mathematics</title>
+  <dc:creator>Enrique Pérez Herrero</dc:creator>
+  <link>https://www.energycode.org/projects/13-mathopentools/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<div class="quarto-figure quarto-figure-left">
+<figure class="figure">
+<p><img src="https://www.energycode.org/projects/13-mathopentools/mathopentools-logo.png" class="img-fluid quarto-figure quarto-figure-left figure-img" alt="MathOpenTools logo" width="420"></p>
+</figure>
+</div>
+<section id="introduction" class="level2" data-number="1">
+<h2 data-number="1" data-anchor-id="introduction"><span class="header-section-number">1</span> Introduction</h2>
+<p><a href="https://github.com/MathOpenTools">MathOpenTools</a> is a GitHub organization of open-source software for computational mathematics, exact arithmetic and number theory. It brings <a href="https://pari.math.u-bordeaux.fr/">PARI/GP</a> and the <a href="https://oeis.org/">OEIS</a> to the languages and tools you already use: Python, R, Mathematica, Quarto and VS Code.</p>
+<p>The organization was called <strong>oeistools</strong> until December 2026. The new name says what it has become: not only tools for the OEIS, but a family of projects for mathematical computing. Old GitHub links redirect to the new ones.</p>
+<p><a href="https://github.com/MathOpenTools" class="uri">https://github.com/MathOpenTools</a></p>
+<hr>
+</section>
+<section id="mathematical-computing" class="level2" data-number="2">
+<h2 data-number="2" data-anchor-id="mathematical-computing"><span class="header-section-number">2</span> Mathematical computing</h2>
+<p>Exact arithmetic and number theory, from Python and from R.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Project</th>
+<th>What it is</th>
+<th>Install</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="../11-er2/">ER2</a></td>
+<td>Python with mathematics built in, powered by PARI/GP</td>
+<td><code>pip install er2</code></td>
+</tr>
+<tr class="even">
+<td><a href="../12-rpari/">rpari</a></td>
+<td>R interface to PARI/GP with persistent sessions</td>
+<td><code>pak::pak("MathOpenTools/RPari")</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="oeis" class="level2" data-number="3">
+<h2 data-number="3" data-anchor-id="oeis"><span class="header-section-number">3</span> OEIS</h2>
+<p>Data, b-files and code for the On-Line Encyclopedia of Integer Sequences.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Project</th>
+<th>What it is</th>
+<th>Install</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="../01-oeis-tools-py/">oeis-tools</a></td>
+<td>OEIS from Python: metadata, b-files, plots, citations</td>
+<td><code>pip install oeis-tools</code></td>
+</tr>
+<tr class="even">
+<td><a href="../08-oeis-tools-R/">oeis.tools</a></td>
+<td>OEIS from R</td>
+<td><code>install.packages("oeis.tools")</code></td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/MathOpenTools/oeis-code">oeis-code</a></td>
+<td>OEIS sequences coded in Python</td>
+<td><code>pip install oeis-code</code></td>
+</tr>
+<tr class="even">
+<td><a href="../05-OEIS-Mathematica/">OEIS.m</a></td>
+<td>OEIS data in Mathematica</td>
+<td>paclet</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="integrations" class="level2" data-number="4">
+<h2 data-number="4" data-anchor-id="integrations"><span class="header-section-number">4</span> Integrations</h2>
+<p>Run and highlight mathematical code in documents and editors.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Project</th>
+<th>What it is</th>
+<th>Install</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://github.com/MathOpenTools/ER2-ENGINE">ER2-ENGINE</a></td>
+<td>ER2 cells in Quarto documents</td>
+<td><code>quarto add MathOpenTools/ER2-ENGINE</code></td>
+</tr>
+<tr class="even">
+<td><a href="../06-pari-gp-engine/">PARI-GP-ENGINE</a></td>
+<td>PARI/GP cells in Quarto documents</td>
+<td><code>quarto add MathOpenTools/PARI-GP-ENGINE</code></td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/MathOpenTools/ER2-VSCODE">ER2-VSCODE</a></td>
+<td>ER2 language support for VS Code</td>
+<td>from source</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="principles" class="level2" data-number="5">
+<h2 data-number="5" data-anchor-id="principles"><span class="header-section-number">5</span> Principles</h2>
+<ul>
+<li><strong>Exact results</strong>: integers and rationals stay exact, with no rounding.</li>
+<li><strong>Tested</strong>: every project runs its tests in continuous integration.</li>
+<li><strong>Documented</strong>: each project has its own guide and examples.</li>
+<li><strong>Open</strong>: MIT or GPL licences, developed in the open.</li>
+</ul>
+</section>
+<section id="contributing" class="level2" data-number="6">
+<h2 data-number="6" data-anchor-id="contributing"><span class="header-section-number">6</span> Contributing</h2>
+<p>Bug reports, ideas and pull requests are welcome. Each repository has its contributing guide, and the <a href="https://github.com/MathOpenTools/.github/blob/main/CODE_OF_CONDUCT.md">code of conduct</a> applies to all of them.</p>
+
+
+<!-- -->
+
+</section>
+
+ ]]></description>
+  <category>Mathematics</category>
+  <category>Python</category>
+  <category>R</category>
+  <category>PARI/GP</category>
+  <category>OEIS</category>
+  <guid>https://www.energycode.org/projects/13-mathopentools/</guid>
+  <pubDate>Mon, 14 Dec 2026 23:00:00 GMT</pubDate>
+  <media:content url="https://www.energycode.org/projects/13-mathopentools/mathopentools-logo.png" medium="image" type="image/png" height="74" width="144"/>
+</item>
 <item>
   <title>rpari, PARI/GP from R</title>
   <dc:creator>Enrique Pérez Herrero</dc:creator>

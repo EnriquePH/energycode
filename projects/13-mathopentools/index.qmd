@@ -1,0 +1,84 @@
+---
+title: MathOpenTools, open-source computational mathematics
+subtitle: PARI/GP and the OEIS from Python, R, Mathematica, Quarto and VS Code
+description: The GitHub organization behind ER2, rpari, oeis-tools and their Quarto and VS Code integrations
+author: 'Enrique Pérez Herrero'
+date: '2026-12-15'
+image: 'mathopentools-logo.png'
+image-alt: "MathOpenTools logo: a blue ribbon shaped like an infinity sign over the word MathOpenTools"
+categories:
+  - Mathematics
+  - Python
+  - R
+  - PARI/GP
+  - OEIS
+editor: source
+lang: en
+draft: false
+engine: markdown
+---
+
+![](mathopentools-logo.png){fig-alt="MathOpenTools logo" width="420" fig-align="left"}
+
+## Introduction
+
+[MathOpenTools](https://github.com/MathOpenTools) is a GitHub organization of
+open-source software for computational mathematics, exact arithmetic and
+number theory. It brings [PARI/GP](https://pari.math.u-bordeaux.fr/) and the
+[OEIS](https://oeis.org/) to the languages and tools you already use: Python,
+R, Mathematica, Quarto and VS Code.
+
+The organization was called **oeistools** until December 2026. The new name
+says what it has become: not only tools for the OEIS, but a family of
+projects for mathematical computing. Old GitHub links redirect to the new
+ones.
+
+<https://github.com/MathOpenTools>
+
+---
+
+## Mathematical computing
+
+Exact arithmetic and number theory, from Python and from R.
+
+| Project | What it is | Install |
+| --- | --- | --- |
+| [ER2](../11-er2/) | Python with mathematics built in, powered by PARI/GP | `pip install er2` |
+| [rpari](../12-rpari/) | R interface to PARI/GP with persistent sessions | `pak::pak("MathOpenTools/RPari")` |
+
+## OEIS
+
+Data, b-files and code for the On-Line Encyclopedia of Integer Sequences.
+
+| Project | What it is | Install |
+| --- | --- | --- |
+| [oeis-tools](../01-oeis-tools-py/) | OEIS from Python: metadata, b-files, plots, citations | `pip install oeis-tools` |
+| [oeis.tools](../08-oeis-tools-R/) | OEIS from R | `install.packages("oeis.tools")` |
+| [oeis-code](https://github.com/MathOpenTools/oeis-code) | OEIS sequences coded in Python | `pip install oeis-code` |
+| [OEIS.m](../05-OEIS-Mathematica/) | OEIS data in Mathematica | paclet |
+
+## Integrations
+
+Run and highlight mathematical code in documents and editors.
+
+| Project | What it is | Install |
+| --- | --- | --- |
+| [ER2-ENGINE](https://github.com/MathOpenTools/ER2-ENGINE) | ER2 cells in Quarto documents | `quarto add MathOpenTools/ER2-ENGINE` |
+| [PARI-GP-ENGINE](../06-pari-gp-engine/) | PARI/GP cells in Quarto documents | `quarto add MathOpenTools/PARI-GP-ENGINE` |
+| [ER2-VSCODE](https://github.com/MathOpenTools/ER2-VSCODE) | ER2 language support for VS Code | from source |
+
+---
+
+## Principles
+
+- **Exact results**: integers and rationals stay exact, with no rounding.
+- **Tested**: every project runs its tests in continuous integration.
+- **Documented**: each project has its own guide and examples.
+- **Open**: MIT or GPL licences, developed in the open.
+
+## Contributing
+
+Bug reports, ideas and pull requests are welcome. Each repository has its
+contributing guide, and the
+[code of conduct](https://github.com/MathOpenTools/.github/blob/main/CODE_OF_CONDUCT.md)
+applies to all of them.

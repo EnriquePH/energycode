@@ -2,6 +2,7 @@
   {
     "listing": "/projects.html",
     "items": [
+      "/projects/13-mathopentools/index.html",
       "/projects/12-rpari/index.html",
       "/projects/11-er2/index.html",
       "/projects/01-oeis-tools-py/index.html",

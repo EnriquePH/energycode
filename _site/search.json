@@ -4,7 +4,7 @@
     "href": "projects.html",
     "title": "Projects",
     "section": "",
-    "text": "rpari, PARI/GP from R\n\n\n\nR\n\nPackage\n\nMathematics\n\nPARI/GP\n\n\n\nFactor big integers, prove primality and work with number fields and elliptic curves from R, with PARI/GP\n\n\n\nDecember 13, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nER2, Python with mathematics built in\n\n\n\nMathematics\n\nPython\n\nPARI/GP\n\n\n\nSymbolic syntax, exact arithmetic and number theory by PARI/GP, in a superset of Python\n\n\n\nDecember 12, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nPython package oeis-tools\n\n\n\nPython\n\nPackage\n\nMathematics\n\nOEIS\n\n\n\nWork with OEIS integer sequences from Python\n\n\n\nDecember 9, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nit8612-hwmon, a Linux driver for the ITE IT8612E\n\n\n\nLinux\n\nHardware\n\nC\n\n\n\nRead fan speeds and the real CPU temperature on boards with the ITE IT8612E Super I/O\n\n\n\nNovember 21, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nR Package MAC.address on CRAN\n\n\n\nR\n\nPackage\n\nNetworking\n\n\n\nFind, validate and identify device MAC addresses from R\n\n\n\nOctober 26, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nR Package oeis.tools on CRAN\n\n\n\nR\n\nPackage\n\nMathematics\n\nOEIS\n\n\n\nWork with OEIS integer sequences from R, now on CRAN\n\n\n\nOctober 13, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nLUNAR-ORBITER-ATLAS\n\n\n\nPython\n\nDash\n\nPlotly\n\nMoon\n\n\n\nAn interactive 3D atlas of NASA’s Lunar Orbiter photographs (1966–1967)\n\n\n\nSeptember 29, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nPARI-GP-ENGINE\n\n\n\nMathematics\n\nPARI/GP\n\nQuarto\n\n\n\nA Quarto engine extension to run PARI/GP code in documents\n\n\n\nSeptember 23, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nPackage OEIS-Mathematica\n\n\n\nMathematics\n\nWolfram Language\n\nPackage\n\n\n\nA Wolfram Language package for using OEIS data in Mathematica\n\n\n\nJuly 24, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nExplocal\n\n\n\nC++\n\nPython\n\nQuarto\n\nExplosivos\n\n\n\nCálculo de las características teóricas de mezclas explosivas (UNE 31-002)\n\n\n\nJuly 11, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nVolcanic Eruptions in the Holocene Period\n\n\n\nR\n\nKaggle\n\nEDA\n\n\n\nKaggle data exploration notebook\n\n\n\nAugust 3, 2023\n\n\n\n\n\n\n\n\n\n\n\n\n\nStock Market Confidence Indexes\n\n\n\nR\n\nPackage\n\nStock market\n\n\n\nR Package marketconf\n\n\n\nAugust 2, 2023\n\n\n\n\n\n\nNo matching items"
+    "text": "MathOpenTools, open-source computational mathematics\n\n\n\nMathematics\n\nPython\n\nR\n\nPARI/GP\n\nOEIS\n\n\n\nThe GitHub organization behind ER2, rpari, oeis-tools and their Quarto and VS Code integrations\n\n\n\nDecember 15, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nrpari, PARI/GP from R\n\n\n\nR\n\nPackage\n\nMathematics\n\nPARI/GP\n\n\n\nFactor big integers, prove primality and work with number fields and elliptic curves from R, with PARI/GP\n\n\n\nDecember 13, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nER2, Python with mathematics built in\n\n\n\nMathematics\n\nPython\n\nPARI/GP\n\n\n\nSymbolic syntax, exact arithmetic and number theory by PARI/GP, in a superset of Python\n\n\n\nDecember 12, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nPython package oeis-tools\n\n\n\nPython\n\nPackage\n\nMathematics\n\nOEIS\n\n\n\nWork with OEIS integer sequences from Python\n\n\n\nDecember 9, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nit8612-hwmon, a Linux driver for the ITE IT8612E\n\n\n\nLinux\n\nHardware\n\nC\n\n\n\nRead fan speeds and the real CPU temperature on boards with the ITE IT8612E Super I/O\n\n\n\nNovember 21, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nR Package MAC.address on CRAN\n\n\n\nR\n\nPackage\n\nNetworking\n\n\n\nFind, validate and identify device MAC addresses from R\n\n\n\nOctober 26, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nR Package oeis.tools on CRAN\n\n\n\nR\n\nPackage\n\nMathematics\n\nOEIS\n\n\n\nWork with OEIS integer sequences from R, now on CRAN\n\n\n\nOctober 13, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nLUNAR-ORBITER-ATLAS\n\n\n\nPython\n\nDash\n\nPlotly\n\nMoon\n\n\n\nAn interactive 3D atlas of NASA’s Lunar Orbiter photographs (1966–1967)\n\n\n\nSeptember 29, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nPARI-GP-ENGINE\n\n\n\nMathematics\n\nPARI/GP\n\nQuarto\n\n\n\nA Quarto engine extension to run PARI/GP code in documents\n\n\n\nSeptember 23, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nPackage OEIS-Mathematica\n\n\n\nMathematics\n\nWolfram Language\n\nPackage\n\n\n\nA Wolfram Language package for using OEIS data in Mathematica\n\n\n\nJuly 24, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nExplocal\n\n\n\nC++\n\nPython\n\nQuarto\n\nExplosivos\n\n\n\nCálculo de las características teóricas de mezclas explosivas (UNE 31-002)\n\n\n\nJuly 11, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nVolcanic Eruptions in the Holocene Period\n\n\n\nR\n\nKaggle\n\nEDA\n\n\n\nKaggle data exploration notebook\n\n\n\nAugust 3, 2023\n\n\n\n\n\n\n\n\n\n\n\n\n\nStock Market Confidence Indexes\n\n\n\nR\n\nPackage\n\nStock market\n\n\n\nR Package marketconf\n\n\n\nAugust 2, 2023\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "posts/02082023-numpy-latex/index.html",
@@ -1041,5 +1041,47 @@
     "title": "rpari, PARI/GP from R",
     "section": "8 Links",
     "text": "8 Links\n\nGitHub - RPari\nDocumentation\nPARI/GP home page\noeis.tools for R\nER2, Python with mathematics built in"
+  },
+  {
+    "objectID": "projects/13-mathopentools/index.html#introduction",
+    "href": "projects/13-mathopentools/index.html#introduction",
+    "title": "MathOpenTools, open-source computational mathematics",
+    "section": "1 Introduction",
+    "text": "1 Introduction\nMathOpenTools is a GitHub organization of open-source software for computational mathematics, exact arithmetic and number theory. It brings PARI/GP and the OEIS to the languages and tools you already use: Python, R, Mathematica, Quarto and VS Code.\nThe organization was called oeistools until December 2026. The new name says what it has become: not only tools for the OEIS, but a family of projects for mathematical computing. Old GitHub links redirect to the new ones.\nhttps://github.com/MathOpenTools"
+  },
+  {
+    "objectID": "projects/13-mathopentools/index.html#mathematical-computing",
+    "href": "projects/13-mathopentools/index.html#mathematical-computing",
+    "title": "MathOpenTools, open-source computational mathematics",
+    "section": "2 Mathematical computing",
+    "text": "2 Mathematical computing\nExact arithmetic and number theory, from Python and from R.\n\n\n\nProject\nWhat it is\nInstall\n\n\n\n\nER2\nPython with mathematics built in, powered by PARI/GP\npip install er2\n\n\nrpari\nR interface to PARI/GP with persistent sessions\npak::pak(\"MathOpenTools/RPari\")"
+  },
+  {
+    "objectID": "projects/13-mathopentools/index.html#oeis",
+    "href": "projects/13-mathopentools/index.html#oeis",
+    "title": "MathOpenTools, open-source computational mathematics",
+    "section": "3 OEIS",
+    "text": "3 OEIS\nData, b-files and code for the On-Line Encyclopedia of Integer Sequences.\n\n\n\nProject\nWhat it is\nInstall\n\n\n\n\noeis-tools\nOEIS from Python: metadata, b-files, plots, citations\npip install oeis-tools\n\n\noeis.tools\nOEIS from R\ninstall.packages(\"oeis.tools\")\n\n\noeis-code\nOEIS sequences coded in Python\npip install oeis-code\n\n\nOEIS.m\nOEIS data in Mathematica\npaclet"
+  },
+  {
+    "objectID": "projects/13-mathopentools/index.html#integrations",
+    "href": "projects/13-mathopentools/index.html#integrations",
+    "title": "MathOpenTools, open-source computational mathematics",
+    "section": "4 Integrations",
+    "text": "4 Integrations\nRun and highlight mathematical code in documents and editors.\n\n\n\nProject\nWhat it is\nInstall\n\n\n\n\nER2-ENGINE\nER2 cells in Quarto documents\nquarto add MathOpenTools/ER2-ENGINE\n\n\nPARI-GP-ENGINE\nPARI/GP cells in Quarto documents\nquarto add MathOpenTools/PARI-GP-ENGINE\n\n\nER2-VSCODE\nER2 language support for VS Code\nfrom source"
+  },
+  {
+    "objectID": "projects/13-mathopentools/index.html#principles",
+    "href": "projects/13-mathopentools/index.html#principles",
+    "title": "MathOpenTools, open-source computational mathematics",
+    "section": "5 Principles",
+    "text": "5 Principles\n\nExact results: integers and rationals stay exact, with no rounding.\nTested: every project runs its tests in continuous integration.\nDocumented: each project has its own guide and examples.\nOpen: MIT or GPL licences, developed in the open."
+  },
+  {
+    "objectID": "projects/13-mathopentools/index.html#contributing",
+    "href": "projects/13-mathopentools/index.html#contributing",
+    "title": "MathOpenTools, open-source computational mathematics",
+    "section": "6 Contributing",
+    "text": "6 Contributing\nBug reports, ideas and pull requests are welcome. Each repository has its contributing guide, and the code of conduct applies to all of them."
   }
 ]

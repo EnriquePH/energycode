@@ -16,6 +16,8 @@ has no version numbers: each entry is what changed on the site.
 
 ### Added
 
+- MathOpenTools project page (`projects/13-mathopentools/`): the
+  organization, its three families of projects and how to install them.
 - Project page for rpari, PARI/GP from R (`projects/12-rpari`).
 
 - ER2 project page: Python with mathematics built in, with installation,
