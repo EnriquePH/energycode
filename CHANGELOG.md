@@ -8,6 +8,9 @@ has no version numbers: each entry is what changed on the site.
 
 ### Changed
 
+- Project pages: links, install commands and badges point to the
+  MathOpenTools organization (was oeistools) and its documentation sites
+  on `mathopentools.github.io`.
 - OEIS-Mathematica page: links to its new home in the oeistools
   organization.
 

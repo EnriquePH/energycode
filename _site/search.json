@@ -200,7 +200,7 @@
     "href": "projects/06-pari-gp-engine/index.html#introduction",
     "title": "PARI-GP-ENGINE",
     "section": "1 Introduction",
-    "text": "1 Introduction\nPARI/GP is a computer algebra system designed for fast computations in number theory: factorizations, algebraic number theory, elliptic curves, modular forms and more. PARI-GP-ENGINE brings it to Quarto, so PARI/GP code can live in a Quarto document, run when the document is rendered, and show its results with proper syntax highlighting:\nhttps://github.com/oeistools/PARI-GP-ENGINE\nThe repository provides two parts that fit together but can be used apart:\n\n\n\nPart\nWhat it is\n\n\n\n\nEngine\nA Quarto engine extension that executes {gp} cells with the gp interpreter and puts the results in the rendered document.\n\n\nHighlighting\nA KDE/Skylighting syntax definition covering the PARI/GP 2.17 function set, applied automatically, with nothing to configure."
+    "text": "1 Introduction\nPARI/GP is a computer algebra system designed for fast computations in number theory: factorizations, algebraic number theory, elliptic curves, modular forms and more. PARI-GP-ENGINE brings it to Quarto, so PARI/GP code can live in a Quarto document, run when the document is rendered, and show its results with proper syntax highlighting:\nhttps://github.com/MathOpenTools/PARI-GP-ENGINE\nThe repository provides two parts that fit together but can be used apart:\n\n\n\nPart\nWhat it is\n\n\n\n\nEngine\nA Quarto engine extension that executes {gp} cells with the gp interpreter and puts the results in the rendered document.\n\n\nHighlighting\nA KDE/Skylighting syntax definition covering the PARI/GP 2.17 function set, applied automatically, with nothing to configure."
   },
   {
     "objectID": "projects/06-pari-gp-engine/index.html#features",
@@ -214,7 +214,7 @@
     "href": "projects/06-pari-gp-engine/index.html#installation",
     "title": "PARI-GP-ENGINE",
     "section": "3 Installation",
-    "text": "3 Installation\nquarto add oeistools/PARI-GP-ENGINE\nRequirements:\n\nQuarto ≥ 1.9, since engine extensions do not exist in earlier versions.\nPARI/GP ≥ 2.13, with the gp executable on your PATH. CI tests 2.13.3, 2.15.5, 2.17.3 and 2.19.1, the current stable release.\nLinux, macOS and Windows, all tested in CI (Windows since 0.3.0).\n\nOr clone the repository and run the installer, which checks the prerequisites first: ./install.sh on Linux and macOS, install.cmd on Windows (it works under the default PowerShell policy, without changing it); --check (-Check on Windows) only reports."
+    "text": "3 Installation\nquarto add MathOpenTools/PARI-GP-ENGINE\nRequirements:\n\nQuarto ≥ 1.9, since engine extensions do not exist in earlier versions.\nPARI/GP ≥ 2.13, with the gp executable on your PATH. CI tests 2.13.3, 2.15.5, 2.17.3 and 2.19.1, the current stable release.\nLinux, macOS and Windows, all tested in CI (Windows since 0.3.0).\n\nOr clone the repository and run the installer, which checks the prerequisites first: ./install.sh on Linux and macOS, install.cmd on Windows (it works under the default PowerShell policy, without changing it); --check (-Check on Windows) only reports."
   },
   {
     "objectID": "projects/06-pari-gp-engine/index.html#usage",
@@ -480,14 +480,14 @@
     "href": "projects/08-oeis-tools-R/index.html#links",
     "title": "R Package oeis.tools on CRAN",
     "section": "9 Links",
-    "text": "9 Links\n\nCRAN - oeis.tools\nGitHub - oeistools/oeis-tools-R\nGitHub - oeistools/oeis-tools (Python)\nThe Python package oeis-tools\nThe On-Line Encyclopedia of Integer Sequences"
+    "text": "9 Links\n\nCRAN - oeis.tools\nGitHub - MathOpenTools/oeis-tools-R\nGitHub - MathOpenTools/oeis-tools (Python)\nThe Python package oeis-tools\nThe On-Line Encyclopedia of Integer Sequences"
   },
   {
     "objectID": "projects/05-OEIS-Mathematica/index.html#introduction",
     "href": "projects/05-OEIS-Mathematica/index.html#introduction",
     "title": "Package OEIS-Mathematica",
     "section": "1 Introduction",
-    "text": "1 Introduction\nThe Online Encyclopedia of Integer Sequences (OEIS) is one of the most valuable mathematical resources on the web. OEIS.m is a multipurpose Wolfram Language package that brings OEIS data directly into Mathematica:\nhttps://github.com/oeistools/OEIS-Mathematica\nThis is version 3.1.0 of the package, a streamlined rewrite that queries the official OEIS JSON API instead of scraping HTML pages. It works on Wolfram Language 11, 13 and 14, keeps the public functions of the earlier package, and is now distributed as an installable Wolfram Language paclet."
+    "text": "1 Introduction\nThe Online Encyclopedia of Integer Sequences (OEIS) is one of the most valuable mathematical resources on the web. OEIS.m is a multipurpose Wolfram Language package that brings OEIS data directly into Mathematica:\nhttps://github.com/MathOpenTools/OEIS-Mathematica\nThis is version 3.1.0 of the package, a streamlined rewrite that queries the official OEIS JSON API instead of scraping HTML pages. It works on Wolfram Language 11, 13 and 14, keeps the public functions of the earlier package, and is now distributed as an installable Wolfram Language paclet."
   },
   {
     "objectID": "projects/05-OEIS-Mathematica/index.html#features",
@@ -501,7 +501,7 @@
     "href": "projects/05-OEIS-Mathematica/index.html#installation",
     "title": "Package OEIS-Mathematica",
     "section": "3 Installation",
-    "text": "3 Installation\nAs a paclet (recommended, WL 12.1+):\nPacletInstall[\"https://github.com/oeistools/OEIS-Mathematica/releases/latest/download/OEIS-3.1.0.paclet\"]\nNeeds[\"OEIS`\"]\nOr, working from a local clone without installing anything:\nPacletDirectoryLoad[\"/path/to/OEIS-Mathematica\"]\nNeeds[\"OEIS`\"]\nLegacy Get, for older Wolfram Language versions or a single-file drop-in:\nGet[\"/path/to/OEIS-Mathematica/OEIS.m\"]"
+    "text": "3 Installation\nAs a paclet (recommended, WL 12.1+):\nPacletInstall[\"https://github.com/MathOpenTools/OEIS-Mathematica/releases/latest/download/OEIS-3.1.0.paclet\"]\nNeeds[\"OEIS`\"]\nOr, working from a local clone without installing anything:\nPacletDirectoryLoad[\"/path/to/OEIS-Mathematica\"]\nNeeds[\"OEIS`\"]\nLegacy Get, for older Wolfram Language versions or a single-file drop-in:\nGet[\"/path/to/OEIS-Mathematica/OEIS.m\"]"
   },
   {
     "objectID": "projects/05-OEIS-Mathematica/index.html#quick-start",
@@ -515,7 +515,7 @@
     "href": "projects/05-OEIS-Mathematica/index.html#documentation-and-tutorial",
     "title": "Package OEIS-Mathematica",
     "section": "6 Documentation and tutorial",
-    "text": "6 Documentation and tutorial\nA full walkthrough with real, verified output is available at oeistools.github.io/OEIS-Mathematica and as a Function Index. The runnable, plain-script source for that tutorial is test/OEISTutorial.wl.\nThere is also a real Wolfram Notebook version, with the same live-executed output, plus a guide page and one reference page per function:\n\nDocumentation/English/Tutorials/OEIS.nb\nDocumentation/English/Guides/OEIS.nb\nDocumentation/English/ReferencePages/Symbols/\n\nThe original package page, with its own usage examples, is on the OEIS wiki: User:Enrique Pérez Herrero/OEIS Package."
+    "text": "6 Documentation and tutorial\nA full walkthrough with real, verified output is available at mathopentools.github.io/OEIS-Mathematica and as a Function Index. The runnable, plain-script source for that tutorial is test/OEISTutorial.wl.\nThere is also a real Wolfram Notebook version, with the same live-executed output, plus a guide page and one reference page per function:\n\nDocumentation/English/Tutorials/OEIS.nb\nDocumentation/English/Guides/OEIS.nb\nDocumentation/English/ReferencePages/Symbols/\n\nThe original package page, with its own usage examples, is on the OEIS wiki: User:Enrique Pérez Herrero/OEIS Package."
   },
   {
     "objectID": "projects/05-OEIS-Mathematica/index.html#testing",
@@ -837,7 +837,7 @@
     "href": "projects/01-oeis-tools-py/index.html#introduction",
     "title": "Python package oeis-tools",
     "section": "1 Introduction",
-    "text": "1 Introduction\noeis-tools is a small Python toolkit for the On-Line Encyclopedia of Integer Sequences (OEIS): it fetches a sequence’s metadata, reads and plots its b-file, writes b-files of your own and gives a ready-made BibTeX citation. It is the Python counterpart of the R package oeis.tools, and version 0.2.1 is on PyPI.\nhttps://github.com/oeistools/oeis-tools"
+    "text": "1 Introduction\noeis-tools is a small Python toolkit for the On-Line Encyclopedia of Integer Sequences (OEIS): it fetches a sequence’s metadata, reads and plots its b-file, writes b-files of your own and gives a ready-made BibTeX citation. It is the Python counterpart of the R package oeis.tools, and version 0.2.1 is on PyPI.\nhttps://github.com/MathOpenTools/oeis-tools"
   },
   {
     "objectID": "projects/01-oeis-tools-py/index.html#installation",
@@ -928,7 +928,7 @@
     "href": "projects/11-er2/index.html#introduction",
     "title": "ER2, Python with mathematics built in",
     "section": "1 Introduction",
-    "text": "1 Introduction\nER2 is Python with mathematics built in: x^2 is a power, 1/3 is exactly one third, and sym x declares a symbol, with no imports and no Rational(1, 3). Number theory and most of the symbolic algebra run on PARI/GP, one of the fastest systems for the job; SymPy covers the rest of calculus.\nhttps://github.com/oeistools/ER2\nThe name comes from the Hungarian mathematician Paul Erdős: in Spanish, “Erdős” sounds like “ER-dos”, ER two."
+    "text": "1 Introduction\nER2 is Python with mathematics built in: x^2 is a power, 1/3 is exactly one third, and sym x declares a symbol, with no imports and no Rational(1, 3). Number theory and most of the symbolic algebra run on PARI/GP, one of the fastest systems for the job; SymPy covers the rest of calculus.\nhttps://github.com/MathOpenTools/ER2\nThe name comes from the Hungarian mathematician Paul Erdős: in Spanish, “Erdős” sounds like “ER-dos”, ER two."
   },
   {
     "objectID": "projects/11-er2/index.html#features",
@@ -991,7 +991,7 @@
     "href": "projects/12-rpari/index.html#introduction",
     "title": "rpari, PARI/GP from R",
     "section": "1 Introduction",
-    "text": "1 Introduction\nrpari brings PARI/GP, the computer algebra system for number theory, to R. Factor 100-digit integers, prove primality, work with polynomials, Mod values, number fields, elliptic curves and modular forms, and get the results back as R integers, gmp big numbers, vectors and matrices.\nIt follows the design of cypari2, the PARI interface of SageMath: results are references to PARI values, arithmetic on them happens in PARI, and nothing is converted (or rounded) until you ask.\nhttps://github.com/oeistools/RPari"
+    "text": "1 Introduction\nrpari brings PARI/GP, the computer algebra system for number theory, to R. Factor 100-digit integers, prove primality, work with polynomials, Mod values, number fields, elliptic curves and modular forms, and get the results back as R integers, gmp big numbers, vectors and matrices.\nIt follows the design of cypari2, the PARI interface of SageMath: results are references to PARI values, arithmetic on them happens in PARI, and nothing is converted (or rounded) until you ask.\nhttps://github.com/MathOpenTools/RPari"
   },
   {
     "objectID": "projects/12-rpari/index.html#why-rpari",
@@ -1005,7 +1005,7 @@
     "href": "projects/12-rpari/index.html#installation",
     "title": "rpari, PARI/GP from R",
     "section": "3 Installation",
-    "text": "3 Installation\nInstall PARI/GP 2.15 or later:\n\n\n\nSystem\nCommand\n\n\n\n\nDebian, Ubuntu\nsudo apt install pari-gp\n\n\nFedora\nsudo dnf install pari-gp\n\n\nmacOS\nbrew install pari\n\n\nWindows\ninstaller from the PARI/GP download page\n\n\n\nThen install rpari from GitHub:\n# install.packages(\"pak\")\npak::pak(\"oeistools/RPari\")\nlibrary(rpari)"
+    "text": "3 Installation\nInstall PARI/GP 2.15 or later:\n\n\n\nSystem\nCommand\n\n\n\n\nDebian, Ubuntu\nsudo apt install pari-gp\n\n\nFedora\nsudo dnf install pari-gp\n\n\nmacOS\nbrew install pari\n\n\nWindows\ninstaller from the PARI/GP download page\n\n\n\nThen install rpari from GitHub:\n# install.packages(\"pak\")\npak::pak(\"MathOpenTools/RPari\")\nlibrary(rpari)"
   },
   {
     "objectID": "projects/12-rpari/index.html#examples",

@@ -17,10 +17,10 @@ engine: markdown
 ---
 
 [![PyPI](https://img.shields.io/pypi/v/oeis-tools?label=PyPI)](https://pypi.org/project/oeis-tools/)
-[![CI](https://github.com/oeistools/oeis-tools/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/oeistools/oeis-tools/actions/workflows/tests.yml)
+[![CI](https://github.com/MathOpenTools/oeis-tools/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/MathOpenTools/oeis-tools/actions/workflows/tests.yml)
 [![Python](https://img.shields.io/pypi/pyversions/oeis-tools)](https://pypi.org/project/oeis-tools/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/oeistools/oeis-tools/blob/main/LICENSE)
-[![Documentation](https://img.shields.io/badge/docs-MkDocs-blue)](https://oeistools.github.io/oeis-tools/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/MathOpenTools/oeis-tools/blob/main/LICENSE)
+[![Documentation](https://img.shields.io/badge/docs-MkDocs-blue)](https://mathopentools.github.io/oeis-tools/)
 
 ## Introduction
 
@@ -31,7 +31,7 @@ your own and gives a ready-made BibTeX citation. It is the Python counterpart
 of the R package [`oeis.tools`](../08-oeis-tools-R/index.qmd), and version
 **0.2.1** is on PyPI.
 
-<https://github.com/oeistools/oeis-tools>
+<https://github.com/MathOpenTools/oeis-tools>
 
 ---
 
@@ -153,12 +153,12 @@ without data, or without matplotlib, raises `ValueError` or `ImportError`.
 ## License
 
 `oeis-tools` is distributed under the
-[MIT License](https://github.com/oeistools/oeis-tools/blob/main/LICENSE).
+[MIT License](https://github.com/MathOpenTools/oeis-tools/blob/main/LICENSE).
 
 ## Links
 
-- [GitHub - oeis-tools](https://github.com/oeistools/oeis-tools)
+- [GitHub - oeis-tools](https://github.com/MathOpenTools/oeis-tools)
 - [oeis-tools on PyPI](https://pypi.org/project/oeis-tools/)
-- [Documentation](https://oeistools.github.io/oeis-tools/)
+- [Documentation](https://mathopentools.github.io/oeis-tools/)
 - [The R package oeis.tools](../08-oeis-tools-R/index.qmd)
 - [The OEIS](https://oeis.org)

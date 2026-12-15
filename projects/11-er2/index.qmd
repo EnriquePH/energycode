@@ -16,9 +16,9 @@ engine: markdown
 ---
 
 [![PyPI](https://img.shields.io/pypi/v/er2?label=PyPI)](https://pypi.org/project/er2/)
-[![CI](https://github.com/oeistools/ER2/actions/workflows/ci.yml/badge.svg)](https://github.com/oeistools/ER2/actions/workflows/ci.yml)
+[![CI](https://github.com/MathOpenTools/ER2/actions/workflows/ci.yml/badge.svg)](https://github.com/MathOpenTools/ER2/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/pypi/pyversions/er2)](https://pypi.org/project/er2/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/oeistools/ER2/blob/main/LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/MathOpenTools/ER2/blob/main/LICENSE)
 
 ![](er2-logo.png){fig-alt="ER2 logo" width="260" fig-align="left"}
 
@@ -30,7 +30,7 @@ exactly one third, and `sym x` declares a symbol, with no imports and no
 [PARI/GP](https://pari.math.u-bordeaux.fr/), one of the fastest systems for
 the job; [SymPy](https://www.sympy.org/) covers the rest of calculus.
 
-<https://github.com/oeistools/ER2>
+<https://github.com/MathOpenTools/ER2>
 
 The name comes from the Hungarian mathematician **Paul Erdős**: in Spanish,
 "Erdős" sounds like "ER-dos", ER two.
@@ -141,9 +141,9 @@ Inside `.er2` files there are only a few deliberate differences:
 
 | Repository | What it is |
 | --- | --- |
-| [ER2](https://github.com/oeistools/ER2) | The language, its engines and the `er2` kernel |
-| [ER2-ENGINE](https://github.com/oeistools/ER2-ENGINE) | Quarto engine: `{er2}` cells with `engine: er2` |
-| [ER2-VSCODE](https://github.com/oeistools/ER2-VSCODE) | VS Code highlighting of `.er2` files |
+| [ER2](https://github.com/MathOpenTools/ER2) | The language, its engines and the `er2` kernel |
+| [ER2-ENGINE](https://github.com/MathOpenTools/ER2-ENGINE) | Quarto engine: `{er2}` cells with `engine: er2` |
+| [ER2-VSCODE](https://github.com/MathOpenTools/ER2-VSCODE) | VS Code highlighting of `.er2` files |
 | [PARI-GP-ENGINE](../06-pari-gp-engine/index.qmd) | The same Quarto engine for PARI/GP code |
 
 ---
@@ -151,22 +151,22 @@ Inside `.er2` files there are only a few deliberate differences:
 ## Status
 
 Version 0.11.0, early development, on PyPI since 2026-12-08. The
-[language specification](https://github.com/oeistools/ER2/blob/main/docs/LANGUAGE.md)
+[language specification](https://github.com/MathOpenTools/ER2/blob/main/docs/LANGUAGE.md)
 says what is stable before 1.0, and the
-[comparison](https://github.com/oeistools/ER2/blob/main/docs/COMPARISON.md)
+[comparison](https://github.com/MathOpenTools/ER2/blob/main/docs/COMPARISON.md)
 with Python, SymPy, SageMath and PARI/GP says where ER2 stops.
 
 ## License
 
 ER2 is distributed under the
-[MIT License](https://github.com/oeistools/ER2/blob/main/LICENSE). If you use
+[MIT License](https://github.com/MathOpenTools/ER2/blob/main/LICENSE). If you use
 it in your work, please cite it
-([CITATION.cff](https://github.com/oeistools/ER2/blob/main/CITATION.cff)) and
+([CITATION.cff](https://github.com/MathOpenTools/ER2/blob/main/CITATION.cff)) and
 the systems it builds on, PARI/GP and SymPy.
 
 ## Links
 
-- [GitHub - ER2](https://github.com/oeistools/ER2)
+- [GitHub - ER2](https://github.com/MathOpenTools/ER2)
 - [PyPI - er2](https://pypi.org/project/er2/)
-- [Documentation](https://oeistools.github.io/ER2/)
+- [Documentation](https://mathopentools.github.io/ER2/)
 - [PARI/GP home page](https://pari.math.u-bordeaux.fr/)

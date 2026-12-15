@@ -18,9 +18,9 @@ engine: markdown
 ---
 
 [![CRAN](https://www.r-pkg.org/badges/version/oeis.tools)](https://CRAN.R-project.org/package=oeis.tools)
-[![R-CMD-check](https://github.com/oeistools/oeis-tools-R/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/oeistools/oeis-tools-R/actions/workflows/R-CMD-check.yaml)
+[![R-CMD-check](https://github.com/MathOpenTools/oeis-tools-R/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/MathOpenTools/oeis-tools-R/actions/workflows/R-CMD-check.yaml)
 [![R ≥ 4.1.0](https://img.shields.io/badge/R-%E2%89%A5%204.1.0-276dc3)](https://www.r-project.org/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/oeistools/oeis-tools-R/blob/main/LICENSE.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/MathOpenTools/oeis-tools-R/blob/main/LICENSE.md)
 
 ## Introduction
 
@@ -170,7 +170,7 @@ a $\operatorname{sign}(a_n)\log_{10}|a_n|$ scale automatically.
 ## License
 
 The package is distributed under the [MIT
-License](https://github.com/oeistools/oeis-tools-R/blob/main/LICENSE.md). OEIS
+License](https://github.com/MathOpenTools/oeis-tools-R/blob/main/LICENSE.md). OEIS
 content is available under the
 [OEIS End-User License Agreement](https://oeis.org/LICENSE)
 (CC BY-SA 4.0).
@@ -178,7 +178,7 @@ content is available under the
 ## Links
 
 - [CRAN - oeis.tools](https://CRAN.R-project.org/package=oeis.tools)
-- [GitHub - oeistools/oeis-tools-R](https://github.com/oeistools/oeis-tools-R)
-- [GitHub - oeistools/oeis-tools (Python)](https://github.com/oeistools/oeis-tools)
+- [GitHub - MathOpenTools/oeis-tools-R](https://github.com/MathOpenTools/oeis-tools-R)
+- [GitHub - MathOpenTools/oeis-tools (Python)](https://github.com/MathOpenTools/oeis-tools)
 - [The Python package oeis-tools](../01-oeis-tools-py/index.qmd)
 - [The On-Line Encyclopedia of Integer Sequences](https://oeis.org)

@@ -398,7 +398,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 
-<p><a href="https://github.com/oeistools/RPari/actions/workflows/R-CMD-check.yaml"><img src="https://github.com/oeistools/RPari/actions/workflows/R-CMD-check.yaml/badge.svg" class="img-fluid" alt="R-CMD-check"></a> <a href="https://www.r-project.org/"><img src="https://img.shields.io/badge/R-%E2%89%A5%204.1.0-276dc3" class="img-fluid" alt="R ≥ 4.1.0"></a> <a href="https://github.com/oeistools/RPari/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-GPL--2.0--or--later-blue" class="img-fluid" alt="License: GPL v2+"></a></p>
+<p><a href="https://github.com/MathOpenTools/RPari/actions/workflows/R-CMD-check.yaml"><img src="https://github.com/MathOpenTools/RPari/actions/workflows/R-CMD-check.yaml/badge.svg" class="img-fluid" alt="R-CMD-check"></a> <a href="https://www.r-project.org/"><img src="https://img.shields.io/badge/R-%E2%89%A5%204.1.0-276dc3" class="img-fluid" alt="R ≥ 4.1.0"></a> <a href="https://github.com/MathOpenTools/RPari/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-GPL--2.0--or--later-blue" class="img-fluid" alt="License: GPL v2+"></a></p>
 <div class="quarto-figure quarto-figure-left">
 <figure class="figure">
 <p><img src="rpari-logo.png" class="img-fluid quarto-figure quarto-figure-left figure-img" alt="rpari logo" width="200"></p>
@@ -408,7 +408,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 data-number="1" data-anchor-id="introduction"><span class="header-section-number">1</span> Introduction</h2>
 <p><strong>rpari</strong> brings <a href="https://pari.math.u-bordeaux.fr/">PARI/GP</a>, the computer algebra system for number theory, to R. Factor 100-digit integers, prove primality, work with polynomials, <code>Mod</code> values, number fields, elliptic curves and modular forms, and get the results back as R integers, <code>gmp</code> big numbers, vectors and matrices.</p>
 <p>It follows the design of <a href="https://github.com/sagemath/cypari2">cypari2</a>, the PARI interface of SageMath: results are <strong>references to PARI values</strong>, arithmetic on them happens in PARI, and nothing is converted (or rounded) until you ask.</p>
-<p><a href="https://github.com/oeistools/RPari" class="uri">https://github.com/oeistools/RPari</a></p>
+<p><a href="https://github.com/MathOpenTools/RPari" class="uri">https://github.com/MathOpenTools/RPari</a></p>
 <hr>
 </section>
 <section id="why-rpari" class="level2" data-number="2">
@@ -452,7 +452,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <p>Then install rpari from GitHub:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("pak")</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"oeistools/RPari"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"MathOpenTools/RPari"</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rpari)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 </section>
@@ -515,17 +515,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="status" class="level2" data-number="6">
 <h2 data-number="6" data-anchor-id="status"><span class="header-section-number">6</span> Status</h2>
-<p>Version 0.1.0, released on GitHub. The <a href="https://oeistools.github.io/RPari/">documentation</a> has a getting started guide, articles on conversion, sessions and performance, a guide for cypari2 users and the function reference.</p>
+<p>Version 0.1.0, released on GitHub. The <a href="https://mathopentools.github.io/RPari/">documentation</a> has a getting started guide, articles on conversion, sessions and performance, a guide for cypari2 users and the function reference.</p>
 </section>
 <section id="license" class="level2" data-number="7">
 <h2 data-number="7" data-anchor-id="license"><span class="header-section-number">7</span> License</h2>
-<p>rpari is distributed under the <a href="https://github.com/oeistools/RPari/blob/main/LICENSE">GPL-2.0-or-later</a> license, like PARI/GP.</p>
+<p>rpari is distributed under the <a href="https://github.com/MathOpenTools/RPari/blob/main/LICENSE">GPL-2.0-or-later</a> license, like PARI/GP.</p>
 </section>
 <section id="links" class="level2" data-number="8">
 <h2 data-number="8" data-anchor-id="links"><span class="header-section-number">8</span> Links</h2>
 <ul>
-<li><a href="https://github.com/oeistools/RPari">GitHub - RPari</a></li>
-<li><a href="https://oeistools.github.io/RPari/">Documentation</a></li>
+<li><a href="https://github.com/MathOpenTools/RPari">GitHub - RPari</a></li>
+<li><a href="https://mathopentools.github.io/RPari/">Documentation</a></li>
 <li><a href="https://pari.math.u-bordeaux.fr/">PARI/GP home page</a></li>
 <li><a href="../../projects/08-oeis-tools-R/index.html">oeis.tools for R</a></li>
 <li><a href="../../projects/11-er2/index.html">ER2, Python with mathematics built in</a></li>
@@ -1064,9 +1064,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a><span class="an">engine:</span><span class="co"> markdown</span></span>
 <span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="al">![R-CMD-check](https://github.com/oeistools/RPari/actions/workflows/R-CMD-check.yaml/badge.svg)</span><span class="co">](https://github.com/oeistools/RPari/actions/workflows/R-CMD-check.yaml)</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="al">![R-CMD-check](https://github.com/MathOpenTools/RPari/actions/workflows/R-CMD-check.yaml/badge.svg)</span><span class="co">](https://github.com/MathOpenTools/RPari/actions/workflows/R-CMD-check.yaml)</span></span>
 <span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="al">![R ≥ 4.1.0](https://img.shields.io/badge/R-%E2%89%A5%204.1.0-276dc3)</span><span class="co">](https://www.r-project.org/)</span></span>
-<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="al">![License: GPL v2+](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)</span><span class="co">](https://github.com/oeistools/RPari/blob/main/LICENSE)</span></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="al">![License: GPL v2+](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)</span><span class="co">](https://github.com/MathOpenTools/RPari/blob/main/LICENSE)</span></span>
 <span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a><span class="al">![](rpari-logo.png)</span>{fig-alt="rpari logo" width="200" fig-align="left"}</span>
 <span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a></span>
@@ -1083,7 +1083,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>arithmetic on them happens in PARI, and nothing is converted (or rounded) until</span>
 <span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>you ask.</span>
 <span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a><span class="ot">&lt;https://github.com/oeistools/RPari&gt;</span></span>
+<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a><span class="ot">&lt;https://github.com/MathOpenTools/RPari&gt;</span></span>
 <span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a>---</span>
 <span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a></span>
@@ -1117,7 +1117,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-71"><a href="#cb7-71" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-72"><a href="#cb7-72" aria-hidden="true" tabindex="-1"></a><span class="in">```r</span></span>
 <span id="cb7-73"><a href="#cb7-73" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("pak")</span></span>
-<span id="cb7-74"><a href="#cb7-74" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"oeistools/RPari"</span>)</span>
+<span id="cb7-74"><a href="#cb7-74" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"MathOpenTools/RPari"</span>)</span>
 <span id="cb7-75"><a href="#cb7-75" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rpari)</span>
 <span id="cb7-76"><a href="#cb7-76" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb7-77"><a href="#cb7-77" aria-hidden="true" tabindex="-1"></a></span>
@@ -1202,20 +1202,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-156"><a href="#cb7-156" aria-hidden="true" tabindex="-1"></a><span class="fu">## Status</span></span>
 <span id="cb7-157"><a href="#cb7-157" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-158"><a href="#cb7-158" aria-hidden="true" tabindex="-1"></a>Version 0.1.0, released on GitHub. The</span>
-<span id="cb7-159"><a href="#cb7-159" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">documentation</span><span class="co">](https://oeistools.github.io/RPari/)</span> has a getting started</span>
+<span id="cb7-159"><a href="#cb7-159" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">documentation</span><span class="co">](https://mathopentools.github.io/RPari/)</span> has a getting started</span>
 <span id="cb7-160"><a href="#cb7-160" aria-hidden="true" tabindex="-1"></a>guide, articles on conversion, sessions and performance, a guide for cypari2</span>
 <span id="cb7-161"><a href="#cb7-161" aria-hidden="true" tabindex="-1"></a>users and the function reference.</span>
 <span id="cb7-162"><a href="#cb7-162" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-163"><a href="#cb7-163" aria-hidden="true" tabindex="-1"></a><span class="fu">## License</span></span>
 <span id="cb7-164"><a href="#cb7-164" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-165"><a href="#cb7-165" aria-hidden="true" tabindex="-1"></a>rpari is distributed under the</span>
-<span id="cb7-166"><a href="#cb7-166" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">GPL-2.0-or-later</span><span class="co">](https://github.com/oeistools/RPari/blob/main/LICENSE)</span></span>
+<span id="cb7-166"><a href="#cb7-166" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">GPL-2.0-or-later</span><span class="co">](https://github.com/MathOpenTools/RPari/blob/main/LICENSE)</span></span>
 <span id="cb7-167"><a href="#cb7-167" aria-hidden="true" tabindex="-1"></a>license, like PARI/GP.</span>
 <span id="cb7-168"><a href="#cb7-168" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-169"><a href="#cb7-169" aria-hidden="true" tabindex="-1"></a><span class="fu">## Links</span></span>
 <span id="cb7-170"><a href="#cb7-170" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-171"><a href="#cb7-171" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">GitHub - RPari</span><span class="co">](https://github.com/oeistools/RPari)</span></span>
-<span id="cb7-172"><a href="#cb7-172" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Documentation</span><span class="co">](https://oeistools.github.io/RPari/)</span></span>
+<span id="cb7-171"><a href="#cb7-171" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">GitHub - RPari</span><span class="co">](https://github.com/MathOpenTools/RPari)</span></span>
+<span id="cb7-172"><a href="#cb7-172" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Documentation</span><span class="co">](https://mathopentools.github.io/RPari/)</span></span>
 <span id="cb7-173"><a href="#cb7-173" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">PARI/GP home page</span><span class="co">](https://pari.math.u-bordeaux.fr/)</span></span>
 <span id="cb7-174"><a href="#cb7-174" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">oeis.tools for R</span><span class="co">](../08-oeis-tools-R/index.qmd)</span></span>
 <span id="cb7-175"><a href="#cb7-175" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">ER2, Python with mathematics built in</span><span class="co">](../11-er2/index.qmd)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>

@@ -16,10 +16,10 @@ draft: false
 engine: markdown
 ---
 
-[![Version](https://img.shields.io/github/v/release/oeistools/PARI-GP-ENGINE?label=version)](https://github.com/oeistools/PARI-GP-ENGINE/releases/latest)
-[![CI](https://github.com/oeistools/PARI-GP-ENGINE/actions/workflows/test.yml/badge.svg)](https://github.com/oeistools/PARI-GP-ENGINE/actions/workflows/test.yml)
+[![Version](https://img.shields.io/github/v/release/MathOpenTools/PARI-GP-ENGINE?label=version)](https://github.com/MathOpenTools/PARI-GP-ENGINE/releases/latest)
+[![CI](https://github.com/MathOpenTools/PARI-GP-ENGINE/actions/workflows/test.yml/badge.svg)](https://github.com/MathOpenTools/PARI-GP-ENGINE/actions/workflows/test.yml)
 [![Quarto](https://img.shields.io/badge/quarto-%E2%89%A5%201.9-2596be)](https://quarto.org)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/oeistools/PARI-GP-ENGINE/blob/main/LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/MathOpenTools/PARI-GP-ENGINE/blob/main/LICENSE)
 
 ![](pari-gp-engine-logo.png){fig-alt="PARI-GP-ENGINE logo" width="220" fig-align="left"}
 
@@ -32,7 +32,7 @@ brings it to [Quarto](https://quarto.org), so PARI/GP code can live in a
 Quarto document, run when the document is rendered, and show its results with
 proper syntax highlighting:
 
-<https://github.com/oeistools/PARI-GP-ENGINE>
+<https://github.com/MathOpenTools/PARI-GP-ENGINE>
 
 The repository provides two parts that fit together but can be used apart:
 
@@ -70,7 +70,7 @@ The repository provides two parts that fit together but can be used apart:
 ## Installation
 
 ```bash
-quarto add oeistools/PARI-GP-ENGINE
+quarto add MathOpenTools/PARI-GP-ENGINE
 ```
 
 Requirements:
@@ -163,14 +163,14 @@ $$\frac{7381}{2520}$$
 ## License
 
 PARI-GP-ENGINE is distributed under the [MIT
-License](https://github.com/oeistools/PARI-GP-ENGINE/blob/main/LICENSE).
+License](https://github.com/MathOpenTools/PARI-GP-ENGINE/blob/main/LICENSE).
 PARI/GP itself is GPL software by the PARI Group; since `gp` runs as an
 external program, its GPL does not reach the extension code.
 
 ## Links
 
-- [GitHub - PARI-GP-ENGINE](https://github.com/oeistools/PARI-GP-ENGINE)
-- [Documentation](https://oeistools.github.io/PARI-GP-ENGINE/)
-- [Get started](https://oeistools.github.io/PARI-GP-ENGINE/getting-started.html)
-- [Gallery](https://oeistools.github.io/PARI-GP-ENGINE/gallery.html)
+- [GitHub - PARI-GP-ENGINE](https://github.com/MathOpenTools/PARI-GP-ENGINE)
+- [Documentation](https://mathopentools.github.io/PARI-GP-ENGINE/)
+- [Get started](https://mathopentools.github.io/PARI-GP-ENGINE/getting-started.html)
+- [Gallery](https://mathopentools.github.io/PARI-GP-ENGINE/gallery.html)
 - [PARI/GP home page](https://pari.math.u-bordeaux.fr/)
