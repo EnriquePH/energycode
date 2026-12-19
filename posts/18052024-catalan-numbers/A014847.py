@@ -1,4 +1,5 @@
-# (c) energycode 2026
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Enrique Pérez Herrero
 import requests
 import matplotlib.pyplot as plt
 import os

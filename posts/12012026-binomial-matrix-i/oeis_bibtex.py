@@ -1,4 +1,5 @@
-# (c) energycode 2026
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Enrique Pérez Herrero
 """
 Generate BibTeX @misc entries for OEIS sequences.
 

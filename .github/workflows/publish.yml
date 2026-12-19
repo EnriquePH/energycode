@@ -1,4 +1,5 @@
-# [ENERGYCODE] (c) 2025
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2025 Enrique Pérez Herrero
 # Workflow to render and deploy the Quarto site
 # - Render → GitHub Pages (automatic on every push to main and manual dispatch)
 # - Render → Netlify (automatically triggered via webhook if configured)

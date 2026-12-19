@@ -1,4 +1,5 @@
-# [ENERGYCODE] (c) 2025
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2025 Enrique Pérez Herrero
 # .github/install_packages.R
 # Script auxiliar para instalar paquetes CRAN listados en packages.txt
 # Usado por GitHub Actions (publish.yml)

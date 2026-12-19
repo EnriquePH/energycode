@@ -8,6 +8,17 @@ has no version numbers: each entry is what changed on the site.
 
 ### Changed
 
+- REUSE 3.3: SPDX headers (MIT) in the source files, `REUSE.toml` for the
+  rest, with the licences of the libraries Quarto copies into
+  `_site/site_libs/` (MIT, Apache-2.0 for Fuse.js), the citation styles
+  (CC-BY-SA-3.0) and the Stack Overflow flair; `make lint` runs
+  `reuse lint`.
+
+### Removed
+
+- `assets/img/kaggle/`: unused; the Kaggle icon came from Font Awesome Pro,
+  whose licence does not allow it in a public repository.
+
 - Project pages: links, install commands and badges point to the
   MathOpenTools organization (was oeistools) and its documentation sites
   on `mathopentools.github.io`.

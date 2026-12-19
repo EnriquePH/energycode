@@ -1,4 +1,5 @@
-# [ENERGYCODE] (c) 2026
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Enrique Pérez Herrero
 # Makefile: local setup, render and publish helpers for the Quarto site.
 # Run `make` or `make help` to list targets.
 
@@ -19,7 +20,7 @@ R_SETUP := \
 export QUARTO_PYTHON := $(abspath $(PYTHON))
 
 .DEFAULT_GOAL := help
-.PHONY: help setup setup-r setup-py check render preview publish clean flair
+.PHONY: help setup setup-r setup-py check lint render preview publish clean flair
 
 help: ## List available targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | \
@@ -39,6 +40,11 @@ $(PYTHON):
 
 check: ## Run quarto check
 	quarto check
+
+# An untracked draft post makes it fail locally: git does not list what
+# it ignores inside an untracked folder, so reuse checks it all.
+lint: ## Check REUSE 3.3 (licence and copyright of every file)
+	uvx reuse lint
 
 render: ## Render the full site into _site/
 	quarto render

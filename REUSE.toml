@@ -1,0 +1,104 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Enrique Pérez Herrero
+# REUSE 3.3: licence of the files that cannot carry a header. The posts,
+# images and the site Quarto generates (_site/, _freeze/) are the
+# author's; the libraries Quarto copies into _site/site_libs/ and the
+# citation styles keep their own licences.
+version = 1
+
+[[annotations]]
+path = [
+    "_site/**",
+    "_freeze/**",
+    "partials/*.html",
+    "**.md",
+    "**.qmd",
+    "**.ipynb",
+    "**.bib",
+    "**.nb",
+    "**.png",
+    "**.jpg",
+    "**.webp",
+    "**.ico",
+    "LICENSE",
+    "DESCRIPTION",
+    ".Rbuildignore",
+    "energycode.Rproj",
+    "_redirects",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2023 Enrique Pérez Herrero"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["_site/site_libs/bootstrap/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2011-2024 The Bootstrap Authors"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = [
+    "_site/site_libs/quarto-html/quarto.js",
+    "_site/site_libs/quarto-html/tabsets/**",
+    "_site/site_libs/quarto-html/quarto-syntax-highlighting*.css",
+    "_site/site_libs/quarto-listing/quarto-listing.js",
+    "_site/site_libs/quarto-nav/quarto-nav.js",
+    "_site/site_libs/quarto-search/quarto-search.js",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2020-2024 Posit Software, PBC"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "_site/site_libs/clipboard/**"
+precedence = "override"
+SPDX-FileCopyrightText = "Zeno Rocha"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "_site/site_libs/quarto-html/popper.min.js"
+precedence = "override"
+SPDX-FileCopyrightText = "Federico Zivolo"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["_site/site_libs/quarto-html/tippy.umd.min.js", "_site/site_libs/quarto-html/tippy.css"]
+precedence = "override"
+SPDX-FileCopyrightText = "atomiks"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "_site/site_libs/quarto-listing/list.min.js"
+precedence = "override"
+SPDX-FileCopyrightText = "Jonny Strömberg"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "_site/site_libs/quarto-nav/headroom.min.js"
+precedence = "override"
+SPDX-FileCopyrightText = "2020 Nick Williams"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "_site/site_libs/quarto-search/autocomplete.umd.js"
+precedence = "override"
+SPDX-FileCopyrightText = "Algolia, Inc. and contributors"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "_site/site_libs/quarto-search/fuse.min.js"
+precedence = "override"
+SPDX-FileCopyrightText = "2022 Kiro Risk"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = "**.csl"
+precedence = "override"
+SPDX-FileCopyrightText = "Citation Style Language project contributors"
+SPDX-License-Identifier = "CC-BY-SA-3.0"
+
+[[annotations]]
+path = ["assets/img/stackoverflow/**", "_site/assets/img/stackoverflow/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "Stack Exchange, Inc."
+SPDX-License-Identifier = "LicenseRef-StackOverflow-Flair"
