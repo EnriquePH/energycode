@@ -20,7 +20,8 @@ R_SETUP := \
 export QUARTO_PYTHON := $(abspath $(PYTHON))
 
 .DEFAULT_GOAL := help
-.PHONY: help setup setup-r setup-py check lint render preview publish clean flair
+.PHONY: help setup setup-r setup-py check lint \
+	render preview publish clean flair
 
 help: ## List available targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | \
